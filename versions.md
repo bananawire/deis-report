@@ -77,6 +77,7 @@
 | 1.1.28  | 28/11/2026 | Anderson Ricardo Ventosilla Trujillo | Registré las seis entrevistas To-Be de la sección 8.3.4 (participantes, orden de condiciones, tareas, métricas y observaciones por sesión) y actualicé la sección 8.4.1 con la evidencia de esas entrevistas. |
 | 1.1.29  | 29/11/2026 | Victor Nicolas Ortiz Alarcon         | Redacté las secciones 8.3.3.4 Implemented To-Be Native-Mobile Application Evidence, 8.3.3.5 Implemented To-Be RESTful API and/or Serverless Backend Evidence y 8.3.3.6 Team Collaboration Insights a partir de los repositorios `mobile` y `clair-core` (PRs, versión 1.0.6 y endpoints en OpenAPI). |
 | 1.1.30  | 29/11/2026 | Victor Nicolas Ortiz Alarcon         | Documenté la implementación del Sprint To-Be en las secciones 8.3.3.2 a 8.3.3.5 con la evidencia de las ramas `feature/exp-*` de `clair-core`, `clair-ui`, `site` y `mobile`: capturas de EXP-01, EXP-02, EXP-03 y EXP-05, pruebas automáticas, validación de las migraciones en PostgreSQL y prueba de punta a punta de EXP-01; actualicé el estado de los work items en 8.3.3.1 y las ramas en 8.3.3.6. |
+| 1.1.31  | 29/11/2026 | Victor Nicolas Ortiz Alarcon         | Actualicé las secciones 8.3.3.1 a 8.3.3.6 con el estado posterior al merge: pull requests #90, #76, #21, #30 y #64 fusionados en `main`, despliegue verificado en la API, la web y la landing, y la sincronización de `develop` con `main`. |
 
 
 # Project Report Collaboration Insights

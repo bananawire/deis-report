@@ -1598,7 +1598,7 @@ Los Sprints To-Be toman las 24 historias del To-Be Product Backlog (sección 8.3
 
 Los responsables siguen dos criterios: las secciones del Capítulo VIII que cada integrante documenta en la entrega final y su historial de commits en los repositorios del producto. Luis Alonso Huaco Oliva toma la landing page y la aplicación web, cuyas evidencias registra en las secciones 8.3.3.2 y 8.3.3.3. Victor Nicolas Ortiz Alarcon toma los web services y la base de la aplicación móvil, que registra en las secciones 8.3.3.4 y 8.3.3.5. Anderson Ricardo Ventosilla Trujillo, a cargo de las entrevistas To-Be y del análisis de resultados (secciones 8.3.4 y 8.4.1), toma los spikes, la encuesta de confianza, la prueba de 5 segundos y la conciliación de eventos; además, ya refactorizó la suite de Playwright de la sección 6.1.3.2. Dante Mateo Aleman Romano, el integrante con más commits en `clair-core` y `clair-ui`, toma los eventos del servidor, las recomendaciones y los resultados por variante, que alimentan el flujo de aprendizaje de la sección 8.5.1. Iker Barturen toma la interfaz móvil de los experimentos y la verificación de eventos.
 
-Al 26/11/2026 ningún commit posterior a la semana 12 implementaba estas historias. El 29/11/2026 se abrieron las ramas del Sprint To-Be en `clair-core`, `clair-ui`, `site` y `mobile` (sección 8.3.3.6), y el estado de las tablas refleja esa revisión: **Done** indica que el work item está implementado y verificado en su rama, pendiente de merge y despliegue; **Doing**, que está implementado de forma parcial o sin verificar; y **To-do**, que no tiene código. Las evidencias de cada uno están en las secciones 8.3.3.2 a 8.3.3.5. Las capturas de Vikunja corresponden al 26/11/2026, antes de esos cambios.
+Al 26/11/2026 ningún commit posterior a la semana 12 implementaba estas historias. El 29/11/2026 se abrieron las ramas del Sprint To-Be en `clair-core`, `clair-ui`, `site` y `mobile` (sección 8.3.3.6), y ese mismo día se fusionaron en `main` y se desplegaron. El estado de las tablas refleja esa revisión: **Done** indica que el work item está implementado, verificado y en producción; **Doing**, que está implementado de forma parcial o sin verificar; y **To-do**, que no tiene código. Las evidencias de cada uno están en las secciones 8.3.3.2 a 8.3.3.5. Las capturas de Vikunja corresponden al 26/11/2026, antes de esos cambios.
 
 Los work items están registrados en el proyecto **experimentos** de Vikunja, el mismo tablero de la sección 5.2.8, con las etiquetas "Sprint To-Be 1" y "Sprint To-Be 2". Cada título lleva el identificador, las horas y el responsable de la tabla. Las capturas de cada Sprint muestran el tablero Kanban filtrado por su etiqueta y sin las tareas As-Is: los work items están en To-Do y las columnas Doing y Done siguen vacías, igual que el estado de la tabla. Como la columna To-Do no entra en una sola pantalla, cada Sprint se presenta en tres capturas consecutivas.
 
@@ -1689,7 +1689,7 @@ La landing page de Clair es un sitio estático (HTML, CSS y JavaScript) publicad
 
 **Repositorio:** https://github.com/bananawire/site · **Rama:** `feature/exp-02-05-factorial-landing` (commits `cc866dd` y `c8eeed6`, 29/11/2026) · **URL de producción:** https://site-beige-mu.vercel.app/
 
-La rama se creó desde `hotfix/remove-malicious-scripts` y se integra en `main` mediante pull request; Vercel publica la landing al fusionarla. Hasta ese merge, la URL de producción muestra la versión de control, por lo que las capturas de esta sección se tomaron con la rama servida localmente (Chromium, 1440×900).
+La rama se integró en `main` con el PR #21 (29/11/2026) y Vercel la publicó: el 29/11/2026 la URL de producción ya servía `experiments.js`, el bloque de precio y la sección de precisión. Las capturas de esta sección se tomaron antes del merge, con la misma versión servida localmente (Chromium, 1440×900).
 
 **Asignación factorial.** El archivo `experiments.js` resuelve la asignación en el cliente (Technical Story TB-LP-TS-01):
 
@@ -1735,20 +1735,20 @@ La rama se creó desde `hotfix/remove-malicious-scripts` y se integra en `main` 
 
 | Evidencia | Archivo o URL | Verificación |
 |---|---|---|
-| Implementación | Rama `feature/exp-02-05-factorial-landing` (`cc866dd`, `c8eeed6`) | Pendiente de merge en `main` |
+| Implementación | Rama `feature/exp-02-05-factorial-landing` (`cc866dd`, `c8eeed6`) | PR #21 fusionado en `main` y publicado en Vercel |
 | Celdas C1 a C4 | `assets/to-be-evidence/exp-02-hero-*-exp05-*.png` | Capturas 1440×900 con la rama servida localmente |
 | Sección de precisión y encuesta | `assets/to-be-evidence/exp-05-precision-B.png`, `exp-05-trust-survey.png` | Variante B de EXP-05 |
 | Consentimiento | `assets/to-be-evidence/landing-consent.png` | Primera visita |
 | Pruebas | `e2e/landing-experiments.spec.ts` | 9 de 9 pruebas aprobadas |
-| Pendiente | Medición en GA4 | Configurar `CLAIR_GA4_ID` antes de abrir la ventana |
+| Pendiente | Medición en GA4 | Configurar `CLAIR_GA4_ID` antes de abrir la ventana; hasta entonces los eventos solo llegan a `dataLayer` |
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
 La aplicación web es una SPA en **Angular** con Material Design que consume la API de `clair-core`. El Sprint To-Be implementó la parte web de EXP-01 y el indicador de estado de EXP-03.
 
-**Repositorio:** https://github.com/bananawire/clair-ui · **Rama:** `feature/exp-01-alert-recommendation` (commit `4c79216`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop` · **URL de producción:** https://clair-ui.giks.net/
+**Repositorio:** https://github.com/bananawire/clair-ui · **Rama:** `feature/exp-01-alert-recommendation` (commit `4c79216`, 29/11/2026), fusionada en `main` con el PR #76 · **URL de producción:** https://clair-ui.giks.net/
 
-Las capturas se tomaron con la rama ejecutándose contra el backend de la sección 8.3.3.5 levantado localmente (PostgreSQL 15 y telemetría sintética de LocalEdge), con dos cuentas de prueba: una en la variante A de EXP-01 y otra en la variante B.
+Las capturas se tomaron antes del merge, con la rama ejecutándose contra el backend de la sección 8.3.3.5 levantado localmente (PostgreSQL 15 y telemetría sintética de LocalEdge), con dos cuentas de prueba: una en la variante A de EXP-01 y otra en la variante B. Tras el despliegue, la aplicación publicada en https://clair-ui.giks.net/ ya incluye los textos "Ya lo hice" y el indicador de estado (verificado el 29/11/2026).
 
 **EXP-01: alertas con recomendación accionable (TB-WA-US-01).** La web no decide la variante: muestra el campo `recommendation` solo cuando el backend lo envía, lo que ocurre para la variante B (TB-WS-TS-03). Así, web y móvil muestran la misma recomendación sin duplicar reglas.
 
@@ -1784,7 +1784,7 @@ EXP-03 se ejecuta como prueba de 5 segundos fuera de producción, por lo que el 
 
 | Evidencia | Archivo o URL | Verificación |
 |---|---|---|
-| Implementación | Rama `feature/exp-01-alert-recommendation` (`4c79216`) | Pendiente de merge en `develop` |
+| Implementación | Rama `feature/exp-01-alert-recommendation` (`4c79216`) | PR #76 fusionado en `main` y desplegado |
 | EXP-01 variante A y B | `assets/to-be-evidence/exp-01-alert-A.png`, `exp-01-alert-B.png`, `exp-01-alert-B-action-recorded.png` | Cuentas de prueba en cada variante |
 | EXP-03 control y tratamiento | `assets/to-be-evidence/exp-03-badge-A.png`, `exp-03-badge-B.png` | Mismo dispositivo, solo difiere el indicador |
 | Pruebas | `ng test` y `ng build` | 725 pruebas aprobadas; build de producción correcto |
@@ -1794,7 +1794,7 @@ EXP-03 se ejecuta como prueba de 5 segundos fuera de producción, por lo que el 
 
 La aplicación móvil de Clair está desarrollada en **Flutter** con `flutter_bloc`, `dio`, `go_router`, `get_it` y `onesignal_flutter`, organizada por bounded context (`alerts`, `analytics`, `devices`, `evaluation`, `iam`, `notifications`). Las compilaciones se distribuyen a los testers mediante **Firebase App Distribution**, por lo que no existe una URL pública.
 
-**Repositorio:** https://github.com/bananawire/mobile · **Rama:** `feature/exp-01-mobile-recommendation` (commits `100fd34` y `f719832`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop`
+**Repositorio:** https://github.com/bananawire/mobile · **Rama:** `feature/exp-01-mobile-recommendation` (commits `100fd34` y `f719832`, 29/11/2026), fusionada en `main` con el PR #30
 
 **Versión base.** La Tabla 8.3.3.4-1 resume los pull requests de la versión vigente:
 
@@ -1811,12 +1811,12 @@ La aplicación móvil de Clair está desarrollada en **Flutter** con `flutter_bl
 
 **Implementado en el Sprint To-Be (TB-T14, TB-MA-US-01).** La rama agrega a la app la misma lógica de EXP-01 que la web: el modelo `Alert` recibe `recommendation` y `actionRecordedAt`, el nuevo `AlertActionsCommandService` llama a POST `/api/v1/alerts/{alertId}/actions`, y el widget `AlertRecommendation` muestra "Qué hacer ahora" con el botón "Ya lo hice" debajo de cada alerta de la variante B. Una respuesta 409 recarga la lista.
 
-**Limitación de la evidencia.** El cambio **no se compiló ni se ejecutó** porque Flutter no está instalado en el equipo donde se escribió. Antes de fusionarlo se debe ejecutar `flutter analyze`, las pruebas de Patrol y una prueba en dispositivo, y capturar la pantalla. Los textos nuevos están solo en español, fuera de las localizaciones generadas.
+**Limitación de la evidencia.** El cambio se fusionó en `main` (PR #30) **sin haberse compilado ni ejecutado**, porque Flutter no está instalado en el equipo donde se escribió. Antes de distribuir una nueva compilación por Firebase App Distribution se debe ejecutar `flutter analyze`, las pruebas de Patrol y una prueba en dispositivo, y capturar la pantalla. Los textos nuevos están solo en español, fuera de las localizaciones generadas.
 
 | Work item | User Story | Qué exige el To-Be | Estado |
 |---|---|---|---|
 | TB-T07, TB-T08 | TB-MA-TS-01 | Firebase Analytics con propiedades comunes y `experiment_exposure` | To-do: el proyecto no incluye `firebase_analytics` |
-| TB-T14 | TB-MA-US-01 | Recomendación y registro de la acción en la alerta | In review: implementado en la rama, sin compilar |
+| TB-T14 | TB-MA-US-01 | Recomendación y registro de la acción en la alerta | Doing: fusionado en `main` (PR #30), sin compilar ni distribuir |
 | TB-T15 | TB-MA-US-01 | Eventos `alert_action_done` y `alert_acknowledged` | To-do: depende de TB-T07 |
 | TB-T16, TB-T17 | TB-MA-US-02 | Recomendación dentro de la notificación push y `push_opened` | To-do |
 | TB-T33 | TB-MA-US-03 | Indicador de estado con color, ícono y etiqueta | To-do: el estímulo de EXP-03 se toma de la web |
@@ -1829,7 +1829,7 @@ La aplicación móvil de Clair está desarrollada en **Flutter** con `flutter_bl
 
 El backend (`clair-core`) es una API REST en **Java 25 con Spring Boot**, organizada por bounded context. La comunicación entre contextos solo se permite mediante `interfaces.acl` o `interfaces.events`, regla que verifica `ArchitectureTest`. GitHub Actions ejecuta `mvn -B clean verify` en cada push y dispara el despliegue en Dokploy (Capítulo VII).
 
-**Repositorio:** https://github.com/bananawire/clair-core · **Rama To-Be:** `feature/exp-01-alert-recommendation` (commits `3c84b7c` y `efb929a`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop` · **API en producción:** https://clair-api.giks.net/ · **OpenAPI:** https://clair-api.giks.net/swagger-ui.html
+**Repositorio:** https://github.com/bananawire/clair-core · **Rama To-Be:** `feature/exp-01-alert-recommendation` (commits `3c84b7c` y `efb929a`, 29/11/2026), fusionada en `main` con el PR #90 · **API en producción:** https://clair-api.giks.net/ · **OpenAPI:** https://clair-api.giks.net/swagger-ui.html
 
 **Base desplegada: versión 1.0.6.** La versión en `main` (PR #87, 06/11/2026) integró el asistente conversacional (PR #82), las variables de DeepSeek (PR #83), la hidrología y el estado de energía en la telemetría (PR #84), el chat de emergencia con registro local (PR #85) y la alerta de El Niño `POST /api/v1/alerta-nino` (PR #86). La especificación OpenAPI de producción, consultada el 29/11/2026, confirma esos endpoints.
 
@@ -1860,13 +1860,15 @@ El backend (`clair-core`) es una API REST en **Java 25 con Spring Boot**, organi
 
 | Work item | Estado |
 |---|---|
-| TB-T01, TB-T02, TB-T09, TB-T10, TB-T11 | Done en la rama, pendiente de merge y despliegue |
+| TB-T01, TB-T02, TB-T09, TB-T10, TB-T11 | Done: PR #90 fusionado en `main` y desplegado en Dokploy |
 | TB-T03, TB-T04 | To-do: eventos de servidor `alert_emitted`, `alert_status_changed`, `push_sent`, `push_delivered` y `first_reading_received` |
 | TB-T18 | To-do: GET `/api/v1/experiments/{experimentId}/results` |
 | TB-T34 | To-do: GET `/api/v1/rule-templates` |
 | TB-T37 | To-do: asignación de EXP-06 al registrarse |
 
-**Relación con los experimentos.** Con la rama desplegada, EXP-01 ya tiene asignación estable, tratamiento diferenciado y registro de la acción, que es el numerador de M-01 y la fuente de M-11. La conciliación de eventos de V-02 sigue pendiente de TB-T03 y TB-T04.
+**Despliegue verificado.** Tras el PR #90, la especificación OpenAPI de producción (https://clair-api.giks.net/v3/api-docs, consulta del 29/11/2026) publica GET `/api/v1/experiments/{experimentId}/assignment` y POST `/api/v1/alerts/{alertId}/actions`, y ambos responden 401 sin token, como el resto de endpoints protegidos.
+
+**Relación con los experimentos.** Con el despliegue, EXP-01 ya tiene asignación estable, tratamiento diferenciado y registro de la acción, que es el numerador de M-01 y la fuente de M-11. La conciliación de eventos de V-02 sigue pendiente de TB-T03 y TB-T04.
 
 #### 8.3.3.6. Team Collaboration Insights
 
@@ -1879,15 +1881,17 @@ Entre el 12/11/2026 y el 29/11/2026, el equipo trabajó el Capítulo VIII en `ba
 | #57 | 28/11/2026 | Dante Mateo Aleman Romano | 8.5, 8.5.1 y 8.6.2 |
 | #58, #60 y #61 | 28/11/2026 | Anderson Ricardo Ventosilla Trujillo | 8.3.4 y 8.4.1 |
 
-El 29/11/2026 se abrieron en los repositorios del producto las ramas del Sprint To-Be, cada una desde una rama base sin cambios ajenos y pendiente de revisión por pull request:
+El 29/11/2026 se abrieron en los repositorios del producto las ramas del Sprint To-Be y se fusionaron ese mismo día mediante pull request:
 
-| Repositorio | Rama | Work items |
-|---|---|---|
-| `clair-core` | `feature/exp-01-alert-recommendation` | TB-T01, TB-T02, TB-T09, TB-T10, TB-T11 |
-| `clair-ui` | `feature/exp-01-alert-recommendation` | TB-T12, TB-T32 |
-| `site` | `feature/exp-02-05-factorial-landing` | TB-T21 a TB-T24, TB-T27 a TB-T30 |
-| `mobile` | `feature/exp-01-mobile-recommendation` | TB-T14 |
-| `deis-report` | `feature/mobile-backend-collaboration-8-3-3` | Secciones 8.3.3.2 a 8.3.3.6 |
+| Repositorio | Rama | Pull Request | Work items |
+|---|---|---|---|
+| `clair-core` | `feature/exp-01-alert-recommendation` | #90 | TB-T01, TB-T02, TB-T09, TB-T10, TB-T11 |
+| `clair-ui` | `feature/exp-01-alert-recommendation` | #76 | TB-T12, TB-T32 |
+| `site` | `feature/exp-02-05-factorial-landing` | #21 | TB-T21 a TB-T24, TB-T27 a TB-T30 |
+| `mobile` | `feature/exp-01-mobile-recommendation` | #30 | TB-T14 |
+| `deis-report` | `feature/mobile-backend-collaboration-8-3-3` | #64 | Secciones 8.3.3.2 a 8.3.3.6 |
+
+Los pull requests de funcionalidad se fusionaron en `main`, que es la rama que despliegan Dokploy y Vercel, en lugar de pasar primero por `develop` como indica GitFlow. Para corregirlo, las ramas `chore/sync-develop-with-main` de cada repositorio llevan a `develop` el mismo contenido de `main`.
 
 Antes de esas ramas, el último commit en los repositorios del producto era del 06/11/2026 (`clair-core` 1.0.6 y `clair-ui` 3.2.2) y del 05/10/2026 en `mobile`.
 
