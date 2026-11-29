@@ -1697,21 +1697,126 @@ La evidencia futura incluirá la pantalla de la variante, su asignación mediant
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
-La aplicación móvil To-Be incluirá el estado con texto e ícono, recomendaciones en notificaciones, registro de la acción tomada y una guía para vincular el primer dispositivo. No existe una URL pública de la compilación Flutter y estas historias todavía no están distribuidas a usuarios; por tanto, no se afirma que EXP-01, EXP-03, EXP-04 o EXP-06 estén en ejecución.
+La aplicación móvil de Clair está desarrollada en **Flutter** (Dart SDK ^3.11.4) con `flutter_bloc` para el estado, `dio` para el consumo de la API REST, `go_router` para la navegación, `get_it` para la inyección de dependencias y `onesignal_flutter` para las notificaciones push. El código se organiza por bounded context (`alerts`, `analytics`, `devices`, `evaluation`, `iam`, `notifications`), con las capas `domain`, `application`, `infrastructure` e `interfaces` que replican la arquitectura del backend descrita en el Capítulo IV. Las compilaciones se distribuyen a los testers mediante **Firebase App Distribution**, por lo que no existe una URL pública de la aplicación.
 
-La evidencia se incorporará mediante una captura de la compilación Flutter, la versión distribuida y la comprobación de eventos en Firebase DebugView.
+**Repositorio de la aplicación móvil:** https://github.com/bananawire/mobile
+
+**Flujo de ramas.** El repositorio sigue GitFlow: las funcionalidades se desarrollan en ramas `feature/*` que se integran en `develop` mediante pull requests, las versiones se estabilizan en ramas `release/*` y las correcciones urgentes se publican desde ramas `hotfix/*` hacia `main`. La Tabla 8.3.3.4-1 resume los pull requests que conforman la versión de la aplicación vigente al cierre de esta entrega:
+
+| Pull Request | Rama | Fecha de merge | Qué aporta |
+|---|---|---|---|
+| #14 | `feature/add-alerts-ui-updated` | 02/06/2026 | Modelo de alertas, inyección del cubit y estructura de comandos |
+| #15 | `feature/add-notification-push` | 02/06/2026 | Integración de OneSignal para notificaciones push |
+| #16 | `feature/add-notification-header` | 03/06/2026 | Bandeja de notificaciones en el encabezado de la app |
+| #18 | `feature/add-firebase-distribution` | 04/06/2026 | Configuración de Firebase App Distribution |
+| #23 | `release/1.0.0` | 10/06/2026 | Primera versión estable publicada en `main` |
+| #24 y #25 | `feature/add-i18n` y `feature/fix-command` | 29/06/2026 | Internacionalización de alertas y métricas de dispositivos |
+| #26 | `hotfix/1.0.1` | 02/10/2026 | Corrección 1.0.1 integrada en `develop` |
+| #27 | `feature/add-setup-patrol-testing` | 05/10/2026 | Pruebas E2E con Patrol (alertas, organizaciones, espacios, dispositivos y umbrales) y widget tests |
+
+**Estado de las historias To-Be móviles.** En la revisión del repositorio realizada el 29/11/2026, `main` permanece en la versión 1.0.0 (PR #23) y el último commit de `develop` es el merge del PR #27 (05/10/2026); no existe ningún commit posterior a la semana 12 que implemente las historias móviles del Sprint To-Be 1 ni del Sprint To-Be 2. La Tabla 8.3.3.4-2 contrasta cada work item de la sección 8.3.3.1 con lo que la aplicación ofrece hoy:
+
+| Work item | User Story | Qué exige el To-Be | Estado en `bananawire/mobile` |
+|---|---|---|---|
+| TB-T07, TB-T08 | TB-MA-TS-01 | Firebase Analytics con propiedades comunes y `experiment_exposure` | To-do: el proyecto no incluye `firebase_analytics` ni `firebase_core` en `pubspec.yaml` |
+| TB-T14, TB-T15 | TB-MA-US-01 | Recomendación y registro de la acción en el detalle de alerta | To-do: la vista de alertas muestra métrica, valor y severidad, sin recomendación |
+| TB-T16, TB-T17 | TB-MA-US-02 | Recomendación dentro de la notificación push y evento `push_opened` | To-do: OneSignal entrega la notificación As-Is sin recomendación |
+| TB-T33 | TB-MA-US-03 | Indicador de estado con color, ícono y etiqueta | To-do |
+| TB-T35, TB-T36 | TB-MA-US-04 | Plantillas de reglas con Firebase Remote Config (EXP-04) | To-do: los umbrales se crean manualmente |
+| TB-T38, TB-T39 | TB-MA-US-05 | Permiso de notificaciones al primer uso según la variante (EXP-06) | To-do |
+
+**Consecuencia para los experimentos.** Como ninguna de estas historias está distribuida, no se afirma que EXP-01 (en su parte móvil), EXP-04 o EXP-06 estén en ejecución, y las capturas del estímulo de EXP-03 se toman de la aplicación web (sección 8.3.3.3). Además, la aplicación móvil todavía no consume las capacidades que el backend ya expone desde la versión 1.0.6 (alerta de El Niño y asistente conversacional, sección 8.3.3.5), por lo que existe una brecha de paridad entre web y móvil que el siguiente Sprint debe cerrar antes de abrir las ventanas de los experimentos móviles.
+
+| Evidencia | Archivo o URL | Verificación |
+|---|---|---|
+| Repositorio y ramas GitFlow | https://github.com/bananawire/mobile | Ramas `main` y `develop`; PRs #14 a #27 mergeados |
+| Versión en `main` | PR #23 (`release/1.0.0`) | Merge en `main` el 10/06/2026; `develop` añade el hotfix 1.0.1 (PR #26) y Patrol (PR #27) |
+| Pruebas E2E | PR #27 (`feature/add-setup-patrol-testing`) | Flujos de alertas, organizaciones y dispositivos con Patrol |
+| Distribución | Firebase App Distribution (PR #18) | Compilación distribuida a testers, sin URL pública |
+| Historias To-Be móviles | Tabla 8.3.3.4-2 | Ningún commit posterior al 05/10/2026 |
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
-El backend To-Be registrará eventos de producto, asignará variantes, asociará recomendaciones a las alertas y expondrá resultados agregados solo a administradores. La API As-Is permanece en https://clair-api.giks.net/; los endpoints y cambios del To-Be aún no están desplegados y no se presentan como funcionalidad disponible.
+El backend de Clair (`clair-core`) es una API REST en **Java 25 con Spring Boot**, organizada por bounded context (`iam`, `device`, `evaluation`, `alerting`, `analytics`, `notifications`, `billing`, `assistant` y `nino`). La comunicación entre contextos solo se permite a través de `interfaces.acl` o `interfaces.events`, regla que verifica automáticamente `ArchitectureTest`. El pipeline de GitHub Actions (`.github/workflows/ci.yml`) ejecuta `mvn -B clean verify` sobre OpenJDK 25 en cada push y, si la compilación y las suites de prueba pasan, dispara el webhook de despliegue de Dokploy descrito en el Capítulo VII.
 
-La evidencia incluirá la documentación OpenAPI, la ejecución de pruebas y la conciliación entre eventos y registros del backend exigida por V-02.
+**URL de la API en producción:** https://clair-api.giks.net/
+
+**Documentación OpenAPI:** https://clair-api.giks.net/swagger-ui.html (especificación en https://clair-api.giks.net/v3/api-docs)
+
+**Repositorio del backend:** https://github.com/bananawire/clair-core
+
+**Incremento desplegado: versión 1.0.6.** La última versión publicada en `main` es la 1.0.6 (PR #87, `release/1.0.6`, 06/11/2026), que integró desde `develop` cinco pull requests y modificó 182 archivos. Este incremento se cerró antes del inicio del Sprint To-Be 1 (12/11/2026) y constituye la base técnica sobre la que se implementarán las historias To-Be. La Tabla 8.3.3.5-1 resume su contenido:
+
+| Pull Request | Rama | Fecha de merge | Qué aporta |
+|---|---|---|---|
+| #82 | `feature/ai-assistant` | 04/11/2026 | Bounded context Assistant: modelo de dominio, persistencia y migración, cliente de DeepSeek, servicios de comandos y consultas, endpoints REST, límite diario de mensajes por plan y pruebas unitarias, de integración y BDD |
+| #83 | `feature/add-env-template` | 06/11/2026 | Variables de DeepSeek y zona horaria del asistente en la plantilla `.env` |
+| #84 | `refactor/new-data` | 06/11/2026 | Evaluación de telemetría con hidrología (lluvia y nivel de agua) y estado de energía (batería y carga solar), y nuevas métricas de alerta |
+| #85 | `feat/Chat-de-emergencia` | 06/11/2026 | Chat de emergencia basado en guías oficiales y registro local de usuarios con `RegistrationPolicy` |
+| #86 | `feature/nino-alert-endpoint` | 06/11/2026 | Bounded context Niño: alerta de El Niño redactada por el modelo de lenguaje a partir de las lecturas del hogar, con respaldo predefinido |
+| #87 | `release/1.0.6` | 06/11/2026 | Publicación de la versión 1.0.6 en `main` y despliegue en Dokploy |
+
+**Endpoints nuevos verificados en producción.** El 29/11/2026 se consultó la especificación OpenAPI publicada en `https://clair-api.giks.net/v3/api-docs` y se confirmó que los siguientes endpoints de la versión 1.0.6 están desplegados:
+
+| Método | Endpoint | Bounded context | Descripción |
+|---|---|---|---|
+| POST | `/api/v1/alerta-nino` | Niño | Convierte las lecturas del hogar (temperatura, humedad, CO₂, PM2.5 y, si existen, `rainfallMm` y `waterLevelCm`) en una alerta de dos oraciones con una acción concreta. Si el modelo falla o tarda más de 8 s, devuelve una alerta predefinida marcada como respaldo |
+| POST | `/api/v1/assistant/messages` | Assistant | Envía una pregunta al asistente y devuelve su respuesta en el idioma de la pregunta |
+| GET | `/api/v1/assistant/conversations` | Assistant | Lista paginada de las conversaciones del usuario |
+| GET | `/api/v1/assistant/conversations/{conversationId}/messages` | Assistant | Mensajes de una conversación ordenados por posición |
+| GET | `/api/v1/assistant/usage` | Assistant | Mensajes usados frente al límite diario del plan |
+| PUT | `/api/v1/assistant/messages/{messageId}/feedback` | Assistant | Valoración de una respuesta del asistente |
+| POST | `/api/v1/evaluations/telemetry` | Evaluation | Evaluación de telemetría, ahora con hidrología y estado de energía |
+
+**Pruebas que respaldan el incremento.** Cada pull request incorporó sus pruebas junto con el código: `NinoAlertServiceTest` cubre la alerta de El Niño con y sin lecturas hidrológicas y el comportamiento de respaldo; `RegistrationPolicyTest`, `UserCommandServiceImplTest` y `LocalRegistrationIntegrationTest` cubren el registro local; y el PR #82 añadió pruebas del modelo de dominio, la persistencia, los servicios, el cliente de DeepSeek, los endpoints REST y escenarios BDD del asistente. El refactor `refactor(nino): reach the language model through the assistant's published ACL` hizo que el contexto Niño consuma el modelo de lenguaje mediante `AssistantContextFacade`, de modo que `ArchitectureTest` siga pasando en el pipeline.
+
+**Estado de las historias To-Be del backend.** La misma consulta a la especificación OpenAPI confirma que ninguno de los endpoints To-Be de la sección 8.3.3.1 está desplegado, y el repositorio no registra commits posteriores al 06/11/2026. La Tabla 8.3.3.5-2 lo detalla:
+
+| Work item | User Story | Endpoint o cambio To-Be | Estado |
+|---|---|---|---|
+| TB-T01, TB-T02 | TB-WS-TS-01 | Entidad de experimento y GET `/api/v1/experiments/{experimentId}/assignment` | To-do: no figura en OpenAPI |
+| TB-T03, TB-T04 | TB-WS-TS-02 | Eventos `alert_emitted`, `alert_status_changed`, `push_sent`, `push_delivered` y `first_reading_received` | To-do |
+| TB-T09, TB-T10 | TB-WS-TS-03 | Objeto `recommendation` en GET `/api/v1/alerts` para la variante `B` | To-do |
+| TB-T11 | TB-WS-TS-04 | POST `/api/v1/alerts/{alertId}/actions` | To-do: no figura en OpenAPI |
+| TB-T18 | TB-WS-TS-07 | GET `/api/v1/experiments/{experimentId}/results` | To-do: no figura en OpenAPI |
+| TB-T34 | TB-WS-TS-05 | GET `/api/v1/rule-templates` y `template_id` al crear un umbral | To-do: no figura en OpenAPI |
+| TB-T37 | TB-WS-TS-06 | Asignación de EXP-06 al confirmar el registro | To-do |
+
+**Relación con los experimentos.** La alerta de El Niño ya entrega un texto con una acción concreta, que es el mismo estímulo que EXP-01 propone para las alertas de umbral. Sin embargo, el endpoint responde igual a todas las cuentas: no hay asignación de variantes ni registro de la acción del usuario, por lo que todavía no permite medir M-01 ni comparar control y tratamiento. Por eso TB-T02, TB-T10 y TB-T11 encabezan el trabajo pendiente del backend, y la conciliación de eventos exigida por V-02 no puede ejecutarse hasta que TB-T03 y TB-T04 estén desplegados.
+
+| Evidencia | Archivo o URL | Verificación |
+|---|---|---|
+| API en producción | https://clair-api.giks.net/ | Swagger UI disponible en `/swagger-ui/index.html` |
+| Especificación OpenAPI | https://clair-api.giks.net/v3/api-docs | Incluye los endpoints de la Tabla de endpoints nuevos (consulta del 29/11/2026) |
+| Versión desplegada | PR #87 (`release/1.0.6`) | Merge en `main` el 06/11/2026 |
+| Pipeline | `.github/workflows/ci.yml` | `mvn clean verify` en OpenJDK 25 y webhook de Dokploy |
+| Pruebas del incremento | `NinoAlertServiceTest`, `RegistrationPolicyTest`, `LocalRegistrationIntegrationTest`, suites del asistente | Ejecutadas en el pipeline de cada PR |
+| Historias To-Be del backend | Tabla 8.3.3.5-2 | Ningún endpoint To-Be en OpenAPI |
 
 #### 8.3.3.6. Team Collaboration Insights
 
-La evolución colaborativa del informe se encuentra trazada en `versions.md`, donde se conservan los bloques AV1, TB1 y A2 con sus aportes, commits y Pull Requests. La captura de analítica correspondiente al A2 se añadirá cuando el equipo obtenga la vista definitiva de GitHub y deberá coincidir con ese registro.
+Entre el 12/11/2026 y el 29/11/2026, el equipo Bananawire trabajó el Capítulo VIII en el repositorio del informe (`bananawire/deis-report`) con GitFlow: cada sección se desarrolló en una rama `feature/*` o `fix/*` creada desde `develop`, se integró mediante un pull request y se registró en `versions.md`. En ese periodo se mergearon 12 pull requests en `develop`:
 
-*Evidencia disponible: el historial de contribuciones del repositorio puede consultarse en [GitHub Contributors](https://github.com/bananawire/deis-report/graphs/contributors) y el detalle por entrega en `versions.md`. La captura de analítica del A2 se incorporará cuando el equipo obtenga la vista definitiva.*
+| Pull Requests | Fecha | Integrante | Secciones trabajadas |
+|---|---|---|---|
+| #47 y #48 | 12/11/2026 | Dante Mateo Aleman Romano | Limpieza de placeholders del Avance 2 y eliminación de notas de evidencia pendiente |
+| #51 a #56 | 26/11/2026 | Iker Barturen | 8.3.1 To-Be User Stories, 8.3.2 To-Be Product Backlog, 8.3.3.1 To-Be Sprint Backlogs, reasignación de responsables, 8.4.2 y capturas de Vikunja |
+| #57 | 28/11/2026 | Dante Mateo Aleman Romano | 8.5 Continuous Learning, 8.5.1 y 8.6.2 |
+| #58, #60 y #61 | 28/11/2026 | Anderson Ricardo Ventosilla Trujillo | 8.3.4 To-Be Validation Interviews y 8.4.1 Analysis and Interpretation of Results |
+
+A estos se suman dos ramas abiertas al cierre de la revisión: `feature/implemented-and-about-the-product`, de Luis Alonso Huaco Oliva, con las secciones 8.3.3.2, 8.3.3.3 y 8.6.1, y `feature/mobile-backend-collaboration-8-3-3`, de Victor Nicolas Ortiz Alarcon, con las secciones 8.3.3.4 a 8.3.3.6. Ambas se integran en `develop` mediante pull request antes de crear la rama `release` de la entrega final.
+
+En los repositorios del producto, la contribución se concentró en el incremento 1.0.6 del backend y 3.2.2 de la aplicación web, cerrado el 06/11/2026:
+
+| Repositorio | Commits desde el 07/10/2026 (sin merges) | Distribución |
+|---|---:|---|
+| `clair-core` | 22 | Iker Barturen 16 (asistente), Victor Nicolas Ortiz Alarcon 3 (alerta de El Niño), Dante Mateo Aleman Romano 2 (telemetría e hidrología), otro colaborador 1 (chat de emergencia) |
+| `clair-ui` | 18 | Iker Barturen 10 (asistente), Dante Mateo Aleman Romano 3 (pair-claim), Victor Nicolas Ortiz Alarcon 2 (tema y búsqueda), otros colaboradores 3 (alerta de El Niño y chat de emergencia) |
+| `mobile` | 0 | Último merge el 05/10/2026 (PR #27) |
+
+**Lectura de los datos.** El flujo GitFlow funcionó en el informe: los pull requests son pequeños y cada uno corresponde a una sección, lo que hace trazable cada aporte en `versions.md`. En cambio, el trabajo se concentró en pocas fechas (26/11 y 28/11 reúnen 10 de los 12 merges), lo que redujo el tiempo de revisión cruzada entre secciones dependientes, como 8.3.3.1 y 8.3.3.4 a 8.3.3.5. En el producto, los Sprints To-Be no tienen todavía commits: el equipo priorizó documentar el diseño experimental y las entrevistas, mientras que el código quedó en el incremento del 06/11. La aplicación móvil es el repositorio con menor actividad, lo que explica la brecha de paridad descrita en la sección 8.3.3.4. Para la entrega final, se propone repartir los merges a lo largo del Sprint, revisar cada pull request por al menos un integrante distinto del autor y abrir las ramas `feature/exp-*` del producto en el orden del To-Be Product Backlog.
+
+Las gráficas de contribución pueden consultarse en [GitHub Insights del informe](https://github.com/bananawire/deis-report/graphs/contributors), [de `clair-core`](https://github.com/bananawire/clair-core/graphs/contributors) y [de `mobile`](https://github.com/bananawire/mobile/graphs/contributors).
 
 ### 8.3.4. To-Be Validation Interviews
 
