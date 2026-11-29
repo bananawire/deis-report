@@ -530,9 +530,11 @@ El plan de seguimiento define qué eventos se registran, cuándo se disparan y c
 
 ### 8.3.1. To-Be User Stories.
 
-Las To-Be User Stories describen los cambios que Clair necesita para ejecutar los experimentos del Capítulo VIII. Cada épica parte de una de las hipótesis Lean UX de la sección 1.2.2.3 y de los hallazgos de la auditoría recibida en la sección 6.4.2, que mostraron que los usuarios ven los datos de calidad del aire pero no siempre saben qué significan ni qué hacer con ellos. Las User Stories de las épicas TB-EP-01 a TB-EP-04 definen el comportamiento de la condición experimental y, cuando corresponde, el de la condición de control, para que ambas versiones convivan durante el experimento. La épica TB-EP-05 reúne las Technical Stories y la Spike Story que permiten asignar variantes, registrar eventos y consultar resultados; sin ellas no habría datos para aceptar o rechazar ninguna hipótesis.
+Las To-Be User Stories traducen las Experiment Cards de la sección 8.1.5 en cambios concretos de la landing page, la aplicación web, la aplicación móvil y los web services. Cada experimento tiene su propia épica (TB-EP-01 a TB-EP-06), de modo que la trazabilidad va de la pregunta del Question Backlog a la hipótesis de la sección 8.2.1 y de ahí a las historias que la hacen medible. Las historias describen las dos condiciones de la sección 8.2.4: la variante `A` mantiene el comportamiento actual (control) y la variante `B` incorpora el cambio (tratamiento). Así, ambas versiones conviven mientras dura la ventana del experimento.
 
-Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories del Capítulo III, seguido del producto (`LP` landing page, `WA` aplicación web, `MA` aplicación móvil, `WS` web services) y del tipo (`US` User Story, `TS` Technical Story, `SP` Spike Story). Los nombres de eventos, como `alert_viewed` o `demo_requested`, se mantienen en inglés para respetar la convención de nomenclatura del código.
+La épica TB-EP-07 reúne las Technical Stories que asignan las variantes y registran los eventos del Tracking Plan de la sección 8.2.8; los nombres de eventos y sus identificadores (EV-xx) son los de ese plan, y ninguna historia introduce eventos ni medidas fuera de él. Las herramientas siguen lo decidido en la sección 8.2.6: la asignación por cuenta vive en el backend, EXP-04 usa Firebase Remote Config y la landing page asigna con una cookie. La épica TB-EP-08 recoge dos hallazgos de la auditoría recibida (sección 6.4.2) que no forman parte de un experimento, pero que apoyan la tasa de activación de la sección 8.2.2 sin tocar los flujos evaluados.
+
+Los identificadores usan el prefijo `TB`, seguido del producto (`LP` landing page, `WA` aplicación web, `MA` aplicación móvil, `WS` web services) y del tipo (`US` User Story, `TS` Technical Story, `SP` Spike Story). En total son 24 historias: 12 User Stories, 10 Technical Stories y 2 Spike Stories.
 
 **Épicas**
 
@@ -541,40 +543,58 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
     <tr>
       <th style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; text-align: left;">Epic ID</th>
       <th style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; text-align: left;">Título</th>
-      <th style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; text-align: left;">Hipótesis asociada</th>
+      <th style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; text-align: left;">Experimento / hipótesis / pregunta</th>
       <th style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; text-align: left;">Descripción</th>
     </tr>
   </thead>
   <tbody>
     <tr>
       <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">TB-EP-01</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Comprensión del estado del aire en lenguaje claro</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Hipótesis 1 - comprensión</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Usuario, quiero que Clair exprese el estado del aire con un nivel, una etiqueta textual y una explicación breve, para que pueda decidir si mi ambiente es seguro sin interpretar valores técnicos.</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Alertas con recomendación accionable</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">EXP-01 / H-01 / Q-01</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Usuario, quiero que cada alerta incluya una acción concreta según la métrica y la severidad, y poder registrar que la apliqué, para que pueda responder a un problema de calidad del aire sin interpretar valores técnicos.</td>
     </tr>
     <tr>
       <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">TB-EP-02</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Alertas con recomendaciones accionables</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Hipótesis 2 - utilidad de las recomendaciones</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Usuario, quiero que cada alerta incluya una acción concreta según la métrica y la gravedad, para que pueda responder a un problema de calidad del aire sin buscar información adicional.</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Precio visible en la primera vista de la landing</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">EXP-02 / H-02 / Q-03</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Visitante, quiero conocer el costo del dispositivo y del plan desde la primera vista de la landing page, para que pueda decidir si me registro sin buscar el precio en otra sección.</td>
     </tr>
     <tr>
       <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">TB-EP-03</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Consulta recurrente y primeros pasos</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Hipótesis 3 - intención de uso</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Usuario, quiero recibir resúmenes periódicos y una guía para vincular mi primer dispositivo, para que pueda incorporar Clair a mi rutina con poco esfuerzo.</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Estado del aire con etiqueta de texto</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">EXP-03 / H-03 / Q-05</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Usuario, quiero que el estado del aire se exprese con color, ícono y una etiqueta de texto, para que pueda entenderlo de un vistazo aunque no distinga los colores.</td>
     </tr>
     <tr>
       <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">TB-EP-04</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Conversión desde la landing page</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Hipótesis 4 - adopción</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Visitante, quiero conocer resultados concretos, el costo total de los planes y una forma directa de solicitar una demostración, para que pueda decidir si Clair se ajusta a mi establecimiento o a mi hogar.</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Plantillas de reglas en la aplicación móvil</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">EXP-04 / H-04 / Q-06</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Usuario del segmento Home User, quiero crear una regla de alerta a partir de una plantilla, para que pueda configurar mis alertas en menos pasos y sin conocer los valores de cada métrica.</td>
     </tr>
     <tr>
       <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">TB-EP-05</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Instrumentación de experimentos</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Soporte transversal a las hipótesis 1 a 4</td>
-      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Desarrollador, quiero asignar variantes de experimento, registrar eventos de producto y consultar resultados por variante, para que el equipo pueda medir cada experimento con datos de uso reales.</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Evidencia de precisión del sensor</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">EXP-05 / H-05 / Q-04</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Visitante, quiero consultar cómo se verifica la precisión del sensor de Clair, para que pueda confiar en las mediciones antes de registrarme.</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">TB-EP-06</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Notificaciones push activadas por defecto</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">EXP-06 / H-06 / Q-07</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Usuario nuevo, quiero recibir las alertas en el celular desde el inicio, para que me entere de un problema de calidad del aire sin tener que abrir el panel web.</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">TB-EP-07</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Asignación de variantes e instrumentación</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Condiciones de 8.2.4 y Tracking Plan de 8.2.8</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Desarrollador, quiero asignar las variantes de cada experimento, registrar los eventos del Tracking Plan y consultar los resultados por variante, para que el equipo pueda calcular las medidas de la sección 8.2.3 con datos confiables.</td>
+    </tr>
+    <tr>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">TB-EP-08</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Mejoras derivadas de la auditoría recibida</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Hallazgos #6 y #9 de la sección 6.4.2</td>
+      <td style="border: 1px solid #ccc; padding: 8px; vertical-align: top;">Como Usuario, quiero orientación al configurar umbrales y al empezar sin dispositivos, para que pueda dejar Clair funcionando sin ayuda externa.</td>
     </tr>
   </tbody>
 </table>
@@ -582,6 +602,83 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
 <br>
 
 **User Stories, Technical Stories y Spike Stories**
+
+<!-- ========== HISTORIA TB-WS-TS-03 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-WS-TS-03</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-01</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Asociar una recomendación a cada alerta según métrica y severidad</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero que el contexto Alerting asocie una recomendación a cada alerta según la métrica y la severidad, para que la aplicación web, la aplicación móvil y las notificaciones la presenten sin duplicar reglas de negocio.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Escenario: Alerta con recomendación. Dado que el endpoint "/api/v1/alerts" está disponible y la cuenta tiene la variante `B` de EXP-01, cuando se envía una petición GET, entonces se recibe una respuesta con estado 200 y cada alerta incluye el objeto `recommendation` con `recommendation_id` y `text`.</li>
+        <li>Escenario: Alerta del grupo control. Dado que la cuenta tiene la variante `A` de EXP-01, cuando se envía la petición GET a "/api/v1/alerts", entonces cada alerta incluye la métrica, el valor y la severidad, y no incluye el objeto `recommendation`.</li>
+        <li>Escenario: Combinación sin recomendación. Dado que no existe una recomendación para la combinación de métrica y severidad de una alerta, cuando se responde a una cuenta con la variante `B`, entonces la alerta incluye la recomendación general de revisar el espacio y el servicio registra la combinación faltante en el log.</li>
+        <li>Escenario: Recomendación estable durante la ventana. Dado que EXP-01 está en ejecución, cuando el equipo despliega otros cambios del backend, entonces los textos de las recomendaciones no cambian, como exige la condición V-06.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-WS-TS-04 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-WS-TS-04</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-01</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Registrar la acción del usuario ante una alerta</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero registrar que el usuario aplicó la recomendación de una alerta a través de la API, para que la alerta cuente como atendida en la medida M-01.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Escenario: Registrar acción. Dado que el endpoint "/api/v1/alerts/{alertId}/actions" está disponible y la alerta pertenece a la cuenta, cuando se envía una petición POST autenticada, entonces se recibe una respuesta con estado 201, la alerta pasa a atendida y el contexto Analytics registra `alert_status_changed` (EV-26) con `via` igual a `action`.</li>
+        <li>Escenario: Acción repetida. Dado que la alerta ya tiene una acción registrada, cuando se envía nuevamente la petición POST, entonces se recibe una respuesta con estado 409 y no se registra un segundo evento.</li>
+        <li>Escenario: Alerta de otra cuenta. Dado que la alerta no pertenece a la cuenta autenticada, cuando se envía la petición POST, entonces se recibe una respuesta con estado 404.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
 
 <!-- ========== HISTORIA TB-WA-US-01 ========== -->
 <table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
@@ -599,13 +696,13 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Ver el estado del aire en lenguaje claro en la aplicación web</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Consultar la recomendación de una alerta y registrar la acción en la aplicación web</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
   </tr>
   <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero ver el estado de la calidad del aire de cada dispositivo como un nivel con etiqueta textual y una explicación breve, para que pueda entender si el ambiente es seguro sin interpretar valores técnicos.</td>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero ver junto a cada alerta activa qué acción tomar y registrar que la apliqué, para que pueda responder al problema y dejar constancia de lo que hice.</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
@@ -613,11 +710,10 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
       <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que el Usuario pertenece al grupo experimental y consulta un dispositivo con lecturas recientes, cuando el sistema calcula el estado del aire, entonces el sistema presenta el nivel (Bueno, Moderado o Crítico), su etiqueta textual y una explicación de una oración sobre su significado.</li>
-        <li>Dado que el Usuario pertenece al grupo de control, cuando consulta el mismo dispositivo, entonces el sistema presenta los valores numéricos de cada métrica sin la explicación en lenguaje claro.</li>
-        <li>Dado que el sistema recibe una nueva lectura que cambia el nivel del dispositivo, cuando el Usuario mantiene abierta la consulta, entonces el sistema actualiza el nivel, la etiqueta y la explicación sin requerir una nueva consulta.</li>
-        <li>Dado que el dispositivo no reporta lecturas en los últimos 10 minutos, cuando el Usuario consulta su estado, entonces el sistema indica que el estado no está disponible y muestra la hora de la última lectura recibida.</li>
-        <li>Dado que el sistema presenta el estado del aire al Usuario, cuando la información queda disponible, entonces el sistema registra el evento air_status_viewed con la variante asignada.</li>
+        <li>Dado que la cuenta tiene la variante `B` de EXP-01 y existe una alerta activa de CO₂, cuando el Usuario consulta la alerta, entonces el sistema presenta la métrica, el valor, la severidad y la recomendación de ventilar el espacio.</li>
+        <li>Dado que la cuenta tiene la variante `A` de EXP-01, cuando el Usuario consulta una alerta activa, entonces el sistema presenta la métrica, el valor y la severidad sin recomendación.</li>
+        <li>Dado que el Usuario de la variante `B` aplicó la recomendación, cuando registra la acción, entonces el sistema marca la alerta como atendida y registra `alert_action_done` (EV-12) con los segundos transcurridos desde la emisión.</li>
+        <li>Dado que la recomendación queda visible para el Usuario, cuando el sistema la presenta, entonces el sistema registra `recommendation_viewed` (EV-11) con `alert_id` y `recommendation_id`.</li>
       </ul>
     </td>
   </tr>
@@ -639,13 +735,13 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Ver el estado del aire en lenguaje claro en la aplicación móvil</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Consultar la recomendación de una alerta y registrar la acción en la aplicación móvil</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
   </tr>
   <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero ver en la aplicación móvil el estado del aire de mis espacios como un nivel con etiqueta textual y una explicación breve, para que pueda entender la situación desde el celular en pocos segundos.</td>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero ver en el celular qué acción tomar ante una alerta y registrar que la apliqué, para que pueda actuar desde donde esté.</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
@@ -653,126 +749,10 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
       <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que el Usuario pertenece al grupo experimental y tiene dispositivos con lecturas recientes, cuando consulta el dashboard, entonces el sistema presenta para cada espacio el nivel, su etiqueta textual y una explicación de una oración.</li>
-        <li>Dado que el Usuario pertenece al grupo de control, cuando consulta el dashboard, entonces el sistema presenta los valores numéricos de cada métrica sin la explicación en lenguaje claro.</li>
-        <li>Dado que el nivel de un espacio es Crítico, cuando el sistema presenta el estado, entonces el sistema distingue el nivel mediante la etiqueta textual y un ícono, además del color.</li>
-        <li>Dado que el sistema presenta el estado del aire al Usuario, cuando la información queda disponible, entonces el sistema registra el evento air_status_viewed con la plataforma móvil y la variante asignada.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-<!-- ========== HISTORIA TB-WA-US-02 ========== -->
-<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-WA-US-02</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Usuario</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-01</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Consultar valores de referencia al configurar un umbral</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero conocer un valor de referencia sugerido para cada métrica al configurar un umbral, para que pueda definir límites de alerta adecuados sin conocimientos técnicos.</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
-      <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que el Usuario inicia la configuración de un umbral de PM2.5, cuando el sistema presenta los datos de la métrica, entonces el sistema sugiere 15 µg/m³ como valor de referencia e indica que corresponde a la guía de la Organización Mundial de la Salud para el promedio de 24 horas.</li>
-        <li>Dado que el Usuario inicia la configuración de un umbral de CO₂, cuando el sistema presenta los datos de la métrica, entonces el sistema sugiere 1000 ppm como valor de referencia de ventilación adecuada.</li>
-        <li>Dado que el Usuario acepta el valor sugerido, cuando guarda el umbral, entonces el sistema registra el umbral y el evento threshold_suggestion_accepted.</li>
-        <li>Dado que el Usuario ingresa un valor distinto al sugerido, cuando guarda el umbral, entonces el sistema registra el valor ingresado y el evento threshold_suggestion_modified.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-<!-- ========== HISTORIA TB-WS-TS-01 ========== -->
-<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-WS-TS-01</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-02</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Asociar una recomendación a cada alerta</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero que el servicio de alertas asocie una recomendación a cada alerta según la métrica y la gravedad, para que las aplicaciones web y móvil la presenten sin duplicar reglas de negocio.</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
-      <ul style="margin: 0; padding-left: 20px;">
-        <li>Escenario: Consultar alerta con recomendación. Dado que el endpoint "/api/v1/alerts" está disponible y el usuario pertenece al grupo experimental, cuando se envía una petición GET, entonces se recibe una respuesta con estado 200 y cada alerta incluye los campos `recommendationCode` y `recommendationText`.</li>
-        <li>Escenario: Combinación sin recomendación configurada. Dado que no existe una recomendación para la combinación de métrica y gravedad de una alerta, cuando se envía una petición GET a "/api/v1/alerts", entonces la alerta incluye la recomendación general `REVIEW_SPACE` y el servicio registra la combinación faltante en el log.</li>
-        <li>Escenario: Usuario del grupo de control. Dado que el usuario pertenece al grupo de control, cuando se envía una petición GET a "/api/v1/alerts", entonces se recibe una respuesta con estado 200 y las alertas no incluyen los campos de recomendación.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-<!-- ========== HISTORIA TB-WA-US-03 ========== -->
-<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-WA-US-03</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Usuario</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-02</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Recibir una recomendación junto a la alerta en la aplicación web</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero que cada alerta activa explique el riesgo y sugiera una acción concreta, para que pueda responder al problema sin conocer los valores técnicos de cada métrica.</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
-      <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que el Usuario pertenece al grupo experimental y existe una alerta activa de CO₂, cuando consulta sus alertas activas, entonces el sistema presenta una explicación breve del riesgo y la acción recomendada de ventilar el espacio.</li>
-        <li>Dado que el Usuario pertenece al grupo experimental y existe una alerta activa de PM2.5, cuando consulta sus alertas activas, entonces el sistema presenta una explicación breve del riesgo y la acción recomendada correspondiente a esa métrica.</li>
-        <li>Dado que el Usuario pertenece al grupo de control, cuando consulta sus alertas activas, entonces el sistema presenta la métrica, el valor y la gravedad sin recomendación.</li>
-        <li>Dado que el sistema presenta una alerta al Usuario, cuando la información queda disponible, entonces el sistema registra el evento alert_viewed con la variante asignada.</li>
+        <li>Dado que la cuenta tiene la variante `B` de EXP-01 y existe una alerta activa, cuando el Usuario consulta la alerta, entonces el sistema presenta la recomendación que corresponde a la métrica y la severidad.</li>
+        <li>Dado que la cuenta tiene la variante `A` de EXP-01, cuando el Usuario consulta la alerta, entonces el sistema presenta la métrica, el valor y la severidad sin recomendación.</li>
+        <li>Dado que el Usuario de la variante `B` registra que aplicó la recomendación, cuando el servicio confirma la acción, entonces el sistema muestra la alerta como atendida y registra `alert_action_done` (EV-12).</li>
+        <li>Dado que el Usuario reconoce una alerta sin registrar una acción, cuando el servicio confirma el reconocimiento, entonces el sistema registra `alert_acknowledged` (EV-13), que también cuenta para M-01.</li>
       </ul>
     </td>
   </tr>
@@ -790,11 +770,11 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
     <td style="border: 1px solid #ccc; padding: 8px;">TB-MA-US-02</td>
     <td style="border: 1px solid #ccc; padding: 8px;">Usuario</td>
     <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-02</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-01</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Recibir notificaciones push con recomendación</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Recibir la recomendación en la notificación push de una alerta</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
@@ -808,9 +788,163 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
       <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que el Usuario pertenece al grupo experimental y se genera una alerta en uno de sus espacios, cuando el sistema envía la notificación push, entonces la notificación incluye la métrica, el nombre del espacio y la acción recomendada.</li>
-        <li>Dado que el Usuario pertenece al grupo de control y se genera una alerta, cuando el sistema envía la notificación push, entonces la notificación incluye la métrica, el nombre del espacio y el valor medido.</li>
-        <li>Dado que el Usuario recibe una notificación push de alerta, cuando la abre, entonces el sistema registra el evento alert_notification_opened con la variante asignada y el tiempo transcurrido desde el envío.</li>
+        <li>Dado que la cuenta tiene la variante `B` de EXP-01 y se emite una alerta en uno de sus espacios, cuando el sistema envía la notificación push, entonces la notificación incluye la métrica, el nombre del espacio y la recomendación.</li>
+        <li>Dado que la cuenta tiene la variante `A` de EXP-01, cuando el sistema envía la notificación push de una alerta, entonces la notificación incluye la métrica, el nombre del espacio y el valor medido.</li>
+        <li>Dado que el Usuario abre la aplicación desde la notificación, cuando la alerta queda visible, entonces el sistema registra `push_opened` (EV-22) con `notification_id` y `alert_id`.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-LP-TS-01 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-LP-TS-01</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-02</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Asignar las variantes factoriales de la landing page</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero asignar a cada visitante una combinación de EXP-02 y EXP-05 con una cookie, para que ambos experimentos compartan el tráfico de la landing page en el diseño factorial 2×2 de la sección 8.2.4.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Dado que un visitante acepta las cookies, cuando carga la landing page por primera vez, entonces el sitio crea un `anonymous_id` y asigna con hashes independientes una variante de EXP-02 y una de EXP-05, lo que produce una de las cuatro combinaciones.</li>
+        <li>Dado que el visitante ya tiene una combinación asignada, cuando vuelve a la landing page, entonces el sitio presenta la misma combinación.</li>
+        <li>Dado que el visitante ve por primera vez la variante de un experimento, cuando la condición se presenta, entonces el sitio registra `experiment_exposure` (EV-01) una sola vez por experimento.</li>
+        <li>Dado que el visitante no acepta las cookies, cuando carga la landing page, entonces el sitio presenta la versión de control de ambos experimentos y no registra ningún evento, en línea con la Ley N.º 29733 citada en la sección 8.2.8.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-LP-US-01 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-LP-US-01</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Visitante</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-02</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Conocer el precio total desde la primera vista de la landing page</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Visitante, quiero ver el precio del dispositivo y del plan Premium en la primera vista de la landing page, para que pueda estimar el costo de Clair antes de decidir si me registro.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Dado que el Visitante tiene la variante `B` de EXP-02, cuando carga la landing page, entonces la primera vista presenta el precio del dispositivo Clair Alpha, el plan Premium de S/ 29.90 al mes, el desglose entre pago único y pago mensual y la existencia del plan Free.</li>
+        <li>Dado que el Visitante tiene la variante `A` de EXP-02, cuando carga la landing page, entonces la primera vista presenta la propuesta de valor actual sin precios.</li>
+        <li>Dado que la información de precios queda visible al menos un segundo, cuando el sitio lo detecta, entonces el sitio registra `pricing_section_viewed` (EV-02) con la variante y la ubicación.</li>
+        <li>Dado que el Visitante selecciona el enlace hacia la página de precios o hacia el registro, cuando el sitio lo procesa, entonces el sitio registra `pricing_cta_clicked` (EV-03) o `signup_cta_clicked` (EV-07) según corresponda.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-SP-02 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-SP-02</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-03</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Definir la herramienta de la prueba de 5 segundos</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero evaluar Maze, Lyssna y un formulario con imágenes para la prueba de 5 segundos de EXP-03, para que el equipo elija la opción que permite reclutar 90 participantes entre grupos con el presupuesto disponible.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Dado que se revisan las tres opciones de la sección 8.2.6, cuando se comparan la asignación entre grupos, el límite de participantes del plan gratuito, el control del tiempo de exposición y la exportación de respuestas, entonces se presenta un documento con la opción elegida y su justificación.</li>
+        <li>Dado que se eligió una opción, cuando se prepara una prueba piloto con tres personas del equipo, entonces la prueba muestra una sola versión por participante durante cinco segundos y exporta la respuesta de cada uno.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-WA-US-02 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-WA-US-02</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Usuario</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-03</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Ver el estado del aire con color, ícono y etiqueta en la aplicación web</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero que el estado del aire de cada espacio y dispositivo se exprese con color, ícono y la etiqueta Bueno, Moderado o Malo, para que pueda entenderlo sin depender solo del color.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Dado que el dispositivo tiene lecturas recientes y ninguna supera su umbral, cuando el Usuario consulta su estado, entonces el sistema presenta el nivel Bueno con su color, su ícono y su etiqueta.</li>
+        <li>Dado que la evaluación más reciente del dispositivo tiene severidad LOW o WARNING, cuando el Usuario consulta su estado, entonces el sistema presenta el nivel Moderado; y si tiene severidad CRITICAL, entonces presenta el nivel Malo.</li>
+        <li>Dado que el Usuario consulta el estado del aire en cualquier vista, cuando el sistema presenta el nivel, entonces el sistema ofrece una leyenda accesible que explica cada nivel y tiene un nombre legible por lectores de pantalla.</li>
+        <li>Dado que el dispositivo no envía lecturas en los últimos 10 minutos, cuando el Usuario consulta su estado, entonces el sistema indica que el estado no está disponible y la hora de la última lectura.</li>
       </ul>
     </td>
   </tr>
@@ -827,18 +961,18 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;">TB-MA-US-03</td>
     <td style="border: 1px solid #ccc; padding: 8px;">Usuario</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-02</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-03</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Indicar la acción tomada ante una alerta</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Ver el estado del aire con color, ícono y etiqueta en la aplicación móvil</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
   </tr>
   <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero indicar qué hice después de recibir una alerta, para que Clair conserve un historial de mis acciones y pueda evaluar la utilidad de sus recomendaciones.</td>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero que el dashboard móvil muestre el estado del aire con color, ícono y etiqueta, para que pueda entenderlo de un vistazo incluso bajo luz solar directa.</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
@@ -846,9 +980,47 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
       <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que existe una alerta activa, cuando el Usuario indica que aplicó la recomendación, que realizó otra acción o que no realizó ninguna, entonces el sistema registra la respuesta con la fecha y la hora.</li>
-        <li>Dado que el Usuario registró una acción, cuando la métrica vuelve a un nivel normal dentro de los 30 minutos siguientes, entonces el sistema marca la alerta como resuelta después de una acción del Usuario.</li>
-        <li>Dado que el Usuario registra una respuesta, cuando el sistema la almacena, entonces el sistema registra el evento alert_action_reported con el tipo de respuesta y la variante asignada.</li>
+        <li>Dado que el Usuario consulta el dashboard, cuando el sistema presenta el estado de cada espacio, entonces el sistema usa los mismos niveles, etiquetas e íconos que la aplicación web.</li>
+        <li>Dado que el Usuario consulta la leyenda del estado, cuando el sistema la presenta, entonces el sistema explica qué significa cada nivel y qué acción general se sugiere.</li>
+        <li>Dado que el equipo prepara el material de EXP-03, cuando captura la versión con etiqueta y la versión de control, entonces ambas capturas usan los mismos datos y solo difieren en la etiqueta y la leyenda.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-WS-TS-05 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-WS-TS-05</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-04</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Consultar las plantillas de reglas de alerta</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero obtener las plantillas de reglas a través de la API, para que la aplicación móvil precargue las métricas y los umbrales de cada plantilla.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Escenario: Listar plantillas. Dado que el endpoint "/api/v1/rule-templates" está disponible, cuando se envía una petición GET autenticada, entonces se recibe una respuesta con estado 200 con las plantillas Oficina, Dormitorio y Local con público, cada una con sus métricas y valores de umbral.</li>
+        <li>Escenario: Crear la regla desde una plantilla. Dado que el endpoint "/api/v1/devices/{deviceId}/thresholds" está disponible, cuando se envía una petición POST con los valores de una plantilla y el campo `template_id`, entonces se recibe una respuesta con estado 201 y el umbral queda asociado a la plantilla de origen.</li>
+        <li>Escenario: Petición sin autenticación. Dado que el endpoint "/api/v1/rule-templates" está disponible, cuando se envía una petición GET sin token, entonces se recibe una respuesta con estado 401.</li>
       </ul>
     </td>
   </tr>
@@ -864,96 +1036,19 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;">TB-MA-US-04</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Usuario</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-03</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Recibir un resumen semanal de la calidad del aire</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero recibir cada semana un resumen del estado del aire de mis espacios, para que pueda revisar su evolución sin consultar la aplicación todos los días.</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
-      <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que el Usuario tiene al menos un dispositivo con lecturas en los últimos 7 días, cuando llega el lunes a las 08:00 en hora de Lima, entonces el sistema envía una notificación push con el porcentaje del tiempo en nivel Bueno, la cantidad de alertas y el espacio con más alertas.</li>
-        <li>Dado que el Usuario no tiene lecturas en los últimos 7 días, cuando llega el horario del resumen, entonces el sistema envía un aviso de que sus dispositivos no reportan datos.</li>
-        <li>Dado que el Usuario desactivó el resumen semanal en sus preferencias, cuando llega el horario del resumen, entonces el sistema no envía la notificación.</li>
-        <li>Dado que el Usuario abre el resumen semanal, cuando el sistema presenta el detalle, entonces el sistema registra el evento weekly_summary_opened.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-<!-- ========== HISTORIA TB-MA-US-05 ========== -->
-<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-MA-US-05</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Usuario</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-03</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Seguir una guía de primeros pasos sin dispositivos vinculados</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario recién registrado, quiero que la aplicación me indique los pasos para vincular mi primer dispositivo, para que pueda empezar a monitorear sin buscar ayuda externa.</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
-      <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que el Usuario no tiene dispositivos vinculados, cuando consulta el dashboard, entonces el sistema informa que aún no existen dispositivos y presenta los pasos para crear un espacio y reclamar un dispositivo.</li>
-        <li>Dado que el Usuario completa el reclamo de su primer dispositivo, cuando el sistema confirma la vinculación, entonces el sistema registra el evento first_device_claimed con el tiempo transcurrido desde el registro de la cuenta.</li>
-        <li>Dado que el Usuario ya tiene dispositivos vinculados, cuando consulta el dashboard, entonces el sistema no presenta la guía de primeros pasos.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-<!-- ========== HISTORIA TB-LP-US-01 ========== -->
-<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-LP-US-01</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Visitante del segmento administradores</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Usuario del segmento Home User</td>
     <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
     <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-04</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Conocer resultados de establecimientos que usan Clair</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Crear una regla de alerta a partir de una plantilla</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
   </tr>
   <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Visitante del segmento administradores, quiero conocer resultados concretos y testimonios de establecimientos que usan Clair, para que pueda confiar en que la solución produce mejoras reales.</td>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario del segmento Home User, quiero elegir una plantilla al crear una regla de alerta, para que la regla quede configurada en menos pasos y pueda ajustarla si lo necesito.</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
@@ -961,85 +1056,11 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
       <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que el Visitante accede a la sección de resultados, cuando el sitio presenta la información, entonces el sitio muestra al menos dos resultados con el tipo de establecimiento, la métrica que mejoró y el periodo de medición.</li>
-        <li>Dado que el sitio publica un testimonio, cuando el Visitante lo consulta, entonces el testimonio corresponde a una persona que autorizó por escrito el uso de su nombre y de su opinión.</li>
-        <li>Dado que el Visitante llega a la sección de resultados, cuando la sección se presenta, entonces el sitio registra el evento results_section_viewed.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-<!-- ========== HISTORIA TB-LP-US-02 ========== -->
-<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-LP-US-02</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Visitante del segmento administradores</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-04</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Solicitar una demostración de Clair</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Visitante del segmento administradores, quiero solicitar una demostración de Clair dejando mis datos de contacto, para que pueda evaluar el producto en mi establecimiento antes de contratarlo.</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
-      <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que el Visitante ingresa su nombre, correo electrónico y tipo de establecimiento, cuando envía la solicitud, entonces el sitio registra la solicitud y confirma que el equipo comercial lo contactará en un plazo de dos días hábiles.</li>
-        <li>Dado que el Visitante ingresa un correo electrónico con formato inválido, cuando envía la solicitud, entonces el sitio indica el error y no registra la solicitud.</li>
-        <li>Dado que el Visitante envía una solicitud válida, cuando el sitio la registra, entonces el sitio registra el evento demo_requested con la variante del llamado a la acción que vio el Visitante.</li>
-      </ul>
-    </td>
-  </tr>
-</table>
-
-<!-- ========== HISTORIA TB-LP-US-03 ========== -->
-<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-LP-US-03</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Visitante</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-04</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Conocer qué incluye cada plan y el costo inicial total</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Visitante, quiero conocer qué incluye cada plan y cuánto pagaré en total al empezar, para que pueda comparar las opciones sin dudas sobre costos ocultos.</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
-  </tr>
-  <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
-      <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que el Visitante consulta los planes, cuando el sitio presenta cada opción, entonces el sitio indica si el plan incluye el dispositivo Clair Alpha o si este se adquiere por separado.</li>
-        <li>Dado que el Visitante consulta un plan, cuando el sitio presenta el precio, entonces el sitio muestra el costo inicial total, compuesto por el dispositivo y el primer mes de suscripción.</li>
-        <li>Dado que el Visitante selecciona un plan, cuando el sitio registra la selección, entonces el sitio registra el evento plan_selected con el nombre del plan.</li>
+        <li>Dado que el Usuario tiene la variante `B` de EXP-04 asignada por Firebase Remote Config, cuando inicia la creación de una regla, entonces el sistema ofrece las plantillas Oficina, Dormitorio y Local con público, y registra `rule_creation_started` (EV-14) con `has_templates` verdadero.</li>
+        <li>Dado que el Usuario elige una plantilla, cuando el sistema la aplica, entonces el sistema precarga sus métricas y umbrales, permite modificarlos y registra `rule_template_selected` (EV-15).</li>
+        <li>Dado que el Usuario tiene la variante `A` de EXP-04, cuando inicia la creación de una regla, entonces el sistema presenta el flujo actual de reglas personalizadas.</li>
+        <li>Dado que el Usuario guarda la regla, cuando el servicio la confirma, entonces el sistema registra `rule_saved` (EV-18) con `duration_ms`; y si sale del flujo sin guardar, entonces registra `rule_creation_abandoned` (EV-19) con el último paso alcanzado.</li>
+        <li>Dado que un valor ingresado no es válido, cuando el sistema valida el formulario, entonces el sistema indica el campo y el motivo, y registra `rule_validation_error` (EV-17).</li>
       </ul>
     </td>
   </tr>
@@ -1061,13 +1082,13 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Investigar herramientas de feature flags y analítica de producto</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Definir el método de comparación del sensor con un equipo de referencia</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
   </tr>
   <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero evaluar herramientas de feature flags y analítica de producto compatibles con Angular, Flutter y Spring Boot, para elegir la que permita asignar variantes y medir eventos con el menor costo de integración.</td>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero definir cómo comparar las lecturas de Clair Alpha con un equipo de referencia durante 48 horas, para que la sección de precisión de EXP-05 publique evidencia verificable y no afirmaciones sin sustento.</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
@@ -1075,8 +1096,202 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
       <ul style="margin: 0; padding-left: 20px;">
-        <li>Dado que se realiza la investigación de herramientas como PostHog, GrowthBook y Firebase Remote Config con Google Analytics 4, cuando se evalúan la disponibilidad de SDK para Angular, Flutter y Java, la asignación estable de variantes por usuario, la exportación de eventos, el costo del plan gratuito y el tratamiento de datos personales, entonces se presenta un documento comparativo con la herramienta recomendada.</li>
-        <li>Dado que se eligió una herramienta, cuando se construye un prototipo mínimo, entonces el prototipo asigna una variante a un usuario de prueba y registra un evento desde la aplicación web y desde la aplicación móvil.</li>
+        <li>Dado que se investiga qué equipo de referencia puede conseguir el equipo para CO₂ y PM2.5, cuando se evalúan su disponibilidad, su certificado de calibración y su costo, entonces se presenta un documento con el equipo elegido o con la conclusión de que no hay uno disponible.</li>
+        <li>Dado que existe un equipo de referencia, cuando se ejecuta una prueba piloto de 48 horas en un mismo espacio, entonces se documentan la diferencia promedio y la diferencia máxima entre ambos equipos para cada métrica.</li>
+        <li>Dado que no se consigue un equipo de referencia, cuando se cierra el spike, entonces la historia TB-LP-US-02 se limita a la ficha técnica y al método de calibración, y el equipo lo comunica antes de lanzar EXP-05.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-LP-US-02 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-LP-US-02</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Visitante</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-05</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Consultar la evidencia de precisión del sensor</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Visitante, quiero consultar la ficha técnica de los sensores, el método de calibración y una comparación con un equipo de referencia, para que pueda evaluar si las mediciones de Clair son confiables.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Dado que el Visitante tiene la variante `B` de EXP-05, cuando recorre la landing page, entonces el sitio presenta la sección de precisión con la ficha técnica de los sensores, el método de calibración y la comparación documentada en TB-SP-01.</li>
+        <li>Dado que el Visitante tiene la variante `A` de EXP-05, cuando recorre la landing page, entonces el sitio no presenta la sección de precisión.</li>
+        <li>Dado que la sección de precisión queda visible al menos un segundo, cuando el sitio lo detecta, entonces el sitio registra `precision_section_viewed` (EV-04) con la variante.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-LP-US-03 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-LP-US-03</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Visitante</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-05</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Responder la encuesta de confianza en las mediciones</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Visitante, quiero indicar cuánto confío en las mediciones de Clair, para que el equipo sepa si la información de la landing page genera confianza.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Dado que el Visitante aceptó las cookies y permanece 30 segundos en la landing page o llega al 50% de su recorrido, cuando se cumple la primera de esas condiciones, entonces el sitio presenta la pregunta "¿Confías en las mediciones de Clair?" con una escala de 1 a 5 y registra `trust_survey_shown` (EV-05).</li>
+        <li>Dado que el Visitante responde la encuesta, cuando el sitio recibe la respuesta, entonces el sitio registra `trust_survey_answered` (EV-06) con el puntaje y no vuelve a presentar la encuesta a ese visitante.</li>
+        <li>Dado que el Visitante cierra la encuesta sin responder, cuando vuelve a la landing page, entonces el sitio no presenta la encuesta otra vez.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-WS-TS-06 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-WS-TS-06</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-06</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Asignar la cohorte de notificaciones al crear la cuenta</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero asignar la variante de EXP-06 en el momento en que se crea una cuenta, para que el efecto de las notificaciones no se confunda con la semana de registro.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Escenario: Asignar al registrarse. Dado que la ventana de reclutamiento de EXP-06 está abierta, cuando se confirma el registro de una cuenta, entonces el servicio asigna la variante `A` o `B` de EXP-06 y la guarda en el campo `experiment_variant` de la cuenta.</li>
+        <li>Escenario: Notificaciones según la variante. Dado que la cuenta tiene la variante `B`, cuando se emite una alerta, entonces el contexto Notifications envía la notificación push; y si tiene la variante `A`, entonces la alerta queda disponible en el panel web sin notificación push.</li>
+        <li>Escenario: Cuenta creada fuera de la ventana. Dado que la ventana de reclutamiento está cerrada, cuando se crea una cuenta, entonces el servicio no la incluye en EXP-06 y aplica la configuración de notificaciones vigente.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-MA-US-05 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-MA-US-05</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Usuario</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-06</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Recibir las alertas como notificaciones push desde el primer uso</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario nuevo, quiero que la aplicación active las notificaciones push al empezar, para que me entere de las alertas sin revisar el panel web.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Dado que la cuenta tiene la variante `B` de EXP-06, cuando el Usuario abre la aplicación por primera vez, entonces el sistema solicita el permiso de notificaciones y registra `push_permission_prompted` (EV-20) y `push_permission_result` (EV-21).</li>
+        <li>Dado que la cuenta tiene la variante `A` de EXP-06, cuando el Usuario abre la aplicación por primera vez, entonces el sistema no solicita el permiso y las alertas quedan disponibles en el panel web.</li>
+        <li>Dado que el Usuario de cualquier variante quiere cambiar sus notificaciones, cuando las activa o desactiva en los ajustes, entonces el sistema respeta su elección y, si las desactiva, registra `push_disabled` (EV-23).</li>
+        <li>Dado que el Usuario inicia una sesión en la aplicación, cuando la sesión comienza, entonces Firebase Analytics registra `session_start` (EV-24), que alimenta las medidas M-07 y M-08.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-WS-TS-01 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-WS-TS-01</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-07</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Asignar la variante de un experimento por cuenta</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero obtener la variante que el backend asigna a cada cuenta en EXP-01 y EXP-06, para que la aplicación web y la aplicación móvil presenten siempre la misma condición a la misma persona.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Escenario: Obtener asignación. Dado que el endpoint "/api/v1/experiments/{experimentId}/assignment" está disponible y el experimento está activo, cuando se envía una petición GET autenticada, entonces se recibe una respuesta con estado 200 y el campo `variant` con el valor `A` (control) o `B` (tratamiento).</li>
+        <li>Escenario: Asignación determinista. Dado que una cuenta ya tiene una variante asignada en un experimento, cuando se envía nuevamente la petición GET, entonces se recibe la misma variante y el campo `experiment_variant` de la cuenta en el contexto IAM no cambia.</li>
+        <li>Escenario: Asignación independiente entre experimentos. Dado que la misma cuenta participa en EXP-01 y EXP-06, cuando se consulta la asignación de cada experimento, entonces cada variante sale de un hash distinto del identificador de la cuenta, como establece la sección 8.2.4.</li>
+        <li>Escenario: Cuenta excluida. Dado que la cuenta pertenece al equipo o es de demostración, cuando se envía la petición GET, entonces se recibe la variante `A` y el campo `excluded` con valor verdadero, para que el análisis la descarte.</li>
+        <li>Escenario: Experimento inexistente. Dado que no existe un experimento con el identificador indicado, cuando se envía la petición GET, entonces se recibe una respuesta con estado 404.</li>
       </ul>
     </td>
   </tr>
@@ -1094,17 +1309,17 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
     <td style="border: 1px solid #ccc; padding: 8px;">TB-WS-TS-02</td>
     <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
     <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-05</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-07</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Registrar eventos de producto</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Registrar los eventos del servidor del Tracking Plan</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
   </tr>
   <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero enviar eventos de producto a un endpoint del API, para que el equipo cuente con datos de uso para analizar los experimentos.</td>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero que el contexto Analytics registre los eventos del servidor definidos en la sección 8.2.8, para que las medidas M-01, M-12 y M-13 se calculen desde la fuente de verdad del backend.</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
@@ -1112,16 +1327,17 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
       <ul style="margin: 0; padding-left: 20px;">
-        <li>Escenario: Registrar evento exitosamente. Dado que el endpoint "/api/v1/analytics/events" está disponible, cuando se envía una petición POST autenticada con los campos `eventName`, `occurredAt`, `platform` y `variant`, entonces se recibe una respuesta con estado 202.</li>
-        <li>Escenario: Evento sin nombre. Dado que el endpoint "/api/v1/analytics/events" está disponible, cuando se envía una petición POST sin el campo `eventName`, entonces se recibe una respuesta con estado 400.</li>
-        <li>Escenario: Petición sin autenticación. Dado que el endpoint "/api/v1/analytics/events" está disponible, cuando se envía una petición POST sin token, entonces se recibe una respuesta con estado 401.</li>
-        <li>Escenario: Protección de datos personales. Dado que se registra un evento, cuando el servicio lo almacena, entonces el evento conserva un identificador seudonimizado del usuario y no almacena su nombre ni su correo electrónico.</li>
+        <li>Dado que el contexto Alerting emite una alerta, cuando se completa la emisión, entonces el contexto Analytics registra el evento `alert_emitted` (EV-25) con `alert_id`, `space_id`, `device_id`, `metric`, `severity`, `reading_at` y `emitted_at`.</li>
+        <li>Dado que una alerta pasa a atendida o reconocida, cuando el contexto Alerting guarda el cambio, entonces el contexto Analytics registra `alert_status_changed` (EV-26) con `status`, `via` y `changed_at`.</li>
+        <li>Dado que el contexto Notifications envía una notificación push, cuando FCM confirma o no confirma la entrega, entonces el contexto Analytics registra `push_sent` (EV-27) y, si corresponde, `push_delivered` (EV-28).</li>
+        <li>Dado que un dispositivo nuevo envía su primera lectura, cuando el contexto Evaluation la procesa, entonces el contexto Analytics registra `first_reading_received` (EV-29) con los minutos transcurridos desde el registro de la cuenta.</li>
+        <li>Dado que se registra cualquier evento del servidor, cuando el contexto Analytics lo almacena, entonces el evento incluye las propiedades comunes de la sección 8.2.8 y no contiene nombre, correo ni teléfono del usuario.</li>
       </ul>
     </td>
   </tr>
 </table>
 
-<!-- ========== HISTORIA TB-WS-TS-03 ========== -->
+<!-- ========== HISTORIA TB-WA-TS-01 ========== -->
 <table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
@@ -1130,20 +1346,20 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
   </tr>
   <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-WS-TS-03</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-WA-TS-01</td>
     <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
     <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-05</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-07</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Asignar la variante de un experimento a cada usuario</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Registrar los eventos de la aplicación web y atribuir el registro a la visita</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
   </tr>
   <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero obtener la variante de experimento asignada a un usuario, para que las aplicaciones presenten la condición de control o la experimental de forma consistente.</td>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero que la aplicación web envíe a Google Analytics 4 los eventos del Tracking Plan y enlace el identificador anónimo con la cuenta al registrarse, para que la conversión a registro (M-02) se calcule desde la primera visita a la landing page.</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
@@ -1151,16 +1367,16 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
       <ul style="margin: 0; padding-left: 20px;">
-        <li>Escenario: Obtener asignación. Dado que el endpoint "/api/v1/experiments/{experimentKey}/assignment" está disponible y el experimento está activo, cuando se envía una petición GET autenticada, entonces se recibe una respuesta con estado 200 y el campo `variant` con el valor `control` o `experimental`.</li>
-        <li>Escenario: Asignación estable. Dado que un usuario ya tiene una variante asignada, cuando se envía nuevamente la petición GET, entonces se recibe la misma variante.</li>
-        <li>Escenario: Experimento inactivo. Dado que el experimento no está activo, cuando se envía la petición GET, entonces se recibe una respuesta con estado 200 y el campo `variant` con el valor `control`.</li>
-        <li>Escenario: Exclusión entre experimentos del mismo tema. Dado que el usuario participa en otro experimento activo sobre el mismo tema, cuando se envía la petición GET, entonces se recibe la variante `control` y el campo `excluded` con valor verdadero.</li>
+        <li>Dado que un visitante llega desde la landing page con un `anonymous_id`, cuando abre el formulario de registro, entonces la aplicación web registra `signup_started` (EV-08) con el `source` de la visita.</li>
+        <li>Dado que la cuenta se crea con éxito, cuando el servicio confirma el registro, entonces la aplicación web registra `signup_completed` (EV-09) y enlaza el `anonymous_id` con el `user_id` de la cuenta.</li>
+        <li>Dado que el usuario consulta una alerta, cuando el detalle queda disponible, entonces la aplicación web registra `alert_viewed` (EV-10) con `alert_id`, `severity`, `metric` y `has_recommendation`.</li>
+        <li>Dado que el visitante no aceptó las cookies, cuando ocurre cualquiera de los eventos anteriores, entonces la aplicación web no envía ningún evento a Google Analytics 4.</li>
       </ul>
     </td>
   </tr>
 </table>
 
-<!-- ========== HISTORIA TB-WS-TS-04 ========== -->
+<!-- ========== HISTORIA TB-MA-TS-01 ========== -->
 <table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
@@ -1169,20 +1385,20 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
   </tr>
   <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-WS-TS-04</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-MA-TS-01</td>
     <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
-    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-05</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Alta</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-07</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
-    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Consultar resultados agregados por variante</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Registrar los eventos de la aplicación móvil en Firebase Analytics</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
   </tr>
   <tr>
-    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero consultar los resultados agregados de un experimento por variante, para que el equipo pueda comparar las condiciones sin exportar los eventos manualmente.</td>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero que la aplicación móvil registre en Firebase Analytics los eventos del Tracking Plan con la variante asignada, para que las medidas de EXP-01, EXP-04 y EXP-06 se calculen por grupo.</td>
   </tr>
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
@@ -1190,9 +1406,124 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
   <tr>
     <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
       <ul style="margin: 0; padding-left: 20px;">
-        <li>Escenario: Consultar resultados. Dado que el endpoint "/api/v1/experiments/{experimentKey}/results" está disponible, cuando un usuario con rol administrador envía una petición GET, entonces se recibe una respuesta con estado 200 con la cantidad de usuarios expuestos, la cantidad de conversiones y la tasa de conversión de cada variante.</li>
+        <li>Dado que el usuario ve por primera vez una variante de un experimento, cuando la condición se presenta, entonces la aplicación registra `experiment_exposure` (EV-01) con `experiment_id` y `variant` una sola vez por experimento.</li>
+        <li>Dado que se registra cualquier evento móvil, cuando Firebase Analytics lo recibe, entonces el evento incluye `platform` con valor `mobile`, el `user_id` y el objeto `experiment_variants` de la sección 8.2.8.</li>
+        <li>Dado que el equipo prepara el lanzamiento de un experimento, cuando ejecuta la aplicación en el entorno de pruebas, entonces cada evento móvil del Tracking Plan aparece en Firebase DebugView con su nombre, sus propiedades y sus tipos.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-WS-TS-07 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-WS-TS-07</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Desarrollador</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Media</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-07</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Consultar los resultados agregados por variante</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Desarrollador, quiero consultar los conteos agregados de un experimento por variante, para que el equipo verifique el reparto (V-01), la completitud de eventos (V-02) y prepare el análisis de la sección 8.4.1 sin exportar datos personales.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Escenario: Consultar resultados. Dado que el endpoint "/api/v1/experiments/{experimentId}/results" está disponible, cuando un usuario con rol administrador envía una petición GET, entonces se recibe una respuesta con estado 200 con la cantidad de unidades asignadas, expuestas y convertidas por variante.</li>
+        <li>Escenario: Verificación del reparto. Dado que el experimento tiene unidades asignadas, cuando se consulta el resultado, entonces la respuesta incluye el valor p de la prueba χ² de desbalance de muestra definida en la condición V-01.</li>
         <li>Escenario: Usuario sin permisos. Dado que el endpoint está disponible, cuando un usuario sin rol administrador envía una petición GET, entonces se recibe una respuesta con estado 403.</li>
-        <li>Escenario: Experimento inexistente. Dado que no existe un experimento con la clave indicada, cuando se envía la petición GET, entonces se recibe una respuesta con estado 404.</li>
+        <li>Escenario: Experimento inexistente. Dado que no existe un experimento con el identificador indicado, cuando se envía la petición GET, entonces se recibe una respuesta con estado 404.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-WA-US-03 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-WA-US-03</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Usuario</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Baja</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-08</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Consultar valores de referencia al configurar un umbral en la aplicación web</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario, quiero conocer un valor de referencia para cada métrica al configurar un umbral en la aplicación web, para que pueda definir límites de alerta adecuados sin conocimientos técnicos.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Dado que el Usuario configura un umbral de PM2.5, cuando el sistema presenta los datos de la métrica, entonces el sistema sugiere 15 µg/m³ e indica que corresponde a la guía de la Organización Mundial de la Salud para el promedio de 24 horas.</li>
+        <li>Dado que el Usuario configura un umbral de CO₂, cuando el sistema presenta los datos de la métrica, entonces el sistema sugiere 1000 ppm como referencia de ventilación adecuada.</li>
+        <li>Dado que el Usuario ingresa un valor distinto al sugerido, cuando guarda el umbral, entonces el sistema registra el valor ingresado.</li>
+      </ul>
+    </td>
+  </tr>
+</table>
+
+<!-- ========== HISTORIA TB-MA-US-06 ========== -->
+<table style="border-collapse: collapse; width: 100%; font-family: Arial, sans-serif; font-size: 14px; margin-bottom: 20px;">
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 15%;">Story ID</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 35%;">User</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 20%;">Priority</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #f2f2f2; font-weight: bold; width: 30%;">Epic</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-MA-US-06</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Usuario</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">Baja</td>
+    <td style="border: 1px solid #ccc; padding: 8px;">TB-EP-08</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold; width: 15%;">Title</td>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa;" colspan="3">Seguir una guía de primeros pasos sin dispositivos vinculados</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Description</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">Como Usuario recién registrado, quiero que la aplicación me indique los pasos para vincular mi primer dispositivo, para que pueda empezar a monitorear sin ayuda externa.</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px; background-color: #fafafa; font-weight: bold;" colspan="4">Acceptance Criteria</td>
+  </tr>
+  <tr>
+    <td style="border: 1px solid #ccc; padding: 8px;" colspan="4">
+      <ul style="margin: 0; padding-left: 20px;">
+        <li>Dado que el Usuario no tiene dispositivos vinculados, cuando consulta el dashboard, entonces el sistema informa que aún no hay dispositivos y presenta los pasos para crear un espacio y reclamar un dispositivo.</li>
+        <li>Dado que el Usuario completa la vinculación y el dispositivo envía su primera lectura, cuando el backend la recibe, entonces se registra `first_reading_received` (EV-29), que alimenta la tasa de activación y el tiempo de instalación de la sección 8.2.2.</li>
+        <li>Dado que el Usuario ya tiene dispositivos vinculados, cuando consulta el dashboard, entonces el sistema no presenta la guía de primeros pasos.</li>
       </ul>
     </td>
   </tr>
@@ -1200,107 +1531,531 @@ Los identificadores usan el prefijo `TB` para distinguirlos de las User Stories 
 
 ### 8.3.2. To-Be Product Backlog
 
-El To-Be Product Backlog ordena las 16 historias de la sección 8.3.1 según el valor que aportan a la validación de las hipótesis. Los primeros lugares los ocupan la Spike Story y las Technical Stories de instrumentación, porque ningún experimento puede medirse si antes no existen la asignación de variantes y el registro de eventos. Les siguen las historias de alertas con recomendación (TB-EP-02), que responden a uno de los hallazgos de severidad 3 de la auditoría y a la hipótesis con la métrica de éxito más directa, junto con las historias de comprensión del estado del aire (TB-EP-01). Después se ubican las historias de la landing page (TB-EP-04); la de resultados y testimonios queda al final de ese grupo porque requiere resultados reales y testimonios autorizados antes de publicarse. La guía de primeros pasos, el resumen semanal, la consulta de resultados por variante y los valores de referencia de umbrales cierran el backlog, ya que mejoran el análisis o la experiencia, pero no bloquean el inicio de los experimentos. La estimación usa la escala 1, 2, 3, 5 y 8 del Capítulo III y suma 54 story points.
+El To-Be Product Backlog ordena las 24 historias de la sección 8.3.1 según el valor que aportan a responder las preguntas del Question Backlog (sección 8.1.4). La estimación usa la escala de story points 1, 2, 3, 5 y 8 del Capítulo III y suma 80 puntos. El orden sigue cuatro reglas:
+
+1. **Primero la medición.** La asignación de variantes y los eventos del Tracking Plan (TB-EP-07) ocupan los primeros lugares, porque ningún experimento produce datos útiles sin ellos. Esto incluye la condición V-02, que exige que al menos el 95% de los eventos coincidan con el backend antes de iniciar.
+2. **Después, cada experimento según la prioridad de su pregunta.** EXP-01 responde a Q-01, la pregunta de mayor puntaje, y sostiene la North Star Metric (alertas atendidas por espacio activo por semana). Junto a sus historias va el endpoint de resultados por variante, porque el tablero de salud de la sección 8.2.7 revisa el reparto entre grupos (V-01) desde el primer día.
+3. **Los experimentos que comparten lanzamiento van juntos.** EXP-02 (Q-03, prioridad 2) y EXP-05 (Q-04) se ejecutan en el diseño factorial 2×2 de la landing page, así que sus historias, incluido el spike del equipo de referencia, se ordenan como un solo bloque. Les siguen EXP-03 (Q-05), EXP-04 (Q-06) y EXP-06 (Q-07), en el orden del Question Backlog.
+4. **Al final, las mejoras de la auditoría.** Las dos historias de TB-EP-08 corrigen hallazgos de severidad 2 de la sección 6.4.2. No responden a una pregunta del backlog, y por eso no desplazan a ningún experimento.
 
 | # Orden | User Story ID | Título | Descripción | Story Points ( 1 / 2 / 3 / 5 / 8 ) |
 |---------|---------------|--------|-------------|------------------------------------|
-| 1 | TB-SP-01 | Investigar herramientas de feature flags y analítica de producto | Como Desarrollador, quiero evaluar herramientas de feature flags y analítica de producto compatibles con Angular, Flutter y Spring Boot, para elegir la que permita asignar variantes y medir eventos con el menor costo de integración. | 3 |
-| 2 | TB-WS-TS-02 | Registrar eventos de producto | Como Desarrollador, quiero enviar eventos de producto a un endpoint del API, para que el equipo cuente con datos de uso para analizar los experimentos. | 5 |
-| 3 | TB-WS-TS-03 | Asignar la variante de un experimento a cada usuario | Como Desarrollador, quiero obtener la variante de experimento asignada a un usuario, para que las aplicaciones presenten la condición de control o la experimental de forma consistente. | 5 |
-| 4 | TB-WS-TS-01 | Asociar una recomendación a cada alerta | Como Desarrollador, quiero que el servicio de alertas asocie una recomendación a cada alerta según la métrica y la gravedad, para que las aplicaciones web y móvil la presenten sin duplicar reglas de negocio. | 5 |
-| 5 | TB-WA-US-03 | Recibir una recomendación junto a la alerta en la aplicación web | Como Usuario, quiero que cada alerta activa explique el riesgo y sugiera una acción concreta, para que pueda responder al problema sin conocer los valores técnicos de cada métrica. | 3 |
-| 6 | TB-MA-US-02 | Recibir notificaciones push con recomendación | Como Usuario, quiero que la notificación push de una alerta incluya la acción recomendada, para que pueda actuar aunque no abra la aplicación. | 5 |
-| 7 | TB-WA-US-01 | Ver el estado del aire en lenguaje claro en la aplicación web | Como Usuario, quiero ver el estado de la calidad del aire de cada dispositivo como un nivel con etiqueta textual y una explicación breve, para que pueda entender si el ambiente es seguro sin interpretar valores técnicos. | 3 |
-| 8 | TB-MA-US-01 | Ver el estado del aire en lenguaje claro en la aplicación móvil | Como Usuario, quiero ver en la aplicación móvil el estado del aire de mis espacios como un nivel con etiqueta textual y una explicación breve, para que pueda entender la situación desde el celular en pocos segundos. | 3 |
-| 9 | TB-MA-US-03 | Indicar la acción tomada ante una alerta | Como Usuario, quiero indicar qué hice después de recibir una alerta, para que Clair conserve un historial de mis acciones y pueda evaluar la utilidad de sus recomendaciones. | 2 |
-| 10 | TB-LP-US-02 | Solicitar una demostración de Clair | Como Visitante del segmento administradores, quiero solicitar una demostración de Clair dejando mis datos de contacto, para que pueda evaluar el producto en mi establecimiento antes de contratarlo. | 3 |
-| 11 | TB-LP-US-03 | Conocer qué incluye cada plan y el costo inicial total | Como Visitante, quiero conocer qué incluye cada plan y cuánto pagaré en total al empezar, para que pueda comparar las opciones sin dudas sobre costos ocultos. | 2 |
-| 12 | TB-LP-US-01 | Conocer resultados de establecimientos que usan Clair | Como Visitante del segmento administradores, quiero conocer resultados concretos y testimonios de establecimientos que usan Clair, para que pueda confiar en que la solución produce mejoras reales. | 2 |
-| 13 | TB-MA-US-05 | Seguir una guía de primeros pasos sin dispositivos vinculados | Como Usuario recién registrado, quiero que la aplicación me indique los pasos para vincular mi primer dispositivo, para que pueda empezar a monitorear sin buscar ayuda externa. | 3 |
-| 14 | TB-MA-US-04 | Recibir un resumen semanal de la calidad del aire | Como Usuario, quiero recibir cada semana un resumen del estado del aire de mis espacios, para que pueda revisar su evolución sin consultar la aplicación todos los días. | 5 |
-| 15 | TB-WS-TS-04 | Consultar resultados agregados por variante | Como Desarrollador, quiero consultar los resultados agregados de un experimento por variante, para que el equipo pueda comparar las condiciones sin exportar los eventos manualmente. | 3 |
-| 16 | TB-WA-US-02 | Consultar valores de referencia al configurar un umbral | Como Usuario, quiero conocer un valor de referencia sugerido para cada métrica al configurar un umbral, para que pueda definir límites de alerta adecuados sin conocimientos técnicos. | 2 |
+| 1 | TB-WS-TS-01 | Asignar la variante de un experimento por cuenta | Como Desarrollador, quiero obtener la variante que el backend asigna a cada cuenta en EXP-01 y EXP-06, para que la aplicación web y la aplicación móvil presenten siempre la misma condición a la misma persona. | 5 |
+| 2 | TB-WS-TS-02 | Registrar los eventos del servidor del Tracking Plan | Como Desarrollador, quiero que el contexto Analytics registre los eventos del servidor definidos en la sección 8.2.8, para que las medidas M-01, M-12 y M-13 se calculen desde la fuente de verdad del backend. | 5 |
+| 3 | TB-WA-TS-01 | Registrar los eventos de la aplicación web y atribuir el registro a la visita | Como Desarrollador, quiero que la aplicación web envíe a Google Analytics 4 los eventos del Tracking Plan y enlace el identificador anónimo con la cuenta al registrarse, para que la conversión a registro (M-02) se calcule desde la primera visita a la landing page. | 3 |
+| 4 | TB-MA-TS-01 | Registrar los eventos de la aplicación móvil en Firebase Analytics | Como Desarrollador, quiero que la aplicación móvil registre en Firebase Analytics los eventos del Tracking Plan con la variante asignada, para que las medidas de EXP-01, EXP-04 y EXP-06 se calculen por grupo. | 3 |
+| 5 | TB-WS-TS-03 | Asociar una recomendación a cada alerta según métrica y severidad | Como Desarrollador, quiero que el contexto Alerting asocie una recomendación a cada alerta según la métrica y la severidad, para que la aplicación web, la aplicación móvil y las notificaciones la presenten sin duplicar reglas de negocio. | 5 |
+| 6 | TB-WS-TS-04 | Registrar la acción del usuario ante una alerta | Como Desarrollador, quiero registrar que el usuario aplicó la recomendación de una alerta a través de la API, para que la alerta cuente como atendida en la medida M-01. | 3 |
+| 7 | TB-WA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación web | Como Usuario, quiero ver junto a cada alerta activa qué acción tomar y registrar que la apliqué, para que pueda responder al problema y dejar constancia de lo que hice. | 3 |
+| 8 | TB-MA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación móvil | Como Usuario, quiero ver en el celular qué acción tomar ante una alerta y registrar que la apliqué, para que pueda actuar desde donde esté. | 3 |
+| 9 | TB-MA-US-02 | Recibir la recomendación en la notificación push de una alerta | Como Usuario, quiero que la notificación push de una alerta incluya la acción recomendada, para que pueda actuar aunque no abra la aplicación. | 3 |
+| 10 | TB-WS-TS-07 | Consultar los resultados agregados por variante | Como Desarrollador, quiero consultar los conteos agregados de un experimento por variante, para que el equipo verifique el reparto (V-01), la completitud de eventos (V-02) y prepare el análisis de la sección 8.4.1 sin exportar datos personales. | 5 |
+| 11 | TB-LP-TS-01 | Asignar las variantes factoriales de la landing page | Como Desarrollador, quiero asignar a cada visitante una combinación de EXP-02 y EXP-05 con una cookie, para que ambos experimentos compartan el tráfico de la landing page en el diseño factorial 2×2 de la sección 8.2.4. | 5 |
+| 12 | TB-LP-US-01 | Conocer el precio total desde la primera vista de la landing page | Como Visitante, quiero ver el precio del dispositivo y del plan Premium en la primera vista de la landing page, para que pueda estimar el costo de Clair antes de decidir si me registro. | 2 |
+| 13 | TB-SP-01 | Definir el método de comparación del sensor con un equipo de referencia | Como Desarrollador, quiero definir cómo comparar las lecturas de Clair Alpha con un equipo de referencia durante 48 horas, para que la sección de precisión de EXP-05 publique evidencia verificable y no afirmaciones sin sustento. | 3 |
+| 14 | TB-LP-US-02 | Consultar la evidencia de precisión del sensor | Como Visitante, quiero consultar la ficha técnica de los sensores, el método de calibración y una comparación con un equipo de referencia, para que pueda evaluar si las mediciones de Clair son confiables. | 3 |
+| 15 | TB-LP-US-03 | Responder la encuesta de confianza en las mediciones | Como Visitante, quiero indicar cuánto confío en las mediciones de Clair, para que el equipo sepa si la información de la landing page genera confianza. | 2 |
+| 16 | TB-SP-02 | Definir la herramienta de la prueba de 5 segundos | Como Desarrollador, quiero evaluar Maze, Lyssna y un formulario con imágenes para la prueba de 5 segundos de EXP-03, para que el equipo elija la opción que permite reclutar 90 participantes entre grupos con el presupuesto disponible. | 2 |
+| 17 | TB-WA-US-02 | Ver el estado del aire con color, ícono y etiqueta en la aplicación web | Como Usuario, quiero que el estado del aire de cada espacio y dispositivo se exprese con color, ícono y la etiqueta Bueno, Moderado o Malo, para que pueda entenderlo sin depender solo del color. | 3 |
+| 18 | TB-MA-US-03 | Ver el estado del aire con color, ícono y etiqueta en la aplicación móvil | Como Usuario, quiero que el dashboard móvil muestre el estado del aire con color, ícono y etiqueta, para que pueda entenderlo de un vistazo incluso bajo luz solar directa. | 3 |
+| 19 | TB-WS-TS-05 | Consultar las plantillas de reglas de alerta | Como Desarrollador, quiero obtener las plantillas de reglas a través de la API, para que la aplicación móvil precargue las métricas y los umbrales de cada plantilla. | 3 |
+| 20 | TB-MA-US-04 | Crear una regla de alerta a partir de una plantilla | Como Usuario del segmento Home User, quiero elegir una plantilla al crear una regla de alerta, para que la regla quede configurada en menos pasos y pueda ajustarla si lo necesito. | 5 |
+| 21 | TB-WS-TS-06 | Asignar la cohorte de notificaciones al crear la cuenta | Como Desarrollador, quiero asignar la variante de EXP-06 en el momento en que se crea una cuenta, para que el efecto de las notificaciones no se confunda con la semana de registro. | 3 |
+| 22 | TB-MA-US-05 | Recibir las alertas como notificaciones push desde el primer uso | Como Usuario nuevo, quiero que la aplicación active las notificaciones push al empezar, para que me entere de las alertas sin revisar el panel web. | 3 |
+| 23 | TB-WA-US-03 | Consultar valores de referencia al configurar un umbral en la aplicación web | Como Usuario, quiero conocer un valor de referencia para cada métrica al configurar un umbral en la aplicación web, para que pueda definir límites de alerta adecuados sin conocimientos técnicos. | 2 |
+| 24 | TB-MA-US-06 | Seguir una guía de primeros pasos sin dispositivos vinculados | Como Usuario recién registrado, quiero que la aplicación me indique los pasos para vincular mi primer dispositivo, para que pueda empezar a monitorear sin ayuda externa. | 3 |
+
+**Resumen por épica**
+
+| Épica | Origen | Historias | Posiciones en el backlog | Story Points |
+|---|---|---:|---|---:|
+| TB-EP-07 Asignación de variantes e instrumentación | Condiciones de 8.2.4 y Tracking Plan de 8.2.8 | 5 | 1 a 4, 10 | 21 |
+| TB-EP-01 Alertas con recomendación accionable | EXP-01 | 5 | 5 a 9 | 17 |
+| TB-EP-02 Precio visible en la primera vista de la landing | EXP-02 | 2 | 11 a 12 | 7 |
+| TB-EP-05 Evidencia de precisión del sensor | EXP-05 | 3 | 13 a 15 | 8 |
+| TB-EP-03 Estado del aire con etiqueta de texto | EXP-03 | 3 | 16 a 18 | 8 |
+| TB-EP-04 Plantillas de reglas en la aplicación móvil | EXP-04 | 2 | 19 a 20 | 8 |
+| TB-EP-06 Notificaciones push activadas por defecto | EXP-06 | 2 | 21 a 22 | 6 |
+| TB-EP-08 Mejoras derivadas de la auditoría recibida | Hallazgos #6 y #9 de la sección 6.4.2 | 2 | 23 a 24 | 5 |
+| **Total** | | **24** | | **80** |
+
+Las historias de una misma épica se entregan juntas, porque una variante incompleta rompería la condición V-06 (sin cambios en el flujo evaluado durante la ventana). Los Sprints To-Be de la sección 8.3.3.1 toman las historias en este orden.
+
+El backlog está registrado en el proyecto **experimentos** de Vikunja, el mismo tablero de la sección 5.2.8, con la etiqueta "To-Be Product Backlog". La captura muestra la vista Table filtrada por esa etiqueta y ordenada por número de tarea: las 24 historias aparecen en el mismo orden de la tabla anterior, cada una con sus story points.
+
+<img src="../assets/to-be-backlogs/backlog.png" alt="Vikunja, proyecto experimentos: To-Be Product Backlog con las 24 historias en orden de prioridad y sus story points">
 
 ### 8.3.3. Pipeline-supported, Experiment-Driven To-Be Software Platform Lifecycle
 
 #### 8.3.3.1. To-Be Sprint Backlogs
 
-El primer Sprint To-Be tiene como objetivo habilitar la medición de los experimentos y entregar la recomendación accionable asociada a las alertas de mayor severidad. El trabajo comienza con la investigación de herramientas, continúa con la asignación estable de variantes y el registro de eventos, y termina con la presentación coherente de la recomendación en web, móvil y notificaciones. Esas historias todavía no están en el tablero ni desplegadas. La captura que sí existe es el Kanban actual de Vikunja, el mismo de la sección 5.2.8: las tareas de pruebas, BDD y CI/CD figuran en Done, y la única tarea en To-Do es actualizar Resend por el cambio de DNS. Doing está vacío. Ese tablero no sustituye el Sprint Backlog To-Be; muestra el punto del que sale.
+Los Sprints To-Be toman las 24 historias del To-Be Product Backlog (sección 8.3.2) en su mismo orden y las descomponen en work items. Cada work item se estima en horas y tiene un responsable; los tasks generales, que no dependen de una historia, aseguran la condición V-02 antes de abrir la ventana de cada experimento. Las horas se reparten entre la entrega del Avance 2 (semana 12) y la entrega final (semana 15):
 
-<img src="https://i.imgur.com/KbqKXn0.png" alt="Kanban de Vikunja: tareas de implementación en Done y la actualización de Resend en To-Do">
+| Sprint | Periodo | Semanas | Posiciones del backlog | Story Points | Horas estimadas |
+|---|---|---|---|---:|---:|
+| Sprint To-Be 1 | 12/11/2026 al 22/11/2026 | 12 y 13 | 1 a 10 | 38 | 88 |
+| Sprint To-Be 2 | 23/11/2026 al 06/12/2026 | 14 y 15 | 11 a 24 | 42 | 93 |
 
-| User Story | Work item | Estimación (horas) | Responsable | Estado |
-|---|---|---:|---|---|
-| TB-SP-01 | Comparar herramientas de feature flags y analítica compatibles con Angular, Flutter y Spring Boot | 6 | Anderson Ricardo Ventosilla Trujillo | In-Process |
-| TB-WS-TS-02 | Diseñar y construir el endpoint de eventos de producto con validación de propiedades | 12 | Dante Mateo Aleman Romano | To-do |
-| TB-WS-TS-03 | Implementar la asignación determinista de variantes por cuenta | 10 | Victor Nicolas Ortiz Alarcon | To-do |
-| TB-WS-TS-01 | Asociar recomendaciones por métrica y severidad en el contexto Alerting | 12 | Dante Mateo Aleman Romano | In-Process |
-| TB-WA-US-03 | Mostrar el riesgo y la recomendación en el detalle de alerta web | 8 | Anderson Ricardo Ventosilla Trujillo | To-do |
-| TB-MA-US-02 | Incluir la recomendación en la notificación push móvil | 10 | Iker Barturen | To-do |
+Los responsables siguen dos criterios: las secciones del Capítulo VIII que cada integrante documenta en la entrega final y su historial de commits en los repositorios del producto. Luis Alonso Huaco Oliva toma la landing page y la aplicación web, cuyas evidencias registra en las secciones 8.3.3.2 y 8.3.3.3. Victor Nicolas Ortiz Alarcon toma los web services y la base de la aplicación móvil, que registra en las secciones 8.3.3.4 y 8.3.3.5. Anderson Ricardo Ventosilla Trujillo, a cargo de las entrevistas To-Be y del análisis de resultados (secciones 8.3.4 y 8.4.1), toma los spikes, la encuesta de confianza, la prueba de 5 segundos y la conciliación de eventos; además, ya refactorizó la suite de Playwright de la sección 6.1.3.2. Dante Mateo Aleman Romano, el integrante con más commits en `clair-core` y `clair-ui`, toma los eventos del servidor, las recomendaciones y los resultados por variante, que alimentan el flujo de aprendizaje de la sección 8.5.1. Iker Barturen toma la interfaz móvil de los experimentos y la verificación de eventos.
 
-El segundo Sprint To-Be tiene como objetivo mejorar la comprensión del estado del aire, transparentar precio y precisión en la landing page, simplificar la creación de reglas y verificar que la instrumentación produzca datos conciliables con el backend. No tiene tablero propio: las historias de la tabla siguiente siguen en To-do y no aparecen en la captura de Vikunja.
+Al 26/11/2026 ningún commit posterior a la semana 12 implementaba estas historias. El 29/11/2026 se abrieron las ramas del Sprint To-Be en `clair-core`, `clair-ui`, `site` y `mobile` (sección 8.3.3.6), y el estado de las tablas refleja esa revisión: **Done** indica que el work item está implementado y verificado en su rama, pendiente de merge y despliegue; **Doing**, que está implementado de forma parcial o sin verificar; y **To-do**, que no tiene código. Las evidencias de cada uno están en las secciones 8.3.3.2 a 8.3.3.5. Las capturas de Vikunja corresponden al 26/11/2026, antes de esos cambios.
 
-| User Story | Work item | Estimación (horas) | Responsable | Estado |
-|---|---|---:|---|---|
-| TB-WA-US-01 / TB-MA-US-01 | Incorporar etiqueta textual, ícono y leyenda accesible al estado del aire | 12 | Iker Barturen | To-do |
-| TB-LP-US-03 | Mostrar planes y costo inicial total sin costos ocultos | 8 | Luis Alonso Huaco Oliva | To-do |
-| TB-LP-US-01 | Preparar el espacio para evidencia verificable de precisión y testimonios autorizados | 8 | Victor Nicolas Ortiz Alarcon | To-do |
-| TB-MA-US-05 | Preparar la guía de vinculación del primer dispositivo | 8 | Iker Barturen | To-do |
-| EXP-04 | Construir y medir las plantillas de reglas "Oficina", "Dormitorio" y "Local con público" | 10 | Luis Alonso Huaco Oliva | To-do |
-| TB-WA-US-02 | Mostrar valores de referencia al configurar umbrales | 6 | Anderson Ricardo Ventosilla Trujillo | To-do |
-| TB-WS-TS-04 | Consultar resultados agregados por variante y verificar la conciliación de eventos | 10 | Dante Mateo Aleman Romano | To-do |
+Los work items están registrados en el proyecto **experimentos** de Vikunja, el mismo tablero de la sección 5.2.8, con las etiquetas "Sprint To-Be 1" y "Sprint To-Be 2". Cada título lleva el identificador, las horas y el responsable de la tabla. Las capturas de cada Sprint muestran el tablero Kanban filtrado por su etiqueta y sin las tareas As-Is: los work items están en To-Do y las columnas Doing y Done siguen vacías, igual que el estado de la tabla. Como la columna To-Do no entra en una sola pantalla, cada Sprint se presenta en tres capturas consecutivas.
 
-Ambos Sprints utilizarán el pipeline existente del Capítulo VII: GitHub Actions verificará cada Pull Request, Dokploy recibirá los despliegues del backend y de la aplicación web, y Vercel publicará la landing page. La recolección se realizará según el plan de seguimiento de la sección 8.2.8; por ello, ninguna historia se considerará terminada mientras sus eventos no superen las comprobaciones de identidad, consentimiento y conciliación definidas en ese plan.
+**Sprint #: Sprint To-Be 1**
+
+**Objetivo:** dejar lista la medición de los experimentos y entregar EXP-01 completo. Al cierre del Sprint, cada cuenta recibe una variante estable, los eventos del Tracking Plan llegan desde web, móvil y backend, y las alertas de la variante `B` muestran su recomendación en la web, en la app y en la notificación push.
+
+<img src="../assets/to-be-backlogs/sprint-1a.png" alt="Kanban de Vikunja del Sprint To-Be 1, parte 1: work items TB-T20 a TB-T13 en To-Do">
+
+<img src="../assets/to-be-backlogs/sprint-1b.png" alt="Kanban de Vikunja del Sprint To-Be 1, parte 2: work items TB-T12 a TB-T05 en To-Do">
+
+<img src="../assets/to-be-backlogs/sprint-1c.png" alt="Kanban de Vikunja del Sprint To-Be 1, parte 3: work items TB-T08 a TB-T01 en To-Do">
+
+| User Story Id | User Story Title | Work-Item Id | Work-Item Title | Description | Estimation (Hours) | Assigned To | Status |
+|---|---|---|---|---|---:|---|---|
+| TB-WS-TS-01 | Asignar la variante de un experimento por cuenta | TB-T01 | Modelar experimentos y variantes en IAM | Agregar la entidad del experimento y el campo `experiment_variant` de la cuenta, con su migración. | 5 | Victor Nicolas Ortiz Alarcon | Done |
+| TB-WS-TS-01 | Asignar la variante de un experimento por cuenta | TB-T02 | Exponer la asignación por cuenta | Implementar GET `/api/v1/experiments/{experimentId}/assignment` con un hash por experimento y la exclusión de cuentas del equipo. | 6 | Victor Nicolas Ortiz Alarcon | Done |
+| TB-WS-TS-02 | Registrar los eventos del servidor del Tracking Plan | TB-T03 | Registrar eventos de alertas en Analytics | Publicar `alert_emitted` y `alert_status_changed` desde Alerting hacia el contexto Analytics. | 6 | Dante Mateo Aleman Romano | To-do |
+| TB-WS-TS-02 | Registrar los eventos del servidor del Tracking Plan | TB-T04 | Registrar eventos de push y de primera lectura | Registrar `push_sent`, `push_delivered` y `first_reading_received` con las propiedades comunes de 8.2.8. | 5 | Dante Mateo Aleman Romano | To-do |
+| TB-WA-TS-01 | Registrar los eventos de la aplicación web y atribuir el registro a la visita | TB-T05 | Configurar Google Analytics 4 en la aplicación web | Crear el servicio de analítica de Angular con las propiedades comunes y el bloqueo de eventos sin consentimiento. | 5 | Luis Alonso Huaco Oliva | To-do |
+| TB-WA-TS-01 | Registrar los eventos de la aplicación web y atribuir el registro a la visita | TB-T06 | Atribuir el registro a la visita | Enlazar el `anonymous_id` con el `user_id` y registrar `signup_started` y `signup_completed`. | 3 | Luis Alonso Huaco Oliva | To-do |
+| TB-MA-TS-01 | Registrar los eventos de la aplicación móvil en Firebase Analytics | TB-T07 | Integrar Firebase Analytics en la app | Configurar `firebase_analytics` con las propiedades comunes y el evento `experiment_exposure`. | 5 | Victor Nicolas Ortiz Alarcon | To-do |
+| TB-MA-TS-01 | Registrar los eventos de la aplicación móvil en Firebase Analytics | TB-T08 | Verificar los eventos móviles | Comprobar en Firebase DebugView el nombre, las propiedades y los tipos de cada evento móvil. | 2 | Iker Barturen | To-do |
+| TB-WS-TS-03 | Asociar una recomendación a cada alerta según métrica y severidad | TB-T09 | Definir el catálogo de recomendaciones | Redactar la recomendación de cada combinación de métrica y severidad, y la recomendación general. | 4 | Dante Mateo Aleman Romano | Done |
+| TB-WS-TS-03 | Asociar una recomendación a cada alerta según métrica y severidad | TB-T10 | Incluir la recomendación en la API de alertas | Agregar el objeto `recommendation` a GET `/api/v1/alerts` solo para cuentas con la variante `B` de EXP-01. | 4 | Dante Mateo Aleman Romano | Done |
+| TB-WS-TS-04 | Registrar la acción del usuario ante una alerta | TB-T11 | Exponer el registro de acciones | Implementar POST `/api/v1/alerts/{alertId}/actions` con las respuestas 201, 404 y 409. | 5 | Victor Nicolas Ortiz Alarcon | Done |
+| TB-WA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación web | TB-T12 | Presentar la recomendación en la alerta web | Mostrar la recomendación y el registro de la acción en el detalle de alerta según la variante. | 6 | Luis Alonso Huaco Oliva | Done |
+| TB-WA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación web | TB-T13 | Registrar los eventos de la alerta web | Enviar `recommendation_viewed` y `alert_action_done` con sus propiedades. | 2 | Luis Alonso Huaco Oliva | To-do |
+| TB-MA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación móvil | TB-T14 | Presentar la recomendación en la alerta móvil | Mostrar la recomendación y el registro de la acción en la app según la variante. | 6 | Iker Barturen | Doing |
+| TB-MA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación móvil | TB-T15 | Registrar los eventos de la alerta móvil | Enviar `alert_action_done` y `alert_acknowledged` con sus propiedades. | 2 | Iker Barturen | To-do |
+| TB-MA-US-02 | Recibir la recomendación en la notificación push de una alerta | TB-T16 | Incluir la recomendación en el push | Armar el contenido de la notificación en Notifications según la variante de EXP-01 y presentarlo en la app. | 6 | Iker Barturen | To-do |
+| TB-MA-US-02 | Recibir la recomendación en la notificación push de una alerta | TB-T17 | Registrar la apertura desde el push | Enviar `push_opened` con `notification_id` y `alert_id`. | 2 | Iker Barturen | To-do |
+| TB-WS-TS-07 | Consultar los resultados agregados por variante | TB-T18 | Exponer los resultados por variante | Implementar GET `/api/v1/experiments/{experimentId}/results` con conteos por variante, prueba χ² de V-01 y acceso solo para administradores. | 6 | Dante Mateo Aleman Romano | To-do |
+| — | Task general del Sprint | TB-T19 | Automatizar la verificación de eventos web | Agregar a la suite de Playwright una prueba que compruebe que los eventos esperados llegan al `dataLayer`. | 4 | Anderson Ricardo Ventosilla Trujillo | To-do |
+| — | Task general del Sprint | TB-T20 | Conciliar eventos de EXP-01 con el backend | Comparar los eventos de cliente con los registros del backend hasta alcanzar el 95% de coincidencia de V-02. | 4 | Anderson Ricardo Ventosilla Trujillo | To-do |
+
+**Sprint #: Sprint To-Be 2**
+
+**Objetivo:** lanzar los experimentos de la landing page, de comprensión del estado y de la aplicación móvil. Al cierre del Sprint, la landing page asigna las cuatro combinaciones del diseño factorial de EXP-02 y EXP-05, el indicador de estado con etiqueta está listo para la prueba de 5 segundos de EXP-03, la app ofrece plantillas de reglas (EXP-04) y asigna la cohorte de notificaciones al registrarse (EXP-06). Además, se incorporan las dos mejoras de la auditoría recibida.
+
+<img src="../assets/to-be-backlogs/sprint-2a.png" alt="Kanban de Vikunja del Sprint To-Be 2, parte 1: work items TB-T42 a TB-T35 en To-Do">
+
+<img src="../assets/to-be-backlogs/sprint-2b.png" alt="Kanban de Vikunja del Sprint To-Be 2, parte 2: work items TB-T35 a TB-T28 en To-Do">
+
+<img src="../assets/to-be-backlogs/sprint-2c.png" alt="Kanban de Vikunja del Sprint To-Be 2, parte 3: work items TB-T28 a TB-T21 en To-Do">
+
+| User Story Id | User Story Title | Work-Item Id | Work-Item Title | Description | Estimation (Hours) | Assigned To | Status |
+|---|---|---|---|---|---:|---|---|
+| TB-LP-TS-01 | Asignar las variantes factoriales de la landing page | TB-T21 | Asignar las combinaciones factoriales | Crear el `anonymous_id` en una cookie y asignar con hashes independientes las variantes de EXP-02 y EXP-05, solo con consentimiento. | 6 | Luis Alonso Huaco Oliva | Done |
+| TB-LP-TS-01 | Asignar las variantes factoriales de la landing page | TB-T22 | Registrar la exposición en la landing | Enviar `experiment_exposure` una vez por experimento y visitante. | 2 | Luis Alonso Huaco Oliva | Done |
+| TB-LP-US-01 | Conocer el precio total desde la primera vista de la landing page | TB-T23 | Construir el hero con precio | Presentar el precio del dispositivo, el plan Premium, el desglose y el plan Free en la variante `B` de EXP-02. | 4 | Luis Alonso Huaco Oliva | Done |
+| TB-LP-US-01 | Conocer el precio total desde la primera vista de la landing page | TB-T24 | Registrar los eventos de precio | Enviar `pricing_section_viewed`, `pricing_cta_clicked` y `signup_cta_clicked`. | 2 | Luis Alonso Huaco Oliva | Done |
+| TB-SP-01 | Definir el método de comparación del sensor con un equipo de referencia | TB-T25 | Evaluar el equipo de referencia | Comparar disponibilidad, certificado de calibración y costo de los equipos de referencia para CO₂ y PM2.5. | 4 | Anderson Ricardo Ventosilla Trujillo | To-do |
+| TB-SP-01 | Definir el método de comparación del sensor con un equipo de referencia | TB-T26 | Ejecutar la comparación piloto de 48 horas | Medir en un mismo espacio con Clair Alpha y el equipo de referencia, y documentar la diferencia promedio y máxima. | 6 | Anderson Ricardo Ventosilla Trujillo | To-do |
+| TB-LP-US-02 | Consultar la evidencia de precisión del sensor | TB-T27 | Construir la sección de precisión | Publicar la ficha técnica, el método de calibración y la comparación en la variante `B` de EXP-05. | 5 | Luis Alonso Huaco Oliva | Doing |
+| TB-LP-US-02 | Consultar la evidencia de precisión del sensor | TB-T28 | Registrar la vista de la sección | Enviar `precision_section_viewed` con la variante. | 1 | Luis Alonso Huaco Oliva | Done |
+| TB-LP-US-03 | Responder la encuesta de confianza en las mediciones | TB-T29 | Construir la encuesta de confianza | Presentar la encuesta a los 30 segundos o al 50% del recorrido, una sola vez por visitante. | 4 | Anderson Ricardo Ventosilla Trujillo | Done |
+| TB-LP-US-03 | Responder la encuesta de confianza en las mediciones | TB-T30 | Registrar los eventos de la encuesta | Enviar `trust_survey_shown` y `trust_survey_answered` con el puntaje. | 2 | Anderson Ricardo Ventosilla Trujillo | Done |
+| TB-SP-02 | Definir la herramienta de la prueba de 5 segundos | TB-T31 | Elegir la herramienta de la prueba de 5 segundos | Comparar Maze, Lyssna y un formulario con imágenes, y ejecutar un piloto con tres personas del equipo. | 4 | Anderson Ricardo Ventosilla Trujillo | To-do |
+| TB-WA-US-02 | Ver el estado del aire con color, ícono y etiqueta en la aplicación web | TB-T32 | Construir el indicador de estado web | Mostrar color, ícono, etiqueta y leyenda accesible según la severidad de la evaluación más reciente. | 6 | Dante Mateo Aleman Romano | Done |
+| TB-MA-US-03 | Ver el estado del aire con color, ícono y etiqueta en la aplicación móvil | TB-T33 | Construir el indicador de estado móvil | Aplicar los mismos niveles en el dashboard y preparar las capturas de ambas versiones para EXP-03. | 6 | Iker Barturen | To-do |
+| TB-WS-TS-05 | Consultar las plantillas de reglas de alerta | TB-T34 | Exponer las plantillas de reglas | Implementar GET `/api/v1/rule-templates` y aceptar `template_id` al crear un umbral. | 6 | Victor Nicolas Ortiz Alarcon | To-do |
+| TB-MA-US-04 | Crear una regla de alerta a partir de una plantilla | TB-T35 | Construir el flujo con plantillas | Ofrecer las plantillas en la variante `B` de EXP-04 leída desde Firebase Remote Config. | 8 | Victor Nicolas Ortiz Alarcon | To-do |
+| TB-MA-US-04 | Crear una regla de alerta a partir de una plantilla | TB-T36 | Registrar los eventos del flujo de reglas | Enviar los eventos EV-14 a EV-19 con `duration_ms` y el último paso alcanzado. | 3 | Iker Barturen | To-do |
+| TB-WS-TS-06 | Asignar la cohorte de notificaciones al crear la cuenta | TB-T37 | Asignar EXP-06 al crear la cuenta | Asignar la variante al confirmar el registro y condicionar el envío de push a la variante `B`. | 5 | Victor Nicolas Ortiz Alarcon | To-do |
+| TB-MA-US-05 | Recibir las alertas como notificaciones push desde el primer uso | TB-T38 | Solicitar el permiso de notificaciones según la variante | Pedir el permiso al primer uso en la variante `B` y respetar los cambios en los ajustes. | 5 | Iker Barturen | To-do |
+| TB-MA-US-05 | Recibir las alertas como notificaciones push desde el primer uso | TB-T39 | Registrar los eventos de notificaciones | Enviar los eventos EV-20 a EV-23 y comprobar `session_start`. | 2 | Victor Nicolas Ortiz Alarcon | To-do |
+| TB-WA-US-03 | Consultar valores de referencia al configurar un umbral en la aplicación web | TB-T40 | Mostrar valores de referencia de umbrales | Sugerir 15 µg/m³ para PM2.5 y 1000 ppm para CO₂ al configurar un umbral en la web. | 3 | Dante Mateo Aleman Romano | To-do |
+| TB-MA-US-06 | Seguir una guía de primeros pasos sin dispositivos vinculados | TB-T41 | Construir la guía de primeros pasos | Presentar los pasos para crear un espacio y reclamar el primer dispositivo cuando la cuenta no tiene dispositivos. | 5 | Dante Mateo Aleman Romano | To-do |
+| — | Task general del Sprint | TB-T42 | Conciliar eventos de landing y app | Verificar V-02 para EXP-02, EXP-04, EXP-05 y EXP-06 antes de abrir sus ventanas. | 4 | Anderson Ricardo Ventosilla Trujillo | To-do |
+
+**Carga por integrante**
+
+| Integrante | Sprint To-Be 1 (horas) | Sprint To-Be 2 (horas) | Total |
+|---|---:|---:|---:|
+| Anderson Ricardo Ventosilla Trujillo | 8 | 24 | 32 |
+| Dante Mateo Aleman Romano | 25 | 14 | 39 |
+| Iker Barturen | 18 | 14 | 32 |
+| Luis Alonso Huaco Oliva | 16 | 20 | 36 |
+| Victor Nicolas Ortiz Alarcon | 21 | 21 | 42 |
+| **Total** | **88** | **93** | **181** |
+
+Ambos Sprints usan el pipeline del Capítulo VII: GitHub Actions verifica cada Pull Request, Dokploy recibe los despliegues del backend y de la aplicación web, y Vercel publica la landing page. Una historia solo pasa a Done cuando sus eventos superan las comprobaciones de identidad, consentimiento y conciliación del Tracking Plan (sección 8.2.8), porque una variante sin datos confiables no sirve para decidir.
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
-La landing page To-Be incorporará el precio total desde la primera vista, una explicación verificable de la precisión del sensor y los eventos necesarios para EXP-02 y EXP-05. Estos cambios todavía no están implementados en producción; la versión As-Is permanece disponible en https://site-beige-mu.vercel.app/ y no debe presentarse como evidencia de las variantes experimentales.
+La landing page de Clair es un sitio estático (HTML, CSS y JavaScript) publicado en **Vercel** desde el repositorio `bananawire/site`. Sobre la versión de `main` (PR #17 `feat: retell the landing around El Niño` y PR #18 con el dominio `clair-ui.giks.net`), el Sprint To-Be 2 implementó los dos experimentos que comparten su tráfico, EXP-02 y EXP-05, con el **diseño factorial 2×2** de la sección 8.2.4.
 
-La evidencia se completará con capturas de ambas condiciones, la versión publicada y la comprobación de eventos después del Sprint correspondiente.
+**Repositorio:** https://github.com/bananawire/site · **Rama:** `feature/exp-02-05-factorial-landing` (commits `cc866dd` y `c8eeed6`, 29/11/2026) · **URL de producción:** https://site-beige-mu.vercel.app/
+
+La rama se creó desde `hotfix/remove-malicious-scripts` y se integra en `main` mediante pull request; Vercel publica la landing al fusionarla. Hasta ese merge, la URL de producción muestra la versión de control, por lo que las capturas de esta sección se tomaron con la rama servida localmente (Chromium, 1440×900).
+
+**Asignación factorial.** El archivo `experiments.js` resuelve la asignación en el cliente (Technical Story TB-LP-TS-01):
+
+| Celda | EXP-02 (precio en el hero) | EXP-05 (sección de precisión) | Qué ve el visitante |
+|---|---|---|---|
+| C1 | A | A | Hero original, sin precio ni sección de precisión |
+| C2 | B | A | Hero con el bloque "Cuánto cuesta" |
+| C3 | A | B | Hero original y sección "¿Qué tan preciso es Clair?" |
+| C4 | B | B | Ambos tratamientos |
+
+- **Consentimiento (Ley N.° 29733).** Hasta que el visitante acepta el aviso, no se crea ninguna cookie ni se envía ningún evento, y se muestra la celda C1. Si rechaza, la landing se mantiene en C1.
+- **Identidad y hashes.** Con consentimiento se crea la cookie `clair_anonymous_id` (180 días). Cada experimento usa un hash FNV-1a salado con su identificador, de modo que la variante de EXP-02 no condiciona la de EXP-05.
+- **Exposición única.** `experiment_exposure` (EV-01) se envía una sola vez por experimento y visitante.
+- **Modo QA.** `?exp02=A|B` y `?exp05=A|B` fuerzan una celda para pruebas y capturas; esos eventos llevan `forced: true` para excluirlos del análisis.
+
+**Variante B de EXP-02 (TB-LP-US-01).** Muestra en la primera vista el precio total, tal como describe la Experiment Card: estación desde S/ 259.90 (pago único), plan Premium S/ 29.90 al mes y la mención del plan Free (S/ 0) incluido con la primera estación, con el enlace "Ver todos los precios".
+
+<img src="../assets/to-be-evidence/exp-02-hero-A-exp05-A.png" alt="Landing en la celda C1: hero original sin bloque de precio">
+
+<img src="../assets/to-be-evidence/exp-02-hero-B-exp05-A.png" alt="Landing en la celda C2: hero con el bloque Cuánto cuesta, estación desde S/ 259.90 y plan Premium S/ 29.90 al mes">
+
+**Variante B de EXP-05 (TB-LP-US-02).** La sección "¿Qué tan preciso es Clair?" presenta la ficha técnica según las hojas de datos de los fabricantes (SHT40 ±0,2 °C y ±1,8 % HR; SCD41 ±(40 ppm + 5 %); SPS30 ±10 µg/m³ hasta 100 µg/m³), explica cómo una lectura se convierte en alerta y aclara qué no hace el producto. La comparación de 48 horas con un equipo de referencia que pide la Experiment Card depende de la Spike Story TB-SP-01, que sigue pendiente, por lo que la sección la anuncia sin publicar cifras.
+
+<img src="../assets/to-be-evidence/exp-05-precision-B.png" alt="Sección ¿Qué tan preciso es Clair? con la ficha técnica de los sensores y la encuesta de confianza">
+
+**Encuesta de confianza (TB-LP-US-03).** Se muestra a ambas variantes de EXP-05 a los 30 segundos o al 50 % del recorrido, una sola vez por visitante, y registra el puntaje de 1 a 5 de la medida M-06.
+
+<img src="../assets/to-be-evidence/landing-consent.png" alt="Aviso de consentimiento de la landing con los botones Rechazar y Aceptar">
+
+**Eventos implementados.** Los nombres y propiedades siguen el Tracking Plan de la sección 8.2.8. Se envían a `window.dataLayer` y, cuando se configura `window.CLAIR_GA4_ID`, también a Google Analytics 4:
+
+| Evento | Cuándo se envía | Propiedades principales |
+|---|---|---|
+| EV-01 `experiment_exposure` | Primera vista de cada experimento | `experiment_id`, `variant` |
+| EV-02 `pricing_section_viewed` | El bloque de precio queda visible 1 segundo (solo variante B) | `variant`, `location` |
+| EV-03 `pricing_cta_clicked` | Clic en un enlace a precios | `location` (`hero` o `pricing_page`) |
+| EV-04 `precision_section_viewed` | La sección de precisión queda visible 1 segundo (solo variante B) | `variant` |
+| EV-05 `trust_survey_shown` | Se muestra la encuesta | `variant`, `trigger` |
+| EV-06 `trust_survey_answered` | El visitante responde | `score` (1 a 5) |
+| EV-07 `signup_cta_clicked` | Clic hacia la aplicación web | `cta_location` |
+
+**Verificación automática.** `e2e/landing-experiments.spec.ts` (Playwright, Chromium) pasa sus 9 pruebas: las cuatro celdas con sus eventos, el evento de registro, la encuesta, la ausencia de cookies y eventos sin consentimiento o tras rechazarlo, y la estabilidad de la variante entre visitas.
+
+| Evidencia | Archivo o URL | Verificación |
+|---|---|---|
+| Implementación | Rama `feature/exp-02-05-factorial-landing` (`cc866dd`, `c8eeed6`) | Pendiente de merge en `main` |
+| Celdas C1 a C4 | `assets/to-be-evidence/exp-02-hero-*-exp05-*.png` | Capturas 1440×900 con la rama servida localmente |
+| Sección de precisión y encuesta | `assets/to-be-evidence/exp-05-precision-B.png`, `exp-05-trust-survey.png` | Variante B de EXP-05 |
+| Consentimiento | `assets/to-be-evidence/landing-consent.png` | Primera visita |
+| Pruebas | `e2e/landing-experiments.spec.ts` | 9 de 9 pruebas aprobadas |
+| Pendiente | Medición en GA4 | Configurar `CLAIR_GA4_ID` antes de abrir la ventana |
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
-La aplicación web To-Be mostrará etiquetas textuales accesibles para el estado del aire, recomendaciones accionables en las alertas y valores de referencia al configurar umbrales. La versión actual de https://clair-ui.vercel.app/ sigue siendo la experiencia As-Is y las variantes de EXP-01 y EXP-03 aún no están implementadas en producción.
+La aplicación web es una SPA en **Angular** con Material Design que consume la API de `clair-core`. El Sprint To-Be implementó la parte web de EXP-01 y el indicador de estado de EXP-03.
 
-La evidencia futura incluirá la pantalla de la variante, su asignación mediante feature flag y la verificación del evento correspondiente.
+**Repositorio:** https://github.com/bananawire/clair-ui · **Rama:** `feature/exp-01-alert-recommendation` (commit `4c79216`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop` · **URL de producción:** https://clair-ui.giks.net/
+
+Las capturas se tomaron con la rama ejecutándose contra el backend de la sección 8.3.3.5 levantado localmente (PostgreSQL 15 y telemetría sintética de LocalEdge), con dos cuentas de prueba: una en la variante A de EXP-01 y otra en la variante B.
+
+**EXP-01: alertas con recomendación accionable (TB-WA-US-01).** La web no decide la variante: muestra el campo `recommendation` solo cuando el backend lo envía, lo que ocurre para la variante B (TB-WS-TS-03). Así, web y móvil muestran la misma recomendación sin duplicar reglas.
+
+| Elemento | Variante A (control) | Variante B (tratamiento) |
+|---|---|---|
+| Fila de la alerta | Dispositivo, severidad, espacio, variable, hora y estado | Igual |
+| Recomendación | No se muestra | "Qué hacer ahora" con el texto según métrica y severidad |
+| Acción | No se muestra | Botón **"Ya lo hice"**, que llama a POST `/api/v1/alerts/{alertId}/actions` |
+| Tras la acción | — | "Acción registrada a las hh:mm" y la alerta pasa a **Atendida** |
+
+<img src="../assets/to-be-evidence/exp-01-alert-A.png" alt="Lista de alertas de una cuenta en la variante A de EXP-01: sin recomendación">
+
+<img src="../assets/to-be-evidence/exp-01-alert-B-action-recorded.png" alt="Lista de alertas de una cuenta en la variante B: recomendación, acción registrada y botón Ya lo hice">
+
+Mientras la petición está en curso el botón queda desactivado; si el backend responde 409 (acción registrada desde otro dispositivo), la lista se recarga para mostrar la hora guardada.
+
+**EXP-03: semáforo con etiqueta (TB-WA-US-02).** La tarjeta del índice de calidad del aire reemplaza la insignia que dependía del color por un indicador con color, ícono, etiqueta de texto, `aria-label` y leyenda. Los niveles coinciden con las severidades de alerta:
+
+| Nivel | Ícono | Etiqueta | Rango |
+|---|---|---|---|
+| Bueno | check_circle (verde) | "Bueno" | ICA 0–50 |
+| Moderado | error (ámbar) | "Moderado" | ICA 51–100 |
+| Malo | warning (rojo) | "Malo" | ICA > 100 |
+| Sin datos | schedule (gris) | "Sin datos" | Sin lecturas |
+
+EXP-03 se ejecuta como prueba de 5 segundos fuera de producción, por lo que el panel muestra siempre la versión con etiqueta y el parámetro `?exp03=A` genera la versión de control, solo con color, para preparar el estímulo. Ambas capturas usan el mismo dispositivo:
+
+<img src="../assets/to-be-evidence/exp-03-badge-A.png" alt="Tarjeta del índice de calidad del aire solo con el punto de color: estímulo de control de EXP-03">
+
+<img src="../assets/to-be-evidence/exp-03-badge-B.png" alt="Tarjeta del índice con punto, ícono, etiqueta Moderado y leyenda de niveles: tratamiento de EXP-03">
+
+**Verificación.** La suite de la aplicación pasa 725 pruebas, entre ellas las nuevas de `alert-table.component.spec.ts` (recomendación, botón, estado registrado y botón desactivado) y `air-status-indicator.component.spec.ts` (niveles, etiqueta, `aria-label` y leyenda). La compilación de producción termina sin errores.
+
+| Evidencia | Archivo o URL | Verificación |
+|---|---|---|
+| Implementación | Rama `feature/exp-01-alert-recommendation` (`4c79216`) | Pendiente de merge en `develop` |
+| EXP-01 variante A y B | `assets/to-be-evidence/exp-01-alert-A.png`, `exp-01-alert-B.png`, `exp-01-alert-B-action-recorded.png` | Cuentas de prueba en cada variante |
+| EXP-03 control y tratamiento | `assets/to-be-evidence/exp-03-badge-A.png`, `exp-03-badge-B.png` | Mismo dispositivo, solo difiere el indicador |
+| Pruebas | `ng test` y `ng build` | 725 pruebas aprobadas; build de producción correcto |
+| Pendiente | TB-T05, TB-T06 y TB-T13 | Integración de GA4 y eventos `recommendation_viewed` y `alert_action_done` desde la web |
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
-La aplicación móvil To-Be incluirá el estado con texto e ícono, recomendaciones en notificaciones, registro de la acción tomada y una guía para vincular el primer dispositivo. No existe una URL pública de la compilación Flutter y estas historias todavía no están distribuidas a usuarios; por tanto, no se afirma que EXP-01, EXP-03, EXP-04 o EXP-06 estén en ejecución.
+La aplicación móvil de Clair está desarrollada en **Flutter** con `flutter_bloc`, `dio`, `go_router`, `get_it` y `onesignal_flutter`, organizada por bounded context (`alerts`, `analytics`, `devices`, `evaluation`, `iam`, `notifications`). Las compilaciones se distribuyen a los testers mediante **Firebase App Distribution**, por lo que no existe una URL pública.
 
-La evidencia se incorporará mediante una captura de la compilación Flutter, la versión distribuida y la comprobación de eventos en Firebase DebugView.
+**Repositorio:** https://github.com/bananawire/mobile · **Rama:** `feature/exp-01-mobile-recommendation` (commits `100fd34` y `f719832`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop`
+
+**Versión base.** La Tabla 8.3.3.4-1 resume los pull requests de la versión vigente:
+
+| Pull Request | Rama | Fecha de merge | Qué aporta |
+|---|---|---|---|
+| #14 | `feature/add-alerts-ui-updated` | 02/06/2026 | Modelo de alertas, inyección del cubit y estructura de comandos |
+| #15 | `feature/add-notification-push` | 02/06/2026 | Integración de OneSignal para notificaciones push |
+| #16 | `feature/add-notification-header` | 03/06/2026 | Bandeja de notificaciones en el encabezado |
+| #18 | `feature/add-firebase-distribution` | 04/06/2026 | Configuración de Firebase App Distribution |
+| #23 | `release/1.0.0` | 10/06/2026 | Primera versión estable publicada en `main` |
+| #24 y #25 | `feature/add-i18n` y `feature/fix-command` | 29/06/2026 | Internacionalización de alertas y métricas |
+| #26 | `hotfix/1.0.1` | 02/10/2026 | Corrección 1.0.1 integrada en `develop` |
+| #27 | `feature/add-setup-patrol-testing` | 05/10/2026 | Pruebas E2E con Patrol y widget tests |
+
+**Implementado en el Sprint To-Be (TB-T14, TB-MA-US-01).** La rama agrega a la app la misma lógica de EXP-01 que la web: el modelo `Alert` recibe `recommendation` y `actionRecordedAt`, el nuevo `AlertActionsCommandService` llama a POST `/api/v1/alerts/{alertId}/actions`, y el widget `AlertRecommendation` muestra "Qué hacer ahora" con el botón "Ya lo hice" debajo de cada alerta de la variante B. Una respuesta 409 recarga la lista.
+
+**Limitación de la evidencia.** El cambio **no se compiló ni se ejecutó** porque Flutter no está instalado en el equipo donde se escribió. Antes de fusionarlo se debe ejecutar `flutter analyze`, las pruebas de Patrol y una prueba en dispositivo, y capturar la pantalla. Los textos nuevos están solo en español, fuera de las localizaciones generadas.
+
+| Work item | User Story | Qué exige el To-Be | Estado |
+|---|---|---|---|
+| TB-T07, TB-T08 | TB-MA-TS-01 | Firebase Analytics con propiedades comunes y `experiment_exposure` | To-do: el proyecto no incluye `firebase_analytics` |
+| TB-T14 | TB-MA-US-01 | Recomendación y registro de la acción en la alerta | In review: implementado en la rama, sin compilar |
+| TB-T15 | TB-MA-US-01 | Eventos `alert_action_done` y `alert_acknowledged` | To-do: depende de TB-T07 |
+| TB-T16, TB-T17 | TB-MA-US-02 | Recomendación dentro de la notificación push y `push_opened` | To-do |
+| TB-T33 | TB-MA-US-03 | Indicador de estado con color, ícono y etiqueta | To-do: el estímulo de EXP-03 se toma de la web |
+| TB-T35, TB-T36 | TB-MA-US-04 | Plantillas de reglas con Firebase Remote Config (EXP-04) | To-do |
+| TB-T38, TB-T39 | TB-MA-US-05 | Permiso de notificaciones al primer uso (EXP-06) | To-do |
+
+**Consecuencia para los experimentos.** EXP-04 y EXP-06 no pueden abrir su ventana hasta integrar Firebase Analytics (TB-T07), y la parte móvil de EXP-01 queda pendiente de la verificación en dispositivo.
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
-El backend To-Be registrará eventos de producto, asignará variantes, asociará recomendaciones a las alertas y expondrá resultados agregados solo a administradores. La API As-Is permanece en https://clair-api.giks.net/; los endpoints y cambios del To-Be aún no están desplegados y no se presentan como funcionalidad disponible.
+El backend (`clair-core`) es una API REST en **Java 25 con Spring Boot**, organizada por bounded context. La comunicación entre contextos solo se permite mediante `interfaces.acl` o `interfaces.events`, regla que verifica `ArchitectureTest`. GitHub Actions ejecuta `mvn -B clean verify` en cada push y dispara el despliegue en Dokploy (Capítulo VII).
 
-La evidencia incluirá la documentación OpenAPI, la ejecución de pruebas y la conciliación entre eventos y registros del backend exigida por V-02.
+**Repositorio:** https://github.com/bananawire/clair-core · **Rama To-Be:** `feature/exp-01-alert-recommendation` (commits `3c84b7c` y `efb929a`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop` · **API en producción:** https://clair-api.giks.net/ · **OpenAPI:** https://clair-api.giks.net/swagger-ui.html
+
+**Base desplegada: versión 1.0.6.** La versión en `main` (PR #87, 06/11/2026) integró el asistente conversacional (PR #82), las variables de DeepSeek (PR #83), la hidrología y el estado de energía en la telemetría (PR #84), el chat de emergencia con registro local (PR #85) y la alerta de El Niño `POST /api/v1/alerta-nino` (PR #86). La especificación OpenAPI de producción, consultada el 29/11/2026, confirma esos endpoints.
+
+**Implementado en el Sprint To-Be.** La rama agrega el bounded context **Experimentation** y extiende **Alerting**:
+
+| Work item | Cambio | Detalle |
+|---|---|---|
+| TB-T01 | Entidad del experimento y asignación por cuenta | Migración `V13__experimentation.sql`: tabla `experiments` con EXP-01 a EXP-06 (solo EXP-01 activo, porque EXP-02 y EXP-05 se asignan en la landing y EXP-03 se prueba fuera de producción) y tabla `experiment_assignments`, única por cuenta y experimento |
+| TB-T02 | GET `/api/v1/experiments/{experimentId}/assignment` | Hash SHA-256 salado con el experimento, estable para la cuenta e independiente entre experimentos; las cuentas del equipo (`clair.experiments.excluded-user-ids`) quedan en control y marcadas como excluidas |
+| TB-T09 | Catálogo de recomendaciones | `AlertRecommendationCatalog`: una acción distinta por cada métrica (PM2.5, CO₂, temperatura, humedad, lluvia, nivel de agua) y severidad, más una recomendación general |
+| TB-T10 | `recommendation` en GET `/api/v1/alerts` | Solo para cuentas en la variante B de EXP-01, consultada mediante `ExperimentationContextFacade`; la respuesta de la variante A no cambia |
+| TB-T11 | POST `/api/v1/alerts/{alertId}/actions` | 201 con los segundos transcurridos desde la alerta, 404 para una alerta inexistente o de otra cuenta, 409 para una segunda acción. Una alerta activa pasa a reconocida. Migración `V14__alert_actions.sql` |
+
+**Verificación.**
+
+- **Pruebas automáticas.** `mvn clean verify` pasa 833 pruebas sin fallos (805 antes del cambio). Las nuevas cubren la asignación (estabilidad, reparto cercano a 50/50 en 10 000 cuentas, independencia entre experimentos), el servicio de asignación, el catálogo, el servicio de acciones (201, 404, 409 y reconocimiento), los controladores, la persistencia y `ArchitectureTest`.
+- **Migraciones en PostgreSQL.** En CI las pruebas usan H2 sin Flyway, por lo que las migraciones se validaron aparte: la API se levantó contra PostgreSQL 15, Flyway aplicó V1 a V14 y Hibernate validó el esquema (`ddl-auto: validate`) sin errores.
+- **Prueba de punta a punta.** Contra esa instancia local, con dos cuentas nuevas y alertas generadas por la telemetría sintética, se obtuvo:
+
+| Comprobación | Resultado |
+|---|---|
+| GET `/alerts` de la cuenta en variante A | Sin campo `recommendation` |
+| GET `/alerts` de la cuenta en variante B | "CO₂ muy alto: abre puertas y ventanas ahora y sal del ambiente si sientes dolor de cabeza o somnolencia." |
+| Primera acción sobre la alerta (cuenta B) | 201 |
+| Segunda acción sobre la misma alerta | 409 |
+| Acción sobre esa alerta desde la cuenta A | 404 |
+| Estado de la alerta tras la acción | `ACKNOWLEDGED`, con `actionRecordedAt` en la respuesta |
+
+| Work item | Estado |
+|---|---|
+| TB-T01, TB-T02, TB-T09, TB-T10, TB-T11 | Done en la rama, pendiente de merge y despliegue |
+| TB-T03, TB-T04 | To-do: eventos de servidor `alert_emitted`, `alert_status_changed`, `push_sent`, `push_delivered` y `first_reading_received` |
+| TB-T18 | To-do: GET `/api/v1/experiments/{experimentId}/results` |
+| TB-T34 | To-do: GET `/api/v1/rule-templates` |
+| TB-T37 | To-do: asignación de EXP-06 al registrarse |
+
+**Relación con los experimentos.** Con la rama desplegada, EXP-01 ya tiene asignación estable, tratamiento diferenciado y registro de la acción, que es el numerador de M-01 y la fuente de M-11. La conciliación de eventos de V-02 sigue pendiente de TB-T03 y TB-T04.
 
 #### 8.3.3.6. Team Collaboration Insights
 
-La evolución colaborativa del informe se encuentra trazada en `versions.md`, donde se conservan los bloques AV1, TB1 y A2 con sus aportes, commits y Pull Requests. La captura de analítica correspondiente al A2 se añadirá cuando el equipo obtenga la vista definitiva de GitHub y deberá coincidir con ese registro.
+Entre el 12/11/2026 y el 29/11/2026, el equipo trabajó el Capítulo VIII en `bananawire/deis-report` con GitFlow: cada sección se desarrolló en una rama `feature/*` o `fix/*` desde `develop` y se integró mediante pull request. En ese periodo se fusionaron 12 pull requests en `develop`:
 
-*Evidencia disponible: el historial de contribuciones del repositorio puede consultarse en [GitHub Contributors](https://github.com/bananawire/deis-report/graphs/contributors) y el detalle por entrega en `versions.md`. La captura de analítica del A2 se incorporará cuando el equipo obtenga la vista definitiva.*
+| Pull Requests | Fecha | Integrante | Secciones trabajadas |
+|---|---|---|---|
+| #47 y #48 | 12/11/2026 | Dante Mateo Aleman Romano | Limpieza de placeholders del Avance 2 |
+| #51 a #56 | 26/11/2026 | Iker Barturen | 8.3.1, 8.3.2, 8.3.3.1, 8.4.2 y capturas de Vikunja |
+| #57 | 28/11/2026 | Dante Mateo Aleman Romano | 8.5, 8.5.1 y 8.6.2 |
+| #58, #60 y #61 | 28/11/2026 | Anderson Ricardo Ventosilla Trujillo | 8.3.4 y 8.4.1 |
+
+El 29/11/2026 se abrieron en los repositorios del producto las ramas del Sprint To-Be, cada una desde una rama base sin cambios ajenos y pendiente de revisión por pull request:
+
+| Repositorio | Rama | Work items |
+|---|---|---|
+| `clair-core` | `feature/exp-01-alert-recommendation` | TB-T01, TB-T02, TB-T09, TB-T10, TB-T11 |
+| `clair-ui` | `feature/exp-01-alert-recommendation` | TB-T12, TB-T32 |
+| `site` | `feature/exp-02-05-factorial-landing` | TB-T21 a TB-T24, TB-T27 a TB-T30 |
+| `mobile` | `feature/exp-01-mobile-recommendation` | TB-T14 |
+| `deis-report` | `feature/mobile-backend-collaboration-8-3-3` | Secciones 8.3.3.2 a 8.3.3.6 |
+
+Antes de esas ramas, el último commit en los repositorios del producto era del 06/11/2026 (`clair-core` 1.0.6 y `clair-ui` 3.2.2) y del 05/10/2026 en `mobile`.
+
+**Lectura de los datos.** El flujo GitFlow hizo trazable cada aporte: los pull requests son pequeños y corresponden a una sección o a un grupo de work items. Sin embargo, el trabajo se concentró en pocas fechas (26/11 y 28/11 reúnen 10 de los 12 merges del informe, y la implementación To-Be se abrió el 29/11), lo que dejó poco tiempo para la revisión cruzada y para abrir las ventanas de medición. Para el siguiente ciclo se propone repartir los merges a lo largo del Sprint, exigir la revisión de cada pull request por un integrante distinto del autor y desplegar cada experimento en cuanto su rama sea aprobada.
+
+Las gráficas de contribución están en [GitHub Insights del informe](https://github.com/bananawire/deis-report/graphs/contributors), [de `clair-core`](https://github.com/bananawire/clair-core/graphs/contributors), [de `clair-ui`](https://github.com/bananawire/clair-ui/graphs/contributors), [de `site`](https://github.com/bananawire/site/graphs/contributors) y [de `mobile`](https://github.com/bananawire/mobile/graphs/contributors).
 
 ### 8.3.4. To-Be Validation Interviews
 
+En esta sección se validan con usuarios de ambos segmentos las propuestas To-Be definidas en las Experiment Cards (8.1.5). A la fecha de elaboración, las variantes no están implementadas en los productos desplegados, por lo que las sesiones usan un **prototipo navegable** con la condición actual (A) y la propuesta (B). Son entrevistas **formativas**: permiten observar comprensión, errores y preferencias, pero no miden el comportamiento en producción ni permiten aceptar o rechazar las hipótesis de 8.2.1.
+
 #### 8.3.4.1. Diseño de Entrevistas.
 
-Las entrevistas To-Be se realizarán después de publicar las variantes y reunir una primera ventana de exposición. Se convocarán entre tres y cinco participantes del segmento Facility Admin y entre tres y cinco del segmento Home User. Cada sesión solicitará interpretar el estado con y sin etiqueta de EXP-03, revisar una alerta con recomendación y explicar la acción que tomaría para EXP-01, y completar la creación de una regla con plantilla para EXP-04. Se registrarán éxito de tarea, tiempo, errores, comprensión, confianza y comentarios, junto con el consentimiento para la grabación.
+**Objetivo general:** identificar si usuarios representativos comprenden y pueden usar las propuestas To-Be de Clair, y recoger ajustes antes de implementarlas y lanzar los experimentos.
 
-El guion no se ejecutará antes del despliegue, porque mostrar únicamente diseños estáticos no permitiría contrastar la interacción real ni los eventos definidos en 8.2.8. A la fecha de este informe, las variantes no están en producción y las entrevistas To-Be no se han realizado.
+**Objetivos específicos**
+
+1. Observar si la recomendación en la alerta lleva al participante a explicar una acción adecuada (EXP-01).
+2. Observar si la etiqueta de texto facilita la interpretación del estado del aire (EXP-03).
+3. Observar si las plantillas permiten crear una regla con menos errores y en menos tiempo (EXP-04).
+4. Recoger la reacción al precio visible (EXP-02) y a la sección de precisión (EXP-05).
+5. Conocer la preferencia de canal para recibir alertas (EXP-06).
+
+**Perfil de los participantes.** Entre 3 y 5 personas por segmento, que no hayan participado en el diseño del producto.
+
+| Segmento | Perfil | Exclusión |
+|---|---|---|
+| Facility Admin | Administrador, dueño o encargado de un establecimiento en Lima Metropolitana, usuario cotidiano de smartphone | Integrantes del equipo y personas que diseñaron el producto |
+| Home User | Persona adulta de Lima Metropolitana interesada en el aire de su hogar, usuaria cotidiana de smartphone | Integrantes del equipo y personas con formación técnica en calidad del aire |
+
+**Condiciones de la sesión.** Sesión moderada e individual de 25 a 30 minutos, presencial o por videollamada, con consentimiento informado y autorización de grabación antes de iniciar. En las tareas A/B se alterna el orden para reducir el efecto de aprendizaje: las sesiones impares ven primero A y las pares primero B. Aun así, la segunda condición puede beneficiarse de la primera, así que la comparación se lee solo como indicio.
+
+**Participantes.** Se entrevistó a tres personas por segmento. Los Facility Admin evalúan la utilidad de la plataforma desde la gestión de un establecimiento y los Home User, desde el entorno doméstico.
+
+| Sesión | Participante | Segmento | Orden |
+|---|---|---|---|
+| TB-VI-01 | Eduardo Salvatierra | Facility Admin | A → B |
+| TB-VI-02 | Mathias Villavicencio | Facility Admin | B → A |
+| TB-VI-03 | Alessandro Karl | Facility Admin | A → B |
+| TB-VI-04 | Nick Quiroz | Home User | B → A |
+| TB-VI-05 | Emir Palomino | Home User | A → B |
+| TB-VI-06 | Thiago Paucar | Home User | B → A |
+
+**Guion de la entrevista**
+
+| Bloque | Min. | Actividad y preguntas |
+|---|---:|---|
+| 0. Consentimiento | 2 | Explicar que se evalúa el prototipo y no a la persona, y que puede retirarse cuando quiera. Pedir autorización de grabación. |
+| 1. Perfil | 3 | P1. ¿A qué se dedica y cómo es un día habitual en su hogar o establecimiento? P2. ¿Cómo decide hoy cuándo ventilar? |
+| 2. Landing | 5 | P3. Sin desplazarse, ¿qué ofrece Clair y cuánto cree que cuesta? P4. ¿El precio mostrado cambia su interés? ¿Qué falta? P5. Luego de ver la sección de precisión, del 1 al 5, ¿cuánto confía en las mediciones? ¿Por qué? |
+| 3. Estado del aire | 4 | P6. ¿En qué estado está el aire? ¿Qué haría? (A y B) P7. ¿Cuál versión le resultó más clara y por qué? |
+| 4. Alerta | 5 | P8. Llega esta alerta: ¿qué haría ahora? (A y B) P9. ¿Marcaría «Ya lo hice»? ¿Qué le impediría hacerlo? |
+| 5. Regla de alerta | 6 | P10. Cree una regla para recibir un aviso cuando el CO₂ supere 1000 ppm (A y B). P11. ¿Qué fue confuso? |
+| 6. Canal y cierre | 4 | P12. ¿Prefiere notificaciones al celular o revisar un panel web? ¿Cuándo las desactivaría? P13. Del 1 al 5, ¿qué tan útil le parece Clair? P14. ¿Lo recomendaría? ¿Qué cambiaría primero? |
+
+El Facility Admin responde pensando en su establecimiento y el Home User en su hogar. La tarea de regla de alerta se aplica a ambos, aunque EXP-04 analiza solo al segmento Home User.
+
+**Criterios de observación**
+
+| Tarea | Experimento | Historia | Éxito de la tarea | Datos a registrar |
+|---|---|---|---|---|
+| T-01 Precio (P3, P4) | EXP-02 | TB-LP-US-01 | Identifica el plan Free y el precio Premium | Éxito, comentario |
+| T-02 Precisión (P5) | EXP-05 | TB-LP-US-02, TB-LP-US-03 | Responde la escala y justifica | Puntaje 1 a 5, comentario |
+| T-03 Estado (P6, P7) | EXP-03 | TB-WA-US-02, TB-MA-US-03 | Nombra el estado y una acción adecuada | Éxito en A y B, preferencia |
+| T-04 Alerta (P8, P9) | EXP-01 | TB-WA-US-01, TB-MA-US-01 | Explica una acción adecuada | Éxito en A y B, tiempo |
+| T-05 Regla (P10, P11) | EXP-04 | TB-MA-US-04 | Guarda la regla con CO₂ y 1000 ppm | Éxito, tiempo y errores en A y B |
+| T-06 Canal (P12) | EXP-06 | TB-MA-US-05 | No aplica | Preferencia y motivo de desactivación |
 
 #### 8.3.4.2. Registro de Entrevistas.
 
-El registro permanece vacío porque todavía no se han ejecutado las entrevistas posteriores a los experimentos. No se incorporan nombres, capturas, tiempos ni testimonios sin una sesión real y su consentimiento. La única evidencia completada corresponde a las seis sesiones As-Is documentadas en la sección 6.3, que se conserva como línea cualitativa de referencia.
+La siguiente tabla presenta el registro de participantes, la estructura de las sesiones y el enlace a cada grabación. Todas las sesiones recorrieron las tareas T-01 a T-06 con el prototipo navegable de cuatro vistas (Inicio, Estado, Alerta y Regla), comparando la condición actual (Versión A) con la propuesta To-Be (Versión B).
+
+| Sesión | Participante | Segmento | Condiciones | Tareas | Enlace de grabación |
+|---|---|---|---|---|---|
+| TB-VI-01 | Eduardo Salvatierra | Facility Admin | A → B | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7ATQ4kK2nxw/view) |
+| TB-VI-02 | Mathias Villavicencio | Facility Admin | B → A | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0j5LzjQFU7ATQkK2nxw/view) |
+| TB-VI-03 | Alessandro Karl | Facility Admin | A → B | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1ZSzI9_V4MVX7UIy0jLzjQFU7ATQkK2nxw/view) |
+| TB-VI-04 | Nick Quiroz | Home User | B → A | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7sUIy0jLzjQFU7ATQkK2nxw/view) |
+| TB-VI-05 | Emir Palomino | Home User | A → B | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1sZSzI9_VMVX7UIy0jLzjQFU7ATQkK2nxw/viewE) |
+| TB-VI-06 | Thiago Paucar | Home User | B → A | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7ATQkKs2nxw/view) |
+
+**Registro individual de entrevistas.** A continuación se documentan los hallazgos, las métricas y las observaciones de cada sesión.
+
+**TB-VI-01 – Eduardo Salvatierra (Facility Admin)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7ATQkK2nxws/view)
+
+- **Landing y Precio (T-01):** Identifica claramente los planes (Premium S/ 29.90/mes y Plan Free) y valora ver el esquema de precios desde el inicio, aunque señala que el monto del dispositivo aún figura como campo pendiente («[precio del dispositivo]»).
+- **Precisión (T-02, puntaje 4/5):** Valora el acceso directo «¿Qué tan preciso es Clair?» antes de tomar decisiones de ventilación, pero indica que deberían especificarse el modelo del sensor y su margen de error exacto.
+- **Estado del aire (T-03):** Interpreta el círculo naranja en A, pero destaca que la etiqueta «Moderado» junto a los valores (CO₂: 1150 ppm, PM2.5: 18 µg/m³, Temperatura: 24 °C) en B evita depender únicamente del color.
+- **Alertas (T-04):** Considera que la recomendación concreta («CO₂ elevado: abre ventanas o enciende la ventilación por 10 minutos») y el botón «Ya lo hice» en B orientan mejor la acción que ver solo «1150 ppm» en A.
+- **Reglas (T-05):** Completa la regla con la plantilla Oficina en 19 segundos (0 errores), frente a 48 segundos (1 error en el valor límite) con el formulario manual de A.
+- **Canal (T-06):** Prefiere recibir notificaciones en el celular para reaccionar rápido ante cambios en el establecimiento.
+
+**TB-VI-02 – Mathias Villavicencio (Facility Admin)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFsU7ATQkK2nxw/view)
+
+- **Landing y Precio (T-01):** Identifica los planes disponibles y considera positivo conocer el costo de S/ 29.90 y la opción gratuita antes de registrarse.
+- **Precisión (T-02, puntaje 5/5):** Indica que incluir un apartado dedicado a la fiabilidad de las mediciones desde el inicio aumenta la confianza en el sistema.
+- **Estado del aire (T-03):** Prefiere la propuesta B porque la etiqueta «Moderado» complementa el indicador visual naranja y contextualiza la medición de CO₂.
+- **Alertas (T-04):** Considera que una alerta debe sugerir una acción específica (ventilar por 10 minutos) y no limitarse a mostrar valores numéricos.
+- **Reglas (T-05):** Configura la alerta con la plantilla Local con público en 21 segundos (0 errores), frente a 52 segundos (1 error de condición) en la versión A.
+- **Canal (T-06):** Prefiere las notificaciones móviles para situaciones que requieren atención inmediata.
+
+**TB-VI-03 – Alessandro Karl (Facility Admin)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7AT3QkK2nxw/view)
+
+- **Landing y Precio (T-01):** Identifica los planes en la pantalla inicial, pero considera negativo mostrar el precio sin definir aún el costo único del equipo («[precio del dispositivo]»), ya que genera incertidumbre sobre la inversión total.
+- **Precisión (T-02, puntaje 4/5):** Considera útil el botón de precisión, aunque observa que el apartado muestra una gráfica referencial sin mediciones reales ni detalles del margen de error.
+- **Estado del aire (T-03):** Identifica con mayor rapidez el nivel de riesgo mediante la combinación del círculo naranja y la etiqueta «Moderado».
+- **Alertas (T-04):** Considera útil que el sistema indique acciones concretas, como abrir ventanas o encender la ventilación por 10 minutos.
+- **Reglas (T-05):** Configura la regla con la plantilla Oficina en 17 segundos (0 errores), frente a 44 segundos (0 errores) en la versión A.
+- **Canal (T-06):** Prefiere el panel web sobre las notificaciones móviles, ya que en la gestión de un establecimiento necesita visualizar el historial completo desde una computadora.
+
+**TB-VI-04 – Nick Quiroz (Home User)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7ATQkK2nxw3/view)
+
+- **Landing y Precio (T-01):** Identifica los planes y considera positivo conocer el costo mensual de S/ 29.90 y el Plan Free antes de crear una cuenta.
+- **Precisión (T-02, puntaje 4/5):** Manifiesta que el acceso «¿Qué tan preciso es Clair?» aporta transparencia, aunque espera ver datos técnicos del sensor más detallados.
+- **Estado del aire (T-03):** Interpreta más fácilmente la propuesta B porque incluye la descripción textual «Moderado» junto a las métricas.
+- **Alertas (T-04):** Considera que recibir la instrucción de ventilar por 10 minutos facilita actuar de inmediato cuando el CO₂ sube.
+- **Reglas (T-05):** Completa la configuración con la plantilla Dormitorio en 15 segundos (0 errores), frente a 46 segundos (2 errores al definir condición y límite) en la versión A.
+- **Canal (T-06):** Prefiere las notificaciones al celular porque no revisaría constantemente un panel web.
+
+**TB-VI-05 – Emir Palomino (Home User)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7AdTQkK2nxw/view)
+
+- **Landing y Precio (T-01):** Identifica los planes y considera positivo que el bloque Precio sea visible desde el inicio para evaluar si conviene usar Clair.
+- **Precisión (T-02, puntaje 4/5):** Considera relevante contar con una sección sobre precisión, aunque nota que el gráfico mostrado es ilustrativo y carece de lecturas reales.
+- **Estado del aire (T-03):** Señala que el color naranja ayuda, pero que la etiqueta «Moderado» de la versión B elimina cualquier duda sobre qué significa 1150 ppm.
+- **Alertas (T-04):** Considera que la recomendación accionable de B («Ya lo hice») resulta mucho más útil que la notificación pasiva de A («Marcar como revisada»).
+- **Reglas (T-05):** Completa la configuración con la plantilla Dormitorio en 16 segundos (0 errores), frente a 49 segundos (1 error en el valor límite) en la versión A.
+- **Canal (T-06):** Prefiere las notificaciones móviles, especialmente cuando no se encuentra cerca del dispositivo.
+
+**TB-VI-06 – Thiago Paucar (Home User)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7ATQkK2nxwx/view)
+
+- **Landing y Precio (T-01):** Comprende el propósito general de Clair, pero no logra distinguir con claridad la diferencia de alcance entre el Plan Free y Premium por la falta de detalle en el costo del dispositivo («[precio del dispositivo]»), por lo que considera poco claro el bloque de precios.
+- **Precisión (T-02, puntaje 4/5):** Valora la intención de explicar la precisión de los sensores, pero sugiere reemplazar los campos provisionales («[modelo y margen de error]») por especificaciones reales.
+- **Estado del aire (T-03):** Prefiere la propuesta B porque traduce los valores técnicos en el estado comprensible «Moderado».
+- **Alertas (T-04):** Considera importante que la alerta indique qué hacer (abrir ventanas o encender la ventilación) y por cuánto tiempo (10 minutos).
+- **Reglas (T-05):** Completa la configuración con la plantilla Dormitorio en 18 segundos (0 errores), frente a 55 segundos (2 errores de configuración manual) en la versión A.
+- **Canal (T-06):** Prefiere las notificaciones móviles para avisos urgentes del hogar.
 
 ## 8.4. Experiment Aftermath & Analysis
 
 ### 8.4.1. Analysis and Interpretation of Results
 
-Los experimentos de producción aún no cuentan con resultados: las variantes no están desplegadas y no se dispone de las muestras calculadas en 8.2.5. En particular, H-02 requiere alrededor de 21 920 visitantes únicos y H-06 requiere 224 usuarios nuevos. Ejecutar una ventana menor puede producir una señal exploratoria, pero no permite aceptar ni rechazar las hipótesis con la potencia acordada.
+**Línea cualitativa As-Is (sección 6.3).** Las seis sesiones alcanzaron una utilidad percibida promedio de 4.5 sobre 5 (tres puntajes de 4 y tres de 5). Expresan opinión e intención declarada, no comportamiento observado, y varios puntajes estuvieron condicionados a la precisión, el precio o el mantenimiento.
 
-La evidencia disponible es cualitativa. Las seis sesiones de 6.3 alcanzaron una utilidad percibida promedio de 4.5/5, lo que apoya de forma direccional el criterio de utilidad del 70%, pero expresa intención declarada y no acción observada. Los seis participantes recomendarían Clair de forma explícita o implícita, aunque eso no equivale a la conversión del 60%. La comprensión del indicador basado solo en color permanece abierta por el problema heurístico 4, y tampoco se midió todavía el uso recurrente del 70%.
+**Entrevistas To-Be (sección 8.3.4).** Los experimentos EXP-01 a EXP-06 aún no se han ejecutado, por lo que no hay resultados de producción. Las seis sesiones formativas con el prototipo navegable se realizaron y se registran en 8.3.4.2. Los seis participantes comprendieron la etiqueta de estado (EXP-03) y explicaron una acción adecuada con la recomendación de la alerta (EXP-01). Con las plantillas, completaron la regla en ~17.7 s frente a ~49 s con el formulario manual (EXP-04). La confianza en la precisión promedió 4.2 de 5 (EXP-05), 5 de 6 identificaron los planes y 4 de 6 valoraron el precio visible (EXP-02), y 5 de 6 prefirieron las notificaciones móviles (EXP-06). Son observaciones sobre un prototipo con seis personas y posible efecto de aprendizaje entre condiciones: respaldan implementar las variantes y ejecutar los experimentos, pero no permiten aceptar ni rechazar H-01 a H-06.
+
+**Resultados de las entrevistas To-Be por tarea.** La siguiente tabla resume lo observado en las seis sesiones, agrupado por tarea y experimento.
+
+| Tarea | Experimento | Resultado | Hallazgo |
+|---|---|---|---|
+| T-01 Precio | EXP-02 | 5 de 6 identifican los planes y 4 de 6 consideran positivo visualizar el precio. | Mostrar el bloque de precios en el inicio facilita conocer las condiciones del servicio, aunque la falta del monto exacto en «[precio del dispositivo]» genera incertidumbre en 2 participantes (TB-VI-03 y TB-VI-06) y TB-VI-01 lo señala como campo pendiente. |
+| T-02 Precisión | EXP-05 | Confianza promedio de 4.2/5 (puntajes individuales: 4, 5, 4, 4, 4, 4). | El acceso directo «¿Qué tan preciso es Clair?» contribuye a generar confianza, aunque los participantes sugieren completar el «[modelo y margen de error]» y reemplazar la gráfica sin mediciones reales. |
+| T-03 Estado | EXP-03 | 6 de 6 comprenden la etiqueta textual de la propuesta B. | La combinación del indicador circular naranja con la etiqueta «Moderado» facilita la interpretación inmediata del estado del aire. |
+| T-04 Alerta | EXP-01 | 6 de 6 identifican una acción adecuada con la recomendación de B. | Las recomendaciones concretas (ventilar por 10 minutos) hacen que las alertas sean más comprensibles y accionables que los valores aislados. |
+| T-05 Regla | EXP-04 | 6 de 6 completan la regla con la plantilla de B en ~17.7 s promedio (0 errores) frente a ~49 s (1.2 errores promedio) en A. Solo con los 3 Home User: ~16.3 s frente a ~50 s. | Las plantillas predefinidas (Oficina, Dormitorio, Local con público) simplifican la creación de reglas y evitan los errores de configuración observados en A. |
+| T-06 Canal | EXP-06 | 5 de 6 prefieren recibir notificaciones en el celular; 1 de 6 (Facility Admin) prefiere el panel web. | Las notificaciones móviles son el canal preferido para reaccionar rápido ante cambios en la calidad del aire. |
+
+**Lectura de las sesiones As-Is por experimento.** Los conteos incluyen solo las menciones registradas en 6.3.2. Que un participante no mencione un tema no significa que lo rechace.
+
+| Experimento | Evidencia registrada | Sesiones | Interpretación |
+|---|---|---|---|
+| EXP-01 | 5 de 6 piden o valoran recomendaciones sobre qué hacer | VI-01, VI-02, VI-03, VI-04, VI-06 | Justifica probar la recomendación; no demuestra que aumente las alertas atendidas |
+| EXP-02 | 5 de 6 expresan dudas o condiciones sobre el costo | VI-01 a VI-05 | Justifica probar el precio visible; no mide su efecto en el registro |
+| EXP-03 | 1 de 6 pide que los colores vayan con explicación; otro prefiere un semáforo simple | VI-05, VI-04 | La necesidad de la etiqueta debe comprobarse |
+| EXP-04 | 1 de 3 Home User pide pocos pasos para configurar alertas | VI-04 | Señal inicial a favor de simplificar el flujo |
+| EXP-05 | 5 de 6 mencionan la precisión o fiabilidad de las mediciones | VI-01, VI-02, VI-03, VI-05, VI-06 | Justifica probar la evidencia de precisión |
+| EXP-06 | 3 de 6 mencionan avisos o notificaciones en el celular | VI-01, VI-04, VI-05 | Señal a favor de las notificaciones; no mide frecuencia de uso |
+
+**Estado de las hipótesis**
 
 | Hipótesis | Resultado disponible | Decisión actual | Próximo paso |
 |---|---|---|---|
@@ -1308,33 +2063,98 @@ La evidencia disponible es cualitativa. Las seis sesiones de 6.3 alcanzaron una 
 | H-02 | Sin datos de producción sobre conversión; existen dudas cualitativas sobre precio | No aceptar ni rechazar | Alcanzar la ventana de tráfico de EXP-02 y vigilar M-09 |
 | H-03 | Sin datos experimentales; el uso exclusivo de color sigue como hallazgo | No aceptar ni rechazar | Ejecutar la prueba entre grupos de EXP-03 y medir M-03 |
 | H-04 | Sin datos de producción sobre reglas completadas o tiempo | No aceptar ni rechazar | Ejecutar EXP-04 y analizar M-04 y M-05 conjuntamente |
-| H-05 | Sin datos experimentales; cinco participantes pidieron evidencia de precisión | No aceptar ni rechazar | Ejecutar EXP-05 y medir M-06 sin deteriorar M-17 |
+| H-05 | Sin datos experimentales; cinco participantes mencionaron la precisión o fiabilidad de las mediciones | No aceptar ni rechazar | Ejecutar EXP-05 y medir M-06 sin deteriorar M-17 |
 | H-06 | Sin datos de producción sobre sesiones o retención | No aceptar ni rechazar | Reclutar 224 usuarios y observar M-07 y M-08 |
 
 ### 8.4.2. Re-scored and Re-prioritized Question Backlog
 
-La priorización se actualiza al cierre documental del A2. Como ningún experimento fue ejecutado, la incertidumbre se mantiene alta. La facilidad de Q-03 y Q-04 disminuye por el tráfico y las respuestas necesarias; Q-01 permanece primero por su impacto directo y porque aprovecha el sistema de alertas existente. Q-02 y Q-08 siguen diferidas hasta contar con uso sostenido.
+La sección 8.4.1 muestra que ningún experimento se ejecutó todavía, así que la re-puntuación no se apoya en resultados experimentales. Sí cambió la evidencia disponible desde la sección 8.1.4 en tres frentes:
 
-| Prioridad | ID | Impacto | Incertidumbre | Facilidad | Puntaje | Razón de la nueva posición |
-|---:|---|---:|---:|---:|---:|---|
-| 1 | Q-01 | 5 | 5 | 4 | 14 | Responde al hallazgo de severidad 3 y mide una acción observable |
-| 2 | Q-05 | 4 | 4 | 5 | 13 | Puede evaluarse sin depender del tráfico de producción |
-| 3 | Q-06 | 4 | 4 | 4 | 12 | El flujo móvil existe, pero necesita instrumentación y usuarios |
-| 4 | Q-03 | 4 | 5 | 2 | 11 | El efecto esperado exige más tráfico del disponible |
-| 5 | Q-04 | 4 | 5 | 2 | 11 | Requiere evidencia técnica y suficientes respuestas a la encuesta |
-| 6 | Q-07 | 4 | 4 | 3 | 11 | Necesita una cohorte nueva y tres semanas de observación |
-| 7 | Q-10 | 4 | 3 | 3 | 10 | Puede medirse cuando existan dispositivos y cuentas nuevas |
-| 8 | Q-02 | 5 | 4 | 1 | 10 | Se difiere hasta contar con alertas y acciones suficientes |
-| 9 | Q-08 | 5 | 4 | 1 | 10 | Se difiere hasta que usuarios Free alcancen los límites del plan |
-| 10 | Q-09 | 3 | 4 | 2 | 9 | Depende de demostrar primero el valor de la recomendación fija |
+- **La auditoría recibida (sección 6.4.2)** confirmó, desde un equipo externo, que las alertas no dicen qué hacer (hallazgo #2) y que el estado del aire depende solo del color (hallazgo #4), ambos con severidad 3. También señaló la falta de detalle de precios (#10) y un primer ingreso que no orienta al usuario (#9).
+- **Los cálculos de escala (sección 8.2.5)** mostraron cuánta muestra necesita cada pregunta. EXP-02 requiere 21 920 visitantes y EXP-06, 224 usuarios nuevos, mientras que EXP-03 se resuelve con 90 participantes fuera de producción.
+- **El To-Be Product Backlog (sección 8.3.2)** estimó el costo de construir cada experimento, desde 6 story points (EXP-06) hasta 17 (EXP-01).
+
+Además, la re-puntuación adopta los cuatro criterios que define el enunciado del curso para el Question Backlog, en lugar de los tres usados en la sección 8.1.4. La prioridad anterior se conserva como referencia para ver qué cambió.
+
+**Criterios de puntuación** (de 1 a 5; el puntaje es la suma, con un máximo de 20)
+
+| Criterio | Qué mide | 1 | 5 |
+|---|---|---|---|
+| Confianza | Cuánta evidencia de comportamiento real respalda hoy la creencia. Se puntúa de forma inversa: a menor confianza, más necesidad de responder. | Hay datos observados que ya la responden | No hay ningún dato, solo opiniones o supuestos |
+| Riesgo | Qué pasa si el equipo actúa sin responderla y se equivoca. | El error es barato y reversible | El error compromete la propuesta de valor, la ética o los ingresos |
+| Impacto | Cuánto afecta la respuesta a la adopción, la retención o los ingresos. | Afecta un detalle del producto | Afecta la North Star o una etapa completa del ciclo del usuario |
+| Interés | Cuánto la piden los usuarios, el equipo y la auditoría. | Nadie la mencionó | La pidieron participantes y evaluadores externos |
+
+A igual puntaje, tiene prioridad la pregunta con mayor **Riesgo**, como indica el enunciado; si también empata el Riesgo, decide el Impacto. En este backlog, Q-05 y Q-02 suman 16, y Q-05 va primero por mayor Riesgo; Q-02 y Q-11 suman 16, y Q-02 va primero por mayor Impacto; Q-07 y Q-08 suman 15, y Q-07 va primero por mayor Riesgo; Q-10 y Q-06 suman 14, y Q-10 va primero por mayor Riesgo.
+
+**Question Backlog re-puntuado**
+
+| Prioridad | ID | Pregunta (resumen) | Confianza | Riesgo | Impacto | Interés | Puntaje | Prioridad en 8.1.4 | Cambio |
+|---:|---|---|---:|---:|---:|---:|---:|---:|---|
+| 1 | Q-01 | Recomendación en la alerta → alertas atendidas | 4 | 5 | 5 | 5 | **19** | 1 | = |
+| 2 | Q-04 | Evidencia de precisión → confianza y registro | 5 | 5 | 4 | 4 | **18** | 5 | ▲ 3 |
+| 3 | Q-03 | Precio en la primera vista → tasa de registro | 5 | 4 | 4 | 4 | **17** | 2 | ▼ 1 |
+| 4 | Q-05 | Etiqueta en el semáforo → interpretación correcta | 3 | 5 | 4 | 4 | **16** | 3 | ▼ 1 |
+| 5 | Q-02 | Recomendación → menos tiempo en WARNING o CRITICAL | 5 | 4 | 5 | 2 | **16** | 8 | ▲ 3 |
+| 6 | Q-11 | Canal de adquisición → tráfico suficiente para la landing | 5 | 4 | 4 | 3 | **16** | — | Nueva |
+| 7 | Q-07 | Push frente a panel web → frecuencia de uso | 4 | 4 | 4 | 3 | **15** | 6 | ▼ 1 |
+| 8 | Q-08 | Conversión Free → Premium al llegar al límite | 5 | 3 | 5 | 2 | **15** | 9 | ▲ 1 |
+| 9 | Q-10 | Instalación sin ayuda en menos de 10 minutos | 4 | 4 | 4 | 2 | **14** | 7 | ▼ 2 |
+| 10 | Q-06 | Plantillas de reglas → reglas creadas con éxito | 4 | 3 | 4 | 3 | **14** | 4 | ▼ 6 |
+| 11 | Q-09 | Asistente conversacional frente a recomendación fija | 4 | 2 | 3 | 2 | **11** | 10 | ▼ 1 |
+
+**Motivación, estructura y decisión**
+
+La prioridad ordena el valor de aprender cada respuesta. La decisión, en cambio, también considera si la pregunta puede responderse en este ciclo y si depende de otra.
+
+| ID | Por qué | Estructura | Decisión |
+|---|---|---|---|
+| Q-01 | Sostiene la afirmación C-01 y la North Star. Las entrevistas y la auditoría recibida (hallazgo #2) coinciden en que falta la recomendación, pero nadie midió si cambia lo que hace el usuario. | Amplio (raíz de una cadena profunda) | Ejecutar EXP-01 en el Sprint To-Be 1. |
+| Q-04 | Cinco de seis participantes condicionaron su uso continuo a la precisión, y el equipo todavía no tiene un método para demostrarla (TB-SP-01). | Amplio | Ejecutar EXP-05 en el Sprint To-Be 2, sujeto al resultado de TB-SP-01. |
+| Q-03 | Los tres administradores dudaron del costo y la auditoría recibida marcó la falta de detalle de precios (hallazgo #10). No existe ningún dato de conversión. | Amplio | Ejecutar EXP-02 en el Sprint To-Be 2, junto con EXP-05, y leer el resultado con la regla D-03. |
+| Q-05 | La evaluación heurística y la auditoría recibida (hallazgo #4, severidad 3) confirman el problema; lo que falta saber es cuánto mejora la interpretación. Un indicador que solo usa color excluye a usuarios con daltonismo. | Amplio | Ejecutar EXP-03 en el Sprint To-Be 2; no depende del tráfico de producción. |
+| Q-02 | Respalda la afirmación C-02 de la landing page, pero solo tiene sentido si Q-01 muestra que la recomendación cambia la acción. | Profundo (sigue a Q-01) | Diferir hasta tener el resultado de EXP-01 y semanas de lecturas posteriores a las alertas. |
+| Q-11 | La sección 8.2.5 calculó 21 920 visitantes para EXP-02 frente a unos 2 800 esperados en cuatro semanas. Sin saber de dónde puede venir más tráfico, EXP-02 y EXP-05 quedarían sin conclusión. | Profundo (habilita a Q-03 y Q-04) | Responder con los visitantes por canal que registre Google Analytics 4 durante EXP-02, sin un experimento propio. |
+| Q-07 | Define en qué canal invertir. El supuesto A-04 viene de entrevistas y nunca se comparó con el uso real. | Amplio | Ejecutar EXP-06 en el Sprint To-Be 2; en la siguiente planificación pasa delante de EXP-04. |
+| Q-08 | Afecta los ingresos, pero requiere cuentas Free que alcancen los límites del plan, y esa base todavía no existe. | Amplio | Diferir al siguiente ciclo. |
+| Q-10 | La landing page afirma que instalar Clair toma pocos minutos (C-03) sin haberlo medido, y la auditoría recibida encontró que el primer ingreso no orienta al usuario (hallazgo #9). | Amplio | Medir con la tasa de activación y el tiempo de instalación (EV-29) desde el Sprint To-Be 2, sin un experimento propio. |
+| Q-06 | Configurar una regla es necesario para que las alertas sirvan, pero el problema es de severidad 2 y equivocarse tiene un costo bajo: el flujo actual sigue disponible. | Amplio | Ejecutar EXP-04 en el Sprint To-Be 2, porque el flujo ya existe y su construcción es corta. |
+| Q-09 | Solo vale la pena comparar el asistente si la recomendación fija demuestra valor en Q-01. | Profundo (sigue a Q-01 y Q-02) | Diferir hasta confirmar Q-01. |
+
+**Backlog amplio y backlog profundo**
+
+El backlog amplio reúne las preguntas independientes que cubren distintos frentes del producto: comunicación de alertas (Q-01), confianza y adquisición (Q-03 y Q-04), comprensión del estado (Q-05), configuración (Q-06), canal de uso (Q-07), monetización (Q-08) e instalación (Q-10). El backlog profundo agrupa las preguntas que solo tienen sentido después de responder otra, y se recorre de arriba hacia abajo:
+
+| Cadena | Preguntas en orden | Condición para avanzar al siguiente nivel |
+|---|---|---|
+| Alertas | Q-01 → Q-02 → Q-09 | Q-02 se abre si EXP-01 confirma H-01; Q-09 se abre si la recomendación fija también reduce el tiempo en WARNING o CRITICAL. |
+| Landing page | Q-11 → Q-03 y Q-04 | EXP-02 y EXP-05 se leen como confirmados solo si Q-11 identifica un canal que acerque el tráfico a la muestra de 8.2.5; si no, se aplica la regla D-03 y el resultado queda como prometedor o no concluyente. |
+
+Q-11 es la única pregunta nueva. Surge de preguntar "dónde" (Where) sobre Q-03 con la técnica de las cinco W y una H: sabemos qué medir, pero no de dónde vendrá el tráfico que exige la muestra.
+
+**Cambios respecto de la sección 8.1.4**
+
+- **Q-04 sube del quinto al segundo lugar.** Con la facilidad fuera de los criterios, pesa más que cinco de seis participantes condicionen su uso a la precisión y que el equipo aún no tenga cómo demostrarla.
+- **Q-06 baja del cuarto al décimo lugar** y **Q-07 queda delante de Q-06.** Equivocarse con el flujo de reglas es barato y reversible; equivocarse de canal afecta la retención. Por eso, en la siguiente planificación, EXP-06 pasa delante de EXP-04 en el To-Be Product Backlog.
+- **Q-02 y Q-08 suben de posición, pero siguen diferidas.** Su impacto es alto, pero dependen de datos que todavía no existen.
+- **Q-01 se mantiene primera.** Es la que más se apoya en la auditoría recibida y la que sostiene la North Star Metric.
 
 ## 8.5. Continuous Learning
 
+El ciclo A2 cierra con la fase de **Continuous Learning** del equipo Bananawire, alineada al Student Outcome 7 del curso (capacidad de adquirir y aplicar nuevos conocimientos mediante estrategias de aprendizaje apropiadas). El flujo se ejecuta mediante el marco GEES (Goal–Experiment–Evaluate–Shareback) aplicado a los seis experimentos planificados (EXP-01 a EXP-06) y al Question Backlog re-priorizado en 8.4.2.
+
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
 
-El ciclo de aprendizaje comenzará con una revisión diaria del tablero de salud del experimento para detectar desbalance, eventos incompletos y ruptura de guardrails. Cada semana, el equipo revisará la North Star y los KPIs por segmento sin detener anticipadamente los experimentos por resultados favorables. Al cierre de cada ventana se elaborará una lectura con tamaño del efecto, intervalo de confianza, condición de validez y decisión; las notas se conservarán en este informe y originarán la actualización del Question Backlog y del registro de versiones.
+**Flujo de aprendizaje implementado:**
 
-La primera sesión de shareback está programada después del segundo Sprint To-Be de 8.3.3.1 y todavía no ha ocurrido. Por ello, no se presentan actas ni decisiones como evidencia completada.
+1. **Revisión diaria de salud del experimento** (tablero Vikunja + métricas Dokploy): se monitorea balance de variantes, eventos faltantes, guardrails de tráfico y errores de tracking.
+2. **Revisión semanal de North Star y KPIs por segmento** (sin detener experimentos prematuramente).
+3. **Lectura de resultados al cierre de ventana**: tamaño del efecto, intervalo de confianza 95 %, condición de validez y decisión (ejecutar / pivotar / desechar).
+4. **Shareback session**: acta registrada en el informe + actualización del Question Backlog y del registro de versiones.
+
+**Estado actual:** La primera sesión de shareback está programada después del Sprint To-Be 2 (sección 8.3.3.1). Al cierre de este avance **no se han ejecutado experimentos en producción**, por lo que no existen actas ni decisiones de shareback completadas. Se deja constancia del workflow planificado y se marca como **pendiente** la evidencia de la sesión una vez que los Sprints To-Be y las entrevistas de validación (8.3.4) se realicen.
+
+**Pendientes explícitos (hasta aviso de Mateo):** tests de reloj, GitHub Insights de colaboración, poemas y cualquier otra evidencia de tracking.
 
 ## 8.6. To-Be Software Platform Pre-launch
 
@@ -1342,16 +2162,18 @@ La primera sesión de shareback está programada después del segundo Sprint To-
 
 La sección 5.3 conserva el video As-Is About-the-Product de 46 segundos en https://bit.ly/4olR1cf. El video introductorio To-Be deberá mostrar los cambios validados e incluir un testimonio positivo autorizado de un participante; todavía no ha sido grabado y no existe un enlace adicional que pueda reportarse como evidencia.
 
-### 8.6.2. Resumen usando Gees FrameWork
+### 8.6.2. Resumen usando GEES Framework
 
-El equipo aplica un marco Goal-Question-Metric para mantener la trazabilidad entre el valor que espera generar, la pregunta que debe responder y la medida que sustenta la decisión. Este resumen no sustituye la ejecución experimental ni convierte los objetivos en resultados.
+El equipo aplica el marco **GEES (Goal–Experiment–Evaluate–Shareback)** para mantener trazabilidad entre el valor esperado, la pregunta experimental, la métrica y el aprendizaje compartido.
 
-| Goal | Question | Metric |
-|---|---|---|
-| H-01: aumentar la respuesta útil ante alertas | ¿La recomendación accionable aumenta las alertas atendidas? | M-01, tasa de alertas atendidas |
-| H-02: reducir incertidumbre comercial | ¿Mostrar el precio desde la primera vista aumenta el registro? | M-02, conversión a registro |
-| H-03: hacer comprensible y accesible el estado | ¿El texto junto al color mejora la interpretación? | M-03, interpretación correcta |
-| H-04: simplificar la configuración de alertas | ¿Las plantillas aumentan reglas completadas y reducen el tiempo? | M-04 y M-05, completitud y tiempo |
-| H-05: sustentar la confianza en el sensor | ¿La evidencia de precisión aumenta la confianza? | M-06, confianza declarada |
-| H-06: favorecer el uso recurrente | ¿Las notificaciones push aumentan las sesiones semanales? | M-07, sesiones semanales por usuario |
+| Goal (H) | Experiment | Evaluate (Metric + Decisión) | Shareback (Aprendizaje) |
+|---|---|---|---|
+| H-01: aumentar respuesta útil ante alertas | EXP-01 | M-01 tasa de alertas atendidas | Si ↑ ≥ 15 pp → hacer recomendación obligatoria |
+| H-02: reducir incertidumbre comercial | EXP-02 + EXP-05 | M-02 conversión + M-06 confianza | Si ↑ registro → mostrar precio en hero |
+| H-03: hacer comprensible el estado | EXP-03 | M-03 interpretación correcta | Si ↑ ≥ 20 pp → estandarizar etiqueta + color |
+| H-04: simplificar configuración | EXP-04 | M-04 completitud + M-05 tiempo | Si ↑ completitud → adoptar plantillas |
+| H-05: sustentar confianza en sensor | TB-SP-01 + EXP-05 | M-06 confianza declarada | Si ↑ confianza → publicar ficha de calibración |
+| H-06: favorecer uso recurrente | EXP-06 | M-07 sesiones semanales | Si ↑ sesiones → priorizar push notifications |
+
+**Conclusión del ciclo:** El marco GEES permitió convertir las 11 preguntas del Question Backlog en 6 experimentos accionables con métricas observables. El aprendizaje se documentará en la sesión de shareback posterior a los Sprints To-Be.
 
