@@ -1687,7 +1687,7 @@ Ambos Sprints usan el pipeline del Capítulo VII: GitHub Actions verifica cada P
 
 La landing page de Clair es un sitio estático (HTML, CSS y JavaScript) publicado en **Vercel** desde el repositorio `bananawire/site`. Sobre la versión de `main` (PR #17 `feat: retell the landing around El Niño` y PR #18 con el dominio `clair-ui.giks.net`), el Sprint To-Be 2 implementó los dos experimentos que comparten su tráfico, EXP-02 y EXP-05, con el **diseño factorial 2×2** de la sección 8.2.4.
 
-**Repositorio:** https://github.com/bananawire/site · **Rama:** `feature/exp-02-05-factorial-landing` (commits `cb3bfec` y `5178afd`, 29/11/2026) · **URL de producción:** https://site-beige-mu.vercel.app/
+**Repositorio:** https://github.com/bananawire/site · **Rama:** `feature/exp-02-05-factorial-landing` (commits `cc866dd` y `c8eeed6`, 29/11/2026) · **URL de producción:** https://site-beige-mu.vercel.app/
 
 La rama se creó desde `hotfix/remove-malicious-scripts` y se integra en `main` mediante pull request; Vercel publica la landing al fusionarla. Hasta ese merge, la URL de producción muestra la versión de control, por lo que las capturas de esta sección se tomaron con la rama servida localmente (Chromium, 1440×900).
 
@@ -1735,7 +1735,7 @@ La rama se creó desde `hotfix/remove-malicious-scripts` y se integra en `main` 
 
 | Evidencia | Archivo o URL | Verificación |
 |---|---|---|
-| Implementación | Rama `feature/exp-02-05-factorial-landing` (`cb3bfec`, `5178afd`) | Pendiente de merge en `main` |
+| Implementación | Rama `feature/exp-02-05-factorial-landing` (`cc866dd`, `c8eeed6`) | Pendiente de merge en `main` |
 | Celdas C1 a C4 | `assets/to-be-evidence/exp-02-hero-*-exp05-*.png` | Capturas 1440×900 con la rama servida localmente |
 | Sección de precisión y encuesta | `assets/to-be-evidence/exp-05-precision-B.png`, `exp-05-trust-survey.png` | Variante B de EXP-05 |
 | Consentimiento | `assets/to-be-evidence/landing-consent.png` | Primera visita |
@@ -1746,7 +1746,7 @@ La rama se creó desde `hotfix/remove-malicious-scripts` y se integra en `main` 
 
 La aplicación web es una SPA en **Angular** con Material Design que consume la API de `clair-core`. El Sprint To-Be implementó la parte web de EXP-01 y el indicador de estado de EXP-03.
 
-**Repositorio:** https://github.com/bananawire/clair-ui · **Rama:** `feature/exp-01-alert-recommendation` (commit `1d0699a`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop` · **URL de producción:** https://clair-ui.giks.net/
+**Repositorio:** https://github.com/bananawire/clair-ui · **Rama:** `feature/exp-01-alert-recommendation` (commit `4c79216`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop` · **URL de producción:** https://clair-ui.giks.net/
 
 Las capturas se tomaron con la rama ejecutándose contra el backend de la sección 8.3.3.5 levantado localmente (PostgreSQL 15 y telemetría sintética de LocalEdge), con dos cuentas de prueba: una en la variante A de EXP-01 y otra en la variante B.
 
@@ -1784,7 +1784,7 @@ EXP-03 se ejecuta como prueba de 5 segundos fuera de producción, por lo que el 
 
 | Evidencia | Archivo o URL | Verificación |
 |---|---|---|
-| Implementación | Rama `feature/exp-01-alert-recommendation` (`1d0699a`) | Pendiente de merge en `develop` |
+| Implementación | Rama `feature/exp-01-alert-recommendation` (`4c79216`) | Pendiente de merge en `develop` |
 | EXP-01 variante A y B | `assets/to-be-evidence/exp-01-alert-A.png`, `exp-01-alert-B.png`, `exp-01-alert-B-action-recorded.png` | Cuentas de prueba en cada variante |
 | EXP-03 control y tratamiento | `assets/to-be-evidence/exp-03-badge-A.png`, `exp-03-badge-B.png` | Mismo dispositivo, solo difiere el indicador |
 | Pruebas | `ng test` y `ng build` | 725 pruebas aprobadas; build de producción correcto |
@@ -1794,7 +1794,7 @@ EXP-03 se ejecuta como prueba de 5 segundos fuera de producción, por lo que el 
 
 La aplicación móvil de Clair está desarrollada en **Flutter** con `flutter_bloc`, `dio`, `go_router`, `get_it` y `onesignal_flutter`, organizada por bounded context (`alerts`, `analytics`, `devices`, `evaluation`, `iam`, `notifications`). Las compilaciones se distribuyen a los testers mediante **Firebase App Distribution**, por lo que no existe una URL pública.
 
-**Repositorio:** https://github.com/bananawire/mobile · **Rama:** `feature/exp-01-mobile-recommendation` (commits `fdd015f` y `7e6de04`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop`
+**Repositorio:** https://github.com/bananawire/mobile · **Rama:** `feature/exp-01-mobile-recommendation` (commits `100fd34` y `f719832`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop`
 
 **Versión base.** La Tabla 8.3.3.4-1 resume los pull requests de la versión vigente:
 
@@ -1829,7 +1829,7 @@ La aplicación móvil de Clair está desarrollada en **Flutter** con `flutter_bl
 
 El backend (`clair-core`) es una API REST en **Java 25 con Spring Boot**, organizada por bounded context. La comunicación entre contextos solo se permite mediante `interfaces.acl` o `interfaces.events`, regla que verifica `ArchitectureTest`. GitHub Actions ejecuta `mvn -B clean verify` en cada push y dispara el despliegue en Dokploy (Capítulo VII).
 
-**Repositorio:** https://github.com/bananawire/clair-core · **Rama To-Be:** `feature/exp-01-alert-recommendation` (commits `ce9a981` y `d46a70a`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop` · **API en producción:** https://clair-api.giks.net/ · **OpenAPI:** https://clair-api.giks.net/swagger-ui.html
+**Repositorio:** https://github.com/bananawire/clair-core · **Rama To-Be:** `feature/exp-01-alert-recommendation` (commits `3c84b7c` y `efb929a`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop` · **API en producción:** https://clair-api.giks.net/ · **OpenAPI:** https://clair-api.giks.net/swagger-ui.html
 
 **Base desplegada: versión 1.0.6.** La versión en `main` (PR #87, 06/11/2026) integró el asistente conversacional (PR #82), las variables de DeepSeek (PR #83), la hidrología y el estado de energía en la telemetría (PR #84), el chat de emergencia con registro local (PR #85) y la alerta de El Niño `POST /api/v1/alerta-nino` (PR #86). La especificación OpenAPI de producción, consultada el 29/11/2026, confirma esos endpoints.
 
