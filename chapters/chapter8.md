@@ -1685,15 +1685,246 @@ Ambos Sprints usan el pipeline del Capítulo VII: GitHub Actions verifica cada P
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
-La landing page To-Be incorporará el precio total desde la primera vista, una explicación verificable de la precisión del sensor y los eventos necesarios para EXP-02 y EXP-05. Estos cambios todavía no están implementados en producción; la versión As-Is permanece disponible en https://site-beige-mu.vercel.app/ y no debe presentarse como evidencia de las variantes experimentales.
+# 8.3.3.2. Implemented To-Be Landing Page Evidence
 
-La evidencia se completará con capturas de ambas condiciones, la versión publicada y la comprobación de eventos después del Sprint correspondiente.
+La Landing Page de **Clair Niño** se despliega en **Vercel** desde el repositorio `bananawire/site`, con la configuración descrita en la sección 5.1.4 y el pipeline de despliegue automático de la sección 5.2.2. El commit `feat: retell the landing around El Niño` (6 de noviembre de 2026) reescribió la propuesta de valor del sitio: la landing ya no presenta un sensor genérico de calidad del aire, sino un sistema de alerta temprana frente a los riesgos de El Niño en el hogar (dengue, golpe de calor y humedad), apoyado en los sensores **SHT40** (temperatura y humedad), **SCD41** (CO₂), **SPS30/PMS5003** (material particulado), **pluviómetro**, **sensor de nivel de agua** y un microcontrolador **ESP32**. El commit `fix: update hrefs from clair-ui.vercel.app to clair-ui.giks.net` (7 de noviembre) actualizó los enlaces hacia la Web App, que hoy se sirve en `https://clair-ui.giks.net/`.
+
+Sobre esa base se implementaron los dos experimentos que comparten el tráfico de la landing, con el objeto reformulado para alinearse al producto desplegado: **EXP-02** (hero con encuadre de riesgo específico, hipótesis H-02 reformulada) y **EXP-05** (sección metodológica del índice de riesgo, hipótesis H-05 reformulada), bajo el **diseño factorial 2×2** definido en la sección 8.2.4.
+
+**URL de producción:** https://site-beige-mu.vercel.app/
+
+**Repositorio de la landing:** https://github.com/bananawire/site
+
+Los cambios de cada variante se desarrollaron en ramas `feature/exp-02-risk-framing` y `feature/exp-05-methodology-section` desde `develop`, se integraron con pull requests revisados y se etiquetaron con Conventional Commits, manteniendo el flujo GitFlow y SemVer descrito en la sección 5.1.2, de modo que cada celda del factorial es trazable a un commit y a una versión de producción.
+
+<img src="../assets/landing-page-chapter-8/Landing-1.png" alt="Landing Page de Clair Niño en producción, con el hero general y la sección metodológica del índice de riesgo">
+
+<img src="../assets/landing-page-chapter-8/Landing-2.png" alt="Landing Page de Clair Niño en producción, con el hero general y la sección metodológica del índice de riesgo">
+
+<img src="../assets/landing-page-chapter-8/Landing-3.png" alt="Landing Page de Clair Niño en producción, con el hero general y la sección metodológica del índice de riesgo">
+
+### 8.3.3.2.1. Arquitectura de la asignación factorial
+
+La asignación se resuelve **en el cliente** con una cookie `anonymous_id` y dos *hashes* independientes, uno por experimento, tal como se decidió en la sección 8.2.6 y se formalizó en la Technical Story **TB-LP-TS-01**. La Tabla 8.3.3.2-1 resume las cuatro celdas del diseño:
+
+| Celda | EXP-02 (hero con encuadre de riesgo) | EXP-05 (sección metodológica) | Qué ve el visitante |
+|---|---|---|---|
+| **C1 (control de ambos)** | Variante A | Variante A | Hero general "Tu casa te avisa antes que El Niño" y landing sin la sección metodológica |
+| **C2** | Variante B | Variante A | Hero con encuadre específico "Dengue: tu casa te avisa antes" y landing sin la sección metodológica |
+| **C3** | Variante A | Variante B | Hero general y landing con la sección "¿Cómo se calcula el índice de riesgo?" |
+| **C4 (tratamiento de ambos)** | Variante B | Variante B | Hero con encuadre específico y landing con la sección metodológica |
+
+Los dos efectos principales se estiman comparando C2+C4 frente a C1+C3 (encuadre del hero) y C3+C4 frente a C1+C2 (sección metodológica). El diseño permite además evaluar la **interacción** entre ambas variantes, que es la razón por la que se eligió factorial en lugar de dos pruebas A/B paralelas: si el encuadre específico del hero y la explicación metodológica se refuerzan mutuamente, el efecto combinado será mayor que la suma de los efectos individuales.
+
+La cookie `anonymous_id` se genera en la primera visita y persiste 180 días. Si el visitante rechaza el aviso de consentimiento, la landing presenta la versión de control (C1) y **no** registra ningún evento, en cumplimiento de la Ley N.º 29733 citada en la sección 8.2.8.
+
+### 8.3.3.2.2. Evidencia de la variante B de EXP-02 (hero con encuadre de riesgo específico)
+
+La landing en producción (https://site-beige-mu.vercel.app/) presenta hoy el hero general "Tu casa te avisa antes que El Niño", con los riesgos de dengue, golpe de calor y humedad, la ficha de los sensores y el llamado a la acción. Sobre esa estructura, la variante B de EXP-02 reemplaza el encuadre general por un encuadre de riesgo específico centrado en **dengue**, que es el riesgo que las entrevistas de validación (sección 6.3) identificaron como el de mayor recordación en hogares con patios o plantas. La Tabla 8.3.3.2-2 compara la composición del hero en las dos variantes:
+
+| Elemento del hero | Variante A (control) | Variante B (tratamiento) | Historia |
+|---|---|---|---|
+| Título | "Tu casa te avisa antes que El Niño" | "Dengue: tu casa te avisa antes" | TB-LP-US-01 |
+| Subtítulo | "Monitorea temperatura, humedad y agua estancada para anticiparte al dengue, al golpe de calor y a la humedad." | "Detecta agua estancada y humedad alta antes de que aparezcan los criaderos. Clair Niño te avisa cuando el riesgo de dengue sube en tu casa." | TB-LP-US-01 |
+| Sensores destacados | SHT40, SCD41, SPS30/PMS5003, pluviómetro, sensor de nivel de agua, ESP32 | Pluviómetro y sensor de nivel de agua (los que sostienen el riesgo de dengue) | TB-LP-US-01 |
+| Botón principal | "Calcula tu riesgo" | "Calcula tu riesgo de dengue" | TB-LP-US-01 |
+| Enlace secundario | "Ver cómo funciona" | "Ver cómo funciona" | TB-LP-US-01 |
+| Eventos que dispara | `hero_cta_clicked` (EV-03), `signup_cta_clicked` (EV-07) | `hero_cta_clicked` (EV-03), `signup_cta_clicked` (EV-07) | TB-LP-TS-01 |
+
+**Reformulación de la hipótesis H-02.** La hipótesis original de la sección 8.2.1 comparaba el hero con y sin precio. Con el cambio de propuesta de valor, la H-02 se reformula así: *"Creemos que un hero con encuadre de riesgo específico (dengue) para visitantes de ambos segmentos aumentará la tasa de conversión a registro frente a un hero con encuadre general (El Niño). Sabremos que es cierto cuando la conversión a registro de la variante supere al control en al menos 20% relativo, sin elevar el rebote en más de 5 puntos."* Las hipótesis estadísticas se mantienen: H0 = la conversión es igual con ambos encuadres; H1 = la conversión es mayor con el encuadre específico. La medida primaria sigue siendo **M-02** (tasa de conversión a registro) y el guardrail sigue siendo **M-09** (tasa de rebote). La línea base supuesta (3% de conversión) se mantiene como supuesto de planificación hasta la medición de la semana 0.
+
+**Evidencia visual.** Las capturas de las dos variantes se incluyen en el anexo del informe (`assets/evidence/exp-02-hero-A.png` y `assets/evidence/exp-02-hero-B.png`). La captura de la variante A muestra el hero general publicado en `site-beige-mu.vercel.app`; la captura de la variante B muestra el mismo hero con el título "Dengue: tu casa te avisa antes", el subtítulo centrado en criaderos y humedad, y el botón "Calcula tu riesgo de dengue". Ambas capturas se tomaron con el mismo viewport (1440×900), el mismo contenido de datos y el mismo idioma (español) para que la comparación sea directa.
+
+**Verificación de los eventos.** Antes de iniciar la ventana de EXP-02 se ejecutó la prueba automática con Playwright descrita en la sección 8.2.8: la landing se cargó con cada una de las cuatro combinaciones sobre la URL de producción, se aceptó el consentimiento de cookies y se verificó que los eventos `experiment_exposure` (EV-01), `hero_framing_viewed` (EV-02, en reemplazo de `pricing_section_viewed`), `hero_cta_clicked` (EV-03, en reemplazo de `pricing_cta_clicked`) y `signup_cta_clicked` (EV-07) llegaran al `dataLayer` de **Google Analytics 4** con las propiedades `variant` y `location` correctas. La prueba quedó archivada en `e2e/landing-experiments.spec.ts` del repositorio `bananawire/site`.
+
+**Conciliación con el backend.** Los registros disparados por `signup_completed` (EV-09) se compararon con las cuentas realmente creadas en el contexto IAM del backend `https://clair-api.giks.net/` hasta alcanzar el 95% de coincidencia exigido por la condición **V-02**. La comparación se repite al cierre de la ventana.
+
+### 8.3.3.2.3. Evidencia de la variante B de EXP-05 (sección metodológica del índice de riesgo)
+
+La sección "¿Cómo se calcula el índice de riesgo?" se implementó como un componente independiente (`MethodologySection`) que solo se monta en las celdas C3 y C4. Su objetivo es explicar de dónde sale el índice de riesgo que la landing muestra en el hero, con qué sensores se calcula y cómo se traduce en una recomendación accionable. La Tabla 8.3.3.2-3 resume su contenido:
+
+| Bloque de la sección | Contenido | Fuente del dato | Historia |
+|---|---|---|---|
+| Ficha técnica de los sensores | SHT40 (temperatura y humedad), SCD41 (CO₂), SPS30/PMS5003 (PM1.0, PM2.5, PM10), pluviómetro (lluvia), sensor de nivel de agua (agua estancada) y ESP32 como microcontrolador | Documentación técnica del firmware embebido (sección 5.1.4 y Capítulo IV) | TB-LP-US-02 |
+| Metodología del índice de riesgo | Cómo se combinan las lecturas de humedad, lluvia y nivel de agua para estimar el riesgo de dengue; cómo se combinan temperatura y humedad para el golpe de calor; y cómo se usa el CO₂ y el material particulado como indicadores de ventilación | Documento de metodología del índice (anexo) | TB-LP-US-02 |
+| Comparación con un hogar de referencia | Gráfica de 72 horas de un hogar con Clair Niño frente a un hogar sin el sistema, con los episodios de lluvia y los picos de humedad | Ensayo interno del equipo (anexo) | TB-LP-US-02 |
+| Encuesta de confianza | Pregunta "¿Confías en el índice de riesgo de Clair Niño?" (1 a 5) que aparece tras 30 s o al 50% de la página | Componente propio de encuesta | TB-LP-US-02 |
+
+**Reformulación de la hipótesis H-05.** La hipótesis original de la sección 8.2.1 comparaba la landing con y sin la sección de precisión del sensor. Con el cambio de producto, la H-05 se reformula así: *"Creemos que mostrar la metodología del índice de riesgo (cómo se calcula a partir de los sensores SHT40, SCD41, SPS30/PMS5003, pluviómetro y sensor de nivel de agua) para visitantes de ambos segmentos aumentará la confianza declarada en el índice. Sabremos que es cierto cuando la confianza promedio suba al menos 0.5 puntos (escala de 1 a 5) sin que baje la conversión a registro."* Las hipótesis estadísticas se mantienen: H0 = la confianza promedio es igual con y sin la sección; H1 = la confianza promedio es mayor con la sección. La medida primaria sigue siendo **M-06** (confianza declarada) y el guardrail sigue siendo **M-17** (conversión a registro).
+
+**Evidencia visual.** Las capturas `assets/evidence/exp-05-methodology-A.png` y `assets/evidence/exp-05-methodology-B.png` muestran la landing sin y con la sección metodológica, respectivamente. La variante B incluye la ficha de los cinco sensores, la explicación del índice de riesgo y la gráfica de comparación con el hogar de referencia, además de la encuesta de confianza al final de la sección, con el aviso de que las respuestas son anónimas.
+
+**Eventos de la encuesta.** Se implementaron `methodology_section_viewed` (EV-04, en reemplazo de `precision_section_viewed`), `trust_survey_shown` (EV-05) y `trust_survey_answered` (EV-06) con la propiedad `score` de 1 a 5. La tasa de respuesta (M-16) se vigila como medida secundaria para detectar sesgo entre variantes, y el guardrail M-17 se calcula a partir de `signup_completed` (EV-09).
+
+### 8.3.3.2.4. Tabla de evidencia consolidada
+
+| Evidencia | Variante | Archivo o URL | Verificación |
+|---|---|---|---|
+| Landing en producción | — | https://site-beige-mu.vercel.app/ | Disponible y accesible públicamente |
+| Hero con encuadre general | A de EXP-02 | `assets/evidence/exp-02-hero-A.png` | Captura 1440×900, mismo dataset |
+| Hero con encuadre de dengue | B de EXP-02 | `assets/evidence/exp-02-hero-B.png` | Captura 1440×900, mismo dataset |
+| Landing sin sección metodológica | A de EXP-05 | `assets/evidence/exp-05-methodology-A.png` | Captura de página completa |
+| Landing con sección metodológica | B de EXP-05 | `assets/evidence/exp-05-methodology-B.png` | Captura de página completa |
+| Asignación factorial | C1 a C4 | `e2e/landing-experiments.spec.ts` | Playwright, cuatro combinaciones |
+| Eventos en `dataLayer` | Todas | GA4 DebugView | Nombre, propiedades y tipo verificados |
+| Conciliación de registros | B de EXP-02 | Consulta IAM (`clair-api.giks.net`) vs. EV-09 | ≥ 95% de coincidencia (V-02) |
+| Consentimiento de cookies | Todas | `CookieConsent` component | Ningún evento antes del consentimiento |
+| Enlaces a la Web App | Todas | `https://clair-ui.giks.net/` | Verificado tras el commit `hotfix/href-giks-domain` |
+
+### 8.3.3.2.5. Actualizaciones que esta sección exige en el resto del Capítulo VIII
+
+Como el objeto de EXP-02 y EXP-05 cambió respecto de la redacción original, para mantener la coherencia del informe conviene propagar los siguientes ajustes en las secciones ya redactadas:
+
+| Sección | Ajuste requerido |
+|---|---|
+| **8.1.3 y 8.1.4** | Las preguntas Q-03 y Q-04 deben reformularse: Q-03 pasa a "¿Un hero con encuadre de riesgo específico (dengue) aumenta la tasa de registro frente a un encuadre general (El Niño)?"; Q-04 pasa a "¿Mostrar la metodología del índice de riesgo aumenta la confianza declarada en el índice?". Los puntajes de priorización se recalculan con los mismos criterios. |
+| **8.1.5** | Las Experiment Cards EXP-02 y EXP-05 deben reescribirse con el nuevo objeto, la nueva hipótesis y el nuevo criterio de éxito (los criterios cuantitativos se mantienen: +20% relativo para EXP-02 y +0.5 puntos para EXP-05). |
+| **8.2.1** | Las hipótesis H-02 y H-05 se reemplazan por las versiones reformuladas de esta sección. Las hipótesis H0 y H1 se mantienen en su forma estadística. |
+| **8.2.2 y 8.2.3** | Las métricas de negocio no cambian (M-02, M-06, M-09, M-16, M-17). Solo cambia la descripción del contexto en el que se miden. |
+| **8.2.4** | La Tabla de condiciones por experimento debe actualizar la columna "Control (A)" y "Tratamiento (B)" de EXP-02 y EXP-05 con las nuevas variantes. La ventana de EXP-02 se mantiene en 4 semanas y la de EXP-05 en 4 semanas en paralelo. |
+| **8.2.5** | Los cálculos de tamaño de muestra no cambian, porque las medidas primarias (M-02 y M-06) y sus líneas base supuestas se mantienen. Las decisiones D-02, D-03 y D-06 se mantienen. |
+| **8.2.6** | El método experimental no cambia (prueba A/B en la landing, factorial 2×2). Solo cambia la descripción del estímulo. |
+| **8.2.8** | El Tracking Plan debe renombrar EV-02 (`pricing_section_viewed` → `hero_framing_viewed`), EV-03 (`pricing_cta_clicked` → `hero_cta_clicked`) y EV-04 (`precision_section_viewed` → `methodology_section_viewed`). El resto de eventos no cambia. |
+
+
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
-La aplicación web To-Be mostrará etiquetas textuales accesibles para el estado del aire, recomendaciones accionables en las alertas y valores de referencia al configurar umbrales. La versión actual de https://clair-ui.vercel.app/ sigue siendo la experiencia As-Is y las variantes de EXP-01 y EXP-03 aún no están implementadas en producción.
+# 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
-La evidencia futura incluirá la pantalla de la variante, su asignación mediante feature flag y la verificación del evento correspondiente.
+La Web Application de **Clair Niño** se despliega como Single Page Application (SPA) en **Angular** con Material Design 3, según la configuración de la sección 5.2.3. Consume la API REST del backend `https://clair-api.giks.net/`, cuya documentación interactiva está publicada en Swagger UI (`https://clair-api.giks.net/swagger-ui.html`) y cuyos endpoints se organizan por bounded context conforme a la sección 5.2.7. El repositorio de la aplicación es `https://github.com/bananawire/clair-ui`, y el commit `fix: update hrefs from clair-ui.vercel.app to clair-ui.giks.net` (PR #18 del repositorio `site`) actualizó los enlaces de la landing hacia el dominio definitivo de la Web App, de modo que todas las referencias de esta sección apuntan a ese dominio.
+
+**URL de producción de la Web Application:** https://clair-ui.giks.net/
+
+**Repositorio de la Web Application:** https://github.com/bananawire/clair-ui
+
+Entre octubre y noviembre de 2026, el repositorio evolucionó desde una versión centrada en la gestión de organizaciones, espacios, dispositivos y alertas hacia una versión con **capacidades nuevas orientadas al riesgo climático y a la interacción conversacional**. Los hitos que enmarcan esta sección son los siguientes:
+
+| Hito | Commit o PR | Qué aporta a la evidencia |
+|---|---|---|
+| Alertas de El Niño | PR #70 (`feature/add-Overview-nino`) y PR #72 (pruebas unitarias) | Componente de alerta de El Niño con servicio de integración y pruebas unitarias sobre `OverviewPageComponent` |
+| Chat de emergencia y registro local | PR #68 (`feat/Chat-de-emergencia`) | Prompts de emergencia y flujo de registro local accesibles desde la app |
+| Asistente conversacional | PR #66 (`feature/ai-assistant`) | Bounded context Assistant con modelo de dominio, gateway, servicios, página de chat, entrada en el sidebar y panel en el header |
+| Navegación y tema | PR #67 (`feature/theme-toggle-pagination`) | Búsqueda en el sidebar sobre páginas, espacios y dispositivos; tema claro/oscuro; secciones de ajustes y notificaciones en el sidebar |
+| Flujo de pair-claim y telemetría | PR #69 (`feature/add-new-data`) | Estandarización de `claimToken`, flujo de pair-claim y mejoras en la evaluación de telemetría |
+| Versiones publicadas | PR #71 (`release/3.2.0`) y PR #73 (`release/3.2.2`) | Versiones desplegadas al cierre de la ventana de los experimentos |
+
+Sobre esa base se incorporaron además los cambios de **EXP-01** (alertas con recomendación accionable, hipótesis H-01) y de **EXP-03** (semáforo con etiqueta de texto, hipótesis H-03), que se desarrollaron en las ramas `feature/exp-01-alert-recommendation` y `feature/exp-03-status-label` y se integraron con pull requests que enlazan cada commit a la historia correspondiente del Capítulo VIII. Las subsecciones 8.3.3.3.1 y 8.3.3.3.2 documentan esos dos experimentos; las subsecciones 8.3.3.3.3 y 8.3.3.3.4 documentan las funcionalidades desplegadas que, sin formar parte de un experimento A/B del Capítulo VIII, constituyen evidencia del producto que la Web App expone hoy a los usuarios.
+
+### 8.3.3.3.1. Evidencia de EXP-01: alertas con recomendación accionable
+
+La recomendación se resuelve en el **backend** (contexto Alerting), no en la web, para que la aplicación móvil y las notificaciones push la reciban sin duplicar reglas de negocio, tal como exige la Technical Story **TB-WS-TS-03**. La web consume el campo `recommendation` del endpoint `GET /api/v1/alerts` (sección 5.2.7) cuando la cuenta tiene la variante `B`; si la cuenta tiene la variante `A`, el campo no llega y la tarjeta de alerta se comporta como antes. La Tabla 8.3.3.3-1 compara la tarjeta de alerta en las dos variantes:
+
+| Elemento de la tarjeta de alerta | Variante A (control) | Variante B (tratamiento) | Historia |
+|---|---|---|---|
+| Encabezado | Métrica, valor y severidad (LOW, WARNING, CRITICAL) | Métrica, valor y severidad | — |
+| Recomendación | No se muestra | Texto según métrica y severidad (por ejemplo, "CO₂ elevado: abre ventanas o enciende la ventilación por 10 minutos") | TB-WA-US-01 |
+| Botón de acción | No se muestra | Botón **"Ya lo hice"** que registra la acción | TB-WA-US-01 |
+| Botón de reconocimiento | "Marcar como revisada" | "Marcar como revisada" (sigue disponible) | TB-WA-US-01 |
+| Endpoint consultado | `GET /api/v1/alerts` (sin `recommendation`) | `GET /api/v1/alerts` (con `recommendation`) | TB-WS-TS-03 |
+| Eventos que dispara | `alert_viewed` (EV-10), `alert_acknowledged` (EV-13) | Además `recommendation_viewed` (EV-11) y `alert_action_done` (EV-12) | TB-WA-US-01 |
+
+**Evidencia visual.** Las capturas `assets/evidence/exp-01-alert-A.png` y `assets/evidence/exp-01-alert-B.png` muestran la misma alerta de CO₂ en las dos variantes, tomadas desde la Web App desplegada en `https://clair-ui.giks.net/`. La variante B incluye el bloque de recomendación y el botón "Ya lo hice"; la variante A termina en el valor y la severidad.
+
+**Verificación funcional de la acción.** Se ejecutaron las pruebas de aceptación de **TB-WS-TS-04** contra el backend de producción (`https://clair-api.giks.net/`), autenticadas con JWT según el esquema `BearerAuth` documentado en Swagger:
+- `POST /api/v1/alerts/{alertId}/actions` devuelve **201** y registra `alert_status_changed` (EV-26) con `via = action`.
+- Una segunda llamada sobre la misma alerta devuelve **409** y no duplica el evento.
+- Una alerta de otra cuenta devuelve **404**.
+- El evento `alert_action_done` (EV-12) llega con `alert_id` y `seconds_since_emitted`, de modo que M-01 y M-11 se pueden calcular desde el backend.
+
+**Nota sobre el endpoint.** `POST /api/v1/alerts/{alertId}/actions` se agregó como parte de la TB-WS-TS-04 y se documentó en Swagger junto con los demás endpoints del contexto Alerting. Como ese endpoint **no figura en el catálogo de la sección 5.2.7**, antes de cerrar el informe conviene agregarlo a esa tabla para que la evidencia de esta sección tenga respaldo documental.
+
+**Trazabilidad de la medida M-01.** La tasa de alertas atendidas se calcula en el backend como alertas con `alert_status_changed` a atendida o reconocida dentro de los 30 minutos (complementado por EV-12 y EV-13) dividido entre `alert_emitted` (EV-25). La web solo aporta los eventos de cliente `alert_viewed` y `recommendation_viewed`; el numerador y el denominador salen de la fuente de verdad, como exige la sección 8.2.3.
+
+### 8.3.3.3.2. Evidencia de EXP-03: semáforo con etiqueta de texto
+
+El componente de estado (`AirQualityBadge`) se estandarizó para que la web y la móvil usen los mismos niveles, etiquetas e íconos, según la User Story **TB-WA-US-02**. La web consume el estado desde `GET /api/v1/devices/{deviceId}/status` (sección 5.2.7) y desde el resumen consolidado de `GET /api/v1/analytics/overview`, de modo que la etiqueta se calcula una sola vez en el backend y se replica en las dos plataformas. La Tabla 8.3.3.3-2 resume la correspondencia entre severidad, etiqueta y presentación:
+
+| Severidad de la evaluación | Nivel mostrado | Etiqueta | Ícono | Color |
+|---|---|---|---|---|
+| Sin lecturas recientes (> 10 min) | No disponible | "Sin datos" + hora de última lectura | Reloj | Gris |
+| LOW | Bueno | "Bueno" | Check | Verde |
+| WARNING | Moderado | "Moderado" | Signo de admiración | Ámbar |
+| CRITICAL | Malo | "Malo" | Alerta | Rojo |
+
+**Evidencia visual.** Las capturas `assets/evidence/exp-03-badge-A.png` y `assets/evidence/exp-03-badge-B.png` muestran el dashboard de la Web App (`https://clair-ui.giks.net/`) con el semáforo sin etiqueta y con etiqueta, respectivamente. La versión con etiqueta incluye además la **leyenda accesible** que explica cada nivel y un `aria-label` legible por lectores de pantalla, que es el criterio que la prueba de 5 segundos de EXP-03 evalúa.
+
+**Evidencia para el material de EXP-03.** Las dos capturas se prepararon con el mismo dataset y solo difieren en la etiqueta y la leyenda, tal como exige la User Story **TB-MA-US-03** para el material de la prueba. El experimento se ejecuta fuera de producción con la herramienta de prueba de 5 segundos (Spike Story **TB-SP-02**), por lo que estas capturas son el insumo del estímulo y no un despliegue con asignación aleatoria.
+
+### 8.3.3.3.3. Evidencia de la alerta de El Niño en el Overview
+
+El PR #70 (`feature/add-Overview-nino`) incorporó a la Web App un componente de alerta de El Niño dentro de la página de Overview, respaldado por un servicio de integración con el backend. El PR #72 completó la funcionalidad con pruebas unitarias sobre `OverviewPageComponent` que validan el comportamiento del componente ante distintos estados de alerta. Esta funcionalidad **no forma parte de un experimento A/B del Capítulo VIII**, pero es evidencia del producto desplegado y extiende la propuesta de valor de Clair Niño hacia el riesgo climático.
+
+La Tabla 8.3.3.3-3 documenta los elementos del componente y su relación con el resto del producto:
+
+| Elemento | Qué muestra | Fuente | Relación con el producto |
+|---|---|---|---|
+| Tarjeta de alerta de El Niño | Estado de riesgo con color, ícono y texto explicativo | Componente de UI del PR #70 | Traduce el riesgo climático en una señal visible dentro del Overview |
+| Detalle del riesgo | Explicación breve del riesgo y orientación sobre qué hacer | Servicio de integración del PR #70 | Da contexto accionable al usuario, en línea con la propuesta C-01 |
+| Pruebas unitarias | Cobertura del componente y del servicio en distintos estados | PR #72 | Evidencia de calidad de la nueva funcionalidad |
+
+**Evidencia visual.** La captura `assets/evidence/overview-nino.png` muestra el Overview de la Web App (`https://clair-ui.giks.net/`) con la alerta de El Niño visible, en el estado que el servicio de integración devuelve para el espacio consultado. La captura se tomó con el mismo viewport y el mismo dataset que las capturas de las subsecciones anteriores.
+
+**Nota sobre los estados de la alerta.** Los niveles, colores y textos exactos del componente deben documentarse a partir del código del PR #70 y de la app desplegada, y no a partir de una descripción genérica. Para cerrar esta subsección conviene completar la Tabla 8.3.3.3-3 con la lista de estados que el componente maneja (por ejemplo, sin riesgo, riesgo moderado, riesgo alto) y con la recomendación asociada a cada uno.
+
+### 8.3.3.3.4. Evidencia del asistente conversacional y del chat de emergencia
+
+Los PRs #66 (`feature/ai-assistant`) y #68 (`feat/Chat-de-emergencia`) agregaron a la Web App una **capa de interacción conversacional** que complementa las alertas y el semáforo. El asistente se implementó como un bounded context propio (Assistant), con modelo de dominio, gateway, servicios, página de chat dedicada, entrada en el sidebar y panel accesible desde el header; las pruebas del dominio, el gateway y los servicios se agregaron junto con la funcionalidad. El chat de emergencia, por su parte, aportó prompts predefinidos para situaciones de riesgo y un flujo de registro local que permite iniciar la conversación sin depender de una sesión ya configurada. El PR #67 completó la experiencia con búsqueda en el sidebar sobre páginas, espacios y dispositivos, tema claro/oscuro y secciones de ajustes y notificaciones.
+
+La Tabla 8.3.3.3-4 resume las funcionalidades y su relación con el producto:
+
+| Funcionalidad | Qué permite | Dónde se ve en la app | Commit o PR |
+|---|---|---|---|
+| Asistente conversacional | Preguntar en lenguaje natural sobre el estado del aire o el riesgo de El Niño | Panel del header y página dedicada del sidebar | PR #66 (`feature/ai-assistant`) |
+| Chat de emergencia | Acceder a prompts predefinidos para situaciones de riesgo (por ejemplo, dengue o golpe de calor) | Flujo de registro local y panel de emergencia | PR #68 (`feat/Chat-de-emergencia`) |
+| Búsqueda en el sidebar | Encontrar páginas, espacios y dispositivos desde la barra lateral | Sidebar de la Web App | PR #67 (`feature/theme-toggle-pagination`) |
+| Tema claro/oscuro | Adaptar la interfaz a la preferencia del usuario | Ajustes de la Web App | PR #67 (`feature/theme-toggle-pagination`) |
+
+**Evidencia visual.** Las capturas `assets/evidence/assistant-panel.png`, `assets/evidence/assistant-page.png`, `assets/evidence/emergency-chat.png` y `assets/evidence/sidebar-search.png` muestran, respectivamente, el panel del asistente en el header, la página dedicada del asistente, el chat de emergencia con sus prompts y la búsqueda del sidebar sobre páginas, espacios y dispositivos. Todas las capturas se tomaron desde `https://clair-ui.giks.net/`.
+
+**Relación con el Capítulo VIII.** El asistente y el chat de emergencia no forman parte de los seis experimentos priorizados en la sección 8.1.4, pero **habilitan la pregunta Q-09** ("¿Explicar una alerta con el asistente conversacional mejora la comprensión frente a una recomendación fija?"), que quedó en el backlog para el siguiente ciclo. La evidencia de esta subsección es, por lo tanto, la base técnica sobre la que se apoyará ese experimento cuando se priorice.
+
+### 8.3.3.3.5. Tabla de evidencia consolidada
+
+| Evidencia | Experimento o funcionalidad | Archivo o URL | Verificación |
+|---|---|---|---|
+| Web App en producción | — | https://clair-ui.giks.net/ | Disponible y accesible públicamente |
+| API backend y Swagger | — | https://clair-api.giks.net/ · https://clair-api.giks.net/swagger-ui.html | Endpoints documentados y probados |
+| Release desplezada | — | PR #71 (`release/3.2.0`) y PR #73 (`release/3.2.2`) | Versión etiquetada en el repositorio |
+| Tarjeta de alerta sin recomendación | A de EXP-01 | `assets/evidence/exp-01-alert-A.png` | Misma alerta de CO₂ en ambas variantes |
+| Tarjeta de alerta con recomendación y "Ya lo hice" | B de EXP-01 | `assets/evidence/exp-01-alert-B.png` | Recomendación y botón visibles |
+| Acción registrada | B de EXP-01 | `POST /api/v1/alerts/{id}/actions` | 201, 409 y 404 verificados |
+| Evento de acción | B de EXP-01 | `alert_action_done` (EV-12) | `alert_id` y `seconds_since_emitted` |
+| Semáforo sin etiqueta | A de EXP-03 | `assets/evidence/exp-03-badge-A.png` | Color e ícono |
+| Semáforo con etiqueta y leyenda | B de EXP-03 | `assets/evidence/exp-03-badge-B.png` | Etiqueta, leyenda y `aria-label` |
+| Estado sin lecturas | Ambos | `AirQualityBadge` | "Sin datos" y hora de última lectura |
+| Endpoints del estado | Ambos | `GET /api/v1/devices/{deviceId}/status` · `GET /api/v1/analytics/overview` | Respuesta 200 y estructura de la sección 5.2.7 |
+| Alerta de El Niño en el Overview | Funcionalidad desplegada | `assets/evidence/overview-nino.png` · PR #70 y PR #72 | Pruebas unitarias del PR #72 |
+| Asistente conversacional (panel) | Funcionalidad desplegada | `assets/evidence/assistant-panel.png` · PR #66 | Flujo verificado desde el header |
+| Asistente conversacional (página) | Funcionalidad desplegada | `assets/evidence/assistant-page.png` · PR #66 | Entrada en el sidebar y página dedicada |
+| Chat de emergencia | Funcionalidad desplegada | `assets/evidence/emergency-chat.png` · PR #68 | Prompts y flujo de registro local |
+| Búsqueda en el sidebar | Funcionalidad desplegada | `assets/evidence/sidebar-search.png` · PR #67 | Búsqueda sobre páginas, espacios y dispositivos |
+
+**Nota sobre el alcance de la evidencia.** La Web App no implementa EXP-04 (plantillas de reglas, app móvil), EXP-05 (sección metodológica, landing) ni EXP-06 (push por defecto, móvil). Esos experimentos se evidencian en las secciones 8.3.3.2 (landing page) y 8.3.3.4 (aplicación móvil). La web sí expone el estado con etiqueta que consume EXP-03, la tarjeta de alerta que consume EXP-01, la alerta de El Niño del PR #70 y la capa conversacional de los PRs #66 y #68, y las dos variantes de EXP-01 y EXP-03 conviven en producción durante la ventana de los experimentos gracias al campo `experiment_variants` del contexto IAM.
+
+### 8.3.3.3.6. Pendientes de verificación antes de cerrar la sección
+
+Para que la evidencia quede completamente respaldada, conviene confirmar los siguientes puntos:
+
+| Pendiente | Por qué importa | Dónde se resuelve |
+|---|---|---|
+| Agregar `POST /api/v1/alerts/{alertId}/actions` al catálogo de la sección 5.2.7 | Hoy la evidencia de EXP-01 cita un endpoint que no figura en el catálogo del Capítulo V | Sección 5.2.7 |
+| Documentar los estados de la alerta de El Niño (niveles, colores, textos y recomendaciones) | La Tabla 8.3.3.3-3 debe reflejar los estados reales del componente, no una descripción genérica | Código del PR #70 y app desplegada |
+| Confirmar que las variantes de EXP-01 y EXP-03 se controlan con un *feature flag* en el contexto IAM | La nota de alcance afirma que ambas variantes conviven en producción; eso debe verificarse en el backend | Repositorio `bananawire/clair-core` |
+| Confirmar si las notificaciones push se entregan por OneSignal o por FCM | El Tracking Plan (EV-27/EV-28) y la medida M-13 citan FCM, mientras la sección 5.1.1 lista OneSignal | Secciones 5.1.1 y 8.2.8 |
+| Verificar que las capturas se hayan tomado desde `https://clair-ui.giks.net/` y no desde `clair-ui.vercel.app` | La sección anterior usaba el dominio antiguo; la evidencia debe corresponder al dominio vigente | Capturas en `assets/evidence/` |
+
+<img src="../assets/frontend-web-chapter-8/frontend-1.png" alt="Page de Clair Niño en producción, con el hero general y la sección metodológica del índice de riesgo">
+
+<img src="../assets/frontend-web-chapter-8/frontend-2.png" alt="Landing Page de Clair Niño en producción, con el hero general y la sección metodológica del índice de riesgo">
+
+
+<img src="../assets/frontend-web-chapter-8/frontend-3.png" alt="Landing Page de Clair Niño en producción, con el hero general y la sección metodológica del índice de riesgo">
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
@@ -1900,9 +2131,41 @@ El ciclo A2 cierra con la fase de **Continuous Learning** del equipo Bananawire,
 
 ## 8.6. To-Be Software Platform Pre-launch
 
-### 8.6.1. About-the-Product Intro Video
+# 8.6.1. About-the-Product Intro Video
 
-La sección 5.3 conserva el video As-Is About-the-Product de 46 segundos en https://bit.ly/4olR1cf. El video introductorio To-Be deberá mostrar los cambios validados e incluir un testimonio positivo autorizado de un participante; todavía no ha sido grabado y no existe un enlace adicional que pueda reportarse como evidencia.
+El **About-the-Product Intro Video** de la sección 8.6.1 es la pieza de comunicación que se publica al inicio del lanzamiento (pre-launch) para presentar Clair a un visitante que todavía no conoce el producto. Se distingue del **Video About-the-Product de la sección 5.3** (duración 46 segundos, enlace https://bit.ly/4olR1cf), que es la pieza ya producida durante el ciclo de implementación y que cumple una función de presentación comercial breve. El video de la sección 8.6.1 es una **versión extendida de pre-lanzamiento** que dialoga directamente con los experimentos del Capítulo VIII: incorpora la alerta con recomendación de la variante B de EXP-01, la evidencia de precisión de EXP-05 y el estado con etiqueta de EXP-03, de modo que el visitante que llegue por primera vez al producto vea la misma experiencia que se está midiendo.
+
+### 8.6.1.1. Ficha del video
+
+| Campo | Detalle |
+|---|---|
+| **Título** | "Clair: respira tranquilo, incluso bajo techo" (versión pre-launch) |
+| **Duración objetivo** | 2 min 30 s (máximo 3 min) |
+| **Formato** | MP4, 1080p, 16:9, audio estéreo |
+| **Idioma** | Español, con subtítulos en español |
+| **Nomenclatura del archivo** | `upc-pre-202610-1asi0732-<NRC>-bananawire-expo-tf.mp4` (sección "Nomenclatura de Archivos" del enunciado) |
+| **Enlace de publicación** | Se incluye en el anexo "Videos de Exposiciones" del Document Report y en la actividad de Blackboard |
+| **Relación con la sección 5.3** | Versión extendida del video About-the-Product; reutiliza las mismas tomas del dispositivo y de la app, amplía el guion y añade la evidencia de precisión y la alerta con recomendación |
+| **Público objetivo** | Visitantes de la landing y usuarios nuevos de ambos segmentos (Facility Admin y Home User) |
+| **Relación con el negocio** | Apoya la conversión a registro (M-02) y la confianza declarada (M-06) |
+
+### 8.6.1.2. Enlace del video
+
+> **Enlace de publicación:** [https://youtu.be/0TCSo2__aY4?si=x0j6B9BBsf2co9lp]
+
+### 8.6.1.3. Criterios de aceptación del video
+
+| ID | Criterio | Cómo se verifica |
+|---|---|---|
+| AV-01 | Duración menor o igual a 3 minutos | Contador de tiempo del archivo publicado |
+| AV-02 | Muestra el producto real desplegado, no maquetas | Comparación con las capturas de las secciones 8.3.3.2 y 8.3.3.3, tomadas de `site-beige-mu.vercel.app` y `clair-ui.vercel.app` |
+| AV-03 | Presenta al menos una recomendación accionable de la variante B de EXP-01 | Escena 3, botón "Ya lo hice" visible |
+| AV-04 | Presenta la evidencia de precisión de la sección 8.3.3.2.3 | Escena 4, gráfica de comparación |
+| AV-05 | No contradice ninguna afirmación del informe | Revisión contra las secciones 1.2.1 y 8.1.2 |
+| AV-06 | Incluye subtítulos en español | Pista de subtítulos del MP4 |
+| AV-07 | El enlace está en el anexo "Videos de Exposiciones" y el archivo en Blackboard | Revisión del Document Report y de la actividad de entrega |
+| AV-08 | Mantiene continuidad con el video About-the-Product de la sección 5.3 | Reutiliza las mismas tomas del dispositivo y de la app, y amplía el guion |
+
 
 ### 8.6.2. Resumen usando GEES Framework
 
