@@ -1598,7 +1598,7 @@ Los Sprints To-Be toman las 24 historias del To-Be Product Backlog (sección 8.3
 
 Los responsables siguen dos criterios: las secciones del Capítulo VIII que cada integrante documenta en la entrega final y su historial de commits en los repositorios del producto. Luis Alonso Huaco Oliva toma la landing page y la aplicación web, cuyas evidencias registra en las secciones 8.3.3.2 y 8.3.3.3. Victor Nicolas Ortiz Alarcon toma los web services y la base de la aplicación móvil, que registra en las secciones 8.3.3.4 y 8.3.3.5. Anderson Ricardo Ventosilla Trujillo, a cargo de las entrevistas To-Be y del análisis de resultados (secciones 8.3.4 y 8.4.1), toma los spikes, la encuesta de confianza, la prueba de 5 segundos y la conciliación de eventos; además, ya refactorizó la suite de Playwright de la sección 6.1.3.2. Dante Mateo Aleman Romano, el integrante con más commits en `clair-core` y `clair-ui`, toma los eventos del servidor, las recomendaciones y los resultados por variante, que alimentan el flujo de aprendizaje de la sección 8.5.1. Iker Barturen toma la interfaz móvil de los experimentos y la verificación de eventos.
 
-En la revisión de los repositorios del producto (`clair-core`, `clair-ui`, `site` y `mobile`) del 26/11/2026, ningún commit posterior a la semana 12 implementa estas historias. Por eso todos los work items figuran en To-do, en coherencia con las secciones 8.3.3.2 a 8.3.3.5.
+Al 26/11/2026 ningún commit posterior a la semana 12 implementaba estas historias. El 29/11/2026 se abrieron las ramas del Sprint To-Be en `clair-core`, `clair-ui`, `site` y `mobile` (sección 8.3.3.6), y el estado de las tablas refleja esa revisión: **Done** indica que el work item está implementado y verificado en su rama, pendiente de merge y despliegue; **Doing**, que está implementado de forma parcial o sin verificar; y **To-do**, que no tiene código. Las evidencias de cada uno están en las secciones 8.3.3.2 a 8.3.3.5. Las capturas de Vikunja corresponden al 26/11/2026, antes de esos cambios.
 
 Los work items están registrados en el proyecto **experimentos** de Vikunja, el mismo tablero de la sección 5.2.8, con las etiquetas "Sprint To-Be 1" y "Sprint To-Be 2". Cada título lleva el identificador, las horas y el responsable de la tabla. Las capturas de cada Sprint muestran el tablero Kanban filtrado por su etiqueta y sin las tareas As-Is: los work items están en To-Do y las columnas Doing y Done siguen vacías, igual que el estado de la tabla. Como la columna To-Do no entra en una sola pantalla, cada Sprint se presenta en tres capturas consecutivas.
 
@@ -1614,20 +1614,20 @@ Los work items están registrados en el proyecto **experimentos** de Vikunja, el
 
 | User Story Id | User Story Title | Work-Item Id | Work-Item Title | Description | Estimation (Hours) | Assigned To | Status |
 |---|---|---|---|---|---:|---|---|
-| TB-WS-TS-01 | Asignar la variante de un experimento por cuenta | TB-T01 | Modelar experimentos y variantes en IAM | Agregar la entidad del experimento y el campo `experiment_variant` de la cuenta, con su migración. | 5 | Victor Nicolas Ortiz Alarcon | To-do |
-| TB-WS-TS-01 | Asignar la variante de un experimento por cuenta | TB-T02 | Exponer la asignación por cuenta | Implementar GET `/api/v1/experiments/{experimentId}/assignment` con un hash por experimento y la exclusión de cuentas del equipo. | 6 | Victor Nicolas Ortiz Alarcon | To-do |
+| TB-WS-TS-01 | Asignar la variante de un experimento por cuenta | TB-T01 | Modelar experimentos y variantes en IAM | Agregar la entidad del experimento y el campo `experiment_variant` de la cuenta, con su migración. | 5 | Victor Nicolas Ortiz Alarcon | Done |
+| TB-WS-TS-01 | Asignar la variante de un experimento por cuenta | TB-T02 | Exponer la asignación por cuenta | Implementar GET `/api/v1/experiments/{experimentId}/assignment` con un hash por experimento y la exclusión de cuentas del equipo. | 6 | Victor Nicolas Ortiz Alarcon | Done |
 | TB-WS-TS-02 | Registrar los eventos del servidor del Tracking Plan | TB-T03 | Registrar eventos de alertas en Analytics | Publicar `alert_emitted` y `alert_status_changed` desde Alerting hacia el contexto Analytics. | 6 | Dante Mateo Aleman Romano | To-do |
 | TB-WS-TS-02 | Registrar los eventos del servidor del Tracking Plan | TB-T04 | Registrar eventos de push y de primera lectura | Registrar `push_sent`, `push_delivered` y `first_reading_received` con las propiedades comunes de 8.2.8. | 5 | Dante Mateo Aleman Romano | To-do |
 | TB-WA-TS-01 | Registrar los eventos de la aplicación web y atribuir el registro a la visita | TB-T05 | Configurar Google Analytics 4 en la aplicación web | Crear el servicio de analítica de Angular con las propiedades comunes y el bloqueo de eventos sin consentimiento. | 5 | Luis Alonso Huaco Oliva | To-do |
 | TB-WA-TS-01 | Registrar los eventos de la aplicación web y atribuir el registro a la visita | TB-T06 | Atribuir el registro a la visita | Enlazar el `anonymous_id` con el `user_id` y registrar `signup_started` y `signup_completed`. | 3 | Luis Alonso Huaco Oliva | To-do |
 | TB-MA-TS-01 | Registrar los eventos de la aplicación móvil en Firebase Analytics | TB-T07 | Integrar Firebase Analytics en la app | Configurar `firebase_analytics` con las propiedades comunes y el evento `experiment_exposure`. | 5 | Victor Nicolas Ortiz Alarcon | To-do |
 | TB-MA-TS-01 | Registrar los eventos de la aplicación móvil en Firebase Analytics | TB-T08 | Verificar los eventos móviles | Comprobar en Firebase DebugView el nombre, las propiedades y los tipos de cada evento móvil. | 2 | Iker Barturen | To-do |
-| TB-WS-TS-03 | Asociar una recomendación a cada alerta según métrica y severidad | TB-T09 | Definir el catálogo de recomendaciones | Redactar la recomendación de cada combinación de métrica y severidad, y la recomendación general. | 4 | Dante Mateo Aleman Romano | To-do |
-| TB-WS-TS-03 | Asociar una recomendación a cada alerta según métrica y severidad | TB-T10 | Incluir la recomendación en la API de alertas | Agregar el objeto `recommendation` a GET `/api/v1/alerts` solo para cuentas con la variante `B` de EXP-01. | 4 | Dante Mateo Aleman Romano | To-do |
-| TB-WS-TS-04 | Registrar la acción del usuario ante una alerta | TB-T11 | Exponer el registro de acciones | Implementar POST `/api/v1/alerts/{alertId}/actions` con las respuestas 201, 404 y 409. | 5 | Victor Nicolas Ortiz Alarcon | To-do |
-| TB-WA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación web | TB-T12 | Presentar la recomendación en la alerta web | Mostrar la recomendación y el registro de la acción en el detalle de alerta según la variante. | 6 | Luis Alonso Huaco Oliva | To-do |
+| TB-WS-TS-03 | Asociar una recomendación a cada alerta según métrica y severidad | TB-T09 | Definir el catálogo de recomendaciones | Redactar la recomendación de cada combinación de métrica y severidad, y la recomendación general. | 4 | Dante Mateo Aleman Romano | Done |
+| TB-WS-TS-03 | Asociar una recomendación a cada alerta según métrica y severidad | TB-T10 | Incluir la recomendación en la API de alertas | Agregar el objeto `recommendation` a GET `/api/v1/alerts` solo para cuentas con la variante `B` de EXP-01. | 4 | Dante Mateo Aleman Romano | Done |
+| TB-WS-TS-04 | Registrar la acción del usuario ante una alerta | TB-T11 | Exponer el registro de acciones | Implementar POST `/api/v1/alerts/{alertId}/actions` con las respuestas 201, 404 y 409. | 5 | Victor Nicolas Ortiz Alarcon | Done |
+| TB-WA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación web | TB-T12 | Presentar la recomendación en la alerta web | Mostrar la recomendación y el registro de la acción en el detalle de alerta según la variante. | 6 | Luis Alonso Huaco Oliva | Done |
 | TB-WA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación web | TB-T13 | Registrar los eventos de la alerta web | Enviar `recommendation_viewed` y `alert_action_done` con sus propiedades. | 2 | Luis Alonso Huaco Oliva | To-do |
-| TB-MA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación móvil | TB-T14 | Presentar la recomendación en la alerta móvil | Mostrar la recomendación y el registro de la acción en la app según la variante. | 6 | Iker Barturen | To-do |
+| TB-MA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación móvil | TB-T14 | Presentar la recomendación en la alerta móvil | Mostrar la recomendación y el registro de la acción en la app según la variante. | 6 | Iker Barturen | Doing |
 | TB-MA-US-01 | Consultar la recomendación de una alerta y registrar la acción en la aplicación móvil | TB-T15 | Registrar los eventos de la alerta móvil | Enviar `alert_action_done` y `alert_acknowledged` con sus propiedades. | 2 | Iker Barturen | To-do |
 | TB-MA-US-02 | Recibir la recomendación en la notificación push de una alerta | TB-T16 | Incluir la recomendación en el push | Armar el contenido de la notificación en Notifications según la variante de EXP-01 y presentarlo en la app. | 6 | Iker Barturen | To-do |
 | TB-MA-US-02 | Recibir la recomendación en la notificación push de una alerta | TB-T17 | Registrar la apertura desde el push | Enviar `push_opened` con `notification_id` y `alert_id`. | 2 | Iker Barturen | To-do |
@@ -1647,18 +1647,18 @@ Los work items están registrados en el proyecto **experimentos** de Vikunja, el
 
 | User Story Id | User Story Title | Work-Item Id | Work-Item Title | Description | Estimation (Hours) | Assigned To | Status |
 |---|---|---|---|---|---:|---|---|
-| TB-LP-TS-01 | Asignar las variantes factoriales de la landing page | TB-T21 | Asignar las combinaciones factoriales | Crear el `anonymous_id` en una cookie y asignar con hashes independientes las variantes de EXP-02 y EXP-05, solo con consentimiento. | 6 | Luis Alonso Huaco Oliva | To-do |
-| TB-LP-TS-01 | Asignar las variantes factoriales de la landing page | TB-T22 | Registrar la exposición en la landing | Enviar `experiment_exposure` una vez por experimento y visitante. | 2 | Luis Alonso Huaco Oliva | To-do |
-| TB-LP-US-01 | Conocer el precio total desde la primera vista de la landing page | TB-T23 | Construir el hero con precio | Presentar el precio del dispositivo, el plan Premium, el desglose y el plan Free en la variante `B` de EXP-02. | 4 | Luis Alonso Huaco Oliva | To-do |
-| TB-LP-US-01 | Conocer el precio total desde la primera vista de la landing page | TB-T24 | Registrar los eventos de precio | Enviar `pricing_section_viewed`, `pricing_cta_clicked` y `signup_cta_clicked`. | 2 | Luis Alonso Huaco Oliva | To-do |
+| TB-LP-TS-01 | Asignar las variantes factoriales de la landing page | TB-T21 | Asignar las combinaciones factoriales | Crear el `anonymous_id` en una cookie y asignar con hashes independientes las variantes de EXP-02 y EXP-05, solo con consentimiento. | 6 | Luis Alonso Huaco Oliva | Done |
+| TB-LP-TS-01 | Asignar las variantes factoriales de la landing page | TB-T22 | Registrar la exposición en la landing | Enviar `experiment_exposure` una vez por experimento y visitante. | 2 | Luis Alonso Huaco Oliva | Done |
+| TB-LP-US-01 | Conocer el precio total desde la primera vista de la landing page | TB-T23 | Construir el hero con precio | Presentar el precio del dispositivo, el plan Premium, el desglose y el plan Free en la variante `B` de EXP-02. | 4 | Luis Alonso Huaco Oliva | Done |
+| TB-LP-US-01 | Conocer el precio total desde la primera vista de la landing page | TB-T24 | Registrar los eventos de precio | Enviar `pricing_section_viewed`, `pricing_cta_clicked` y `signup_cta_clicked`. | 2 | Luis Alonso Huaco Oliva | Done |
 | TB-SP-01 | Definir el método de comparación del sensor con un equipo de referencia | TB-T25 | Evaluar el equipo de referencia | Comparar disponibilidad, certificado de calibración y costo de los equipos de referencia para CO₂ y PM2.5. | 4 | Anderson Ricardo Ventosilla Trujillo | To-do |
 | TB-SP-01 | Definir el método de comparación del sensor con un equipo de referencia | TB-T26 | Ejecutar la comparación piloto de 48 horas | Medir en un mismo espacio con Clair Alpha y el equipo de referencia, y documentar la diferencia promedio y máxima. | 6 | Anderson Ricardo Ventosilla Trujillo | To-do |
-| TB-LP-US-02 | Consultar la evidencia de precisión del sensor | TB-T27 | Construir la sección de precisión | Publicar la ficha técnica, el método de calibración y la comparación en la variante `B` de EXP-05. | 5 | Luis Alonso Huaco Oliva | To-do |
-| TB-LP-US-02 | Consultar la evidencia de precisión del sensor | TB-T28 | Registrar la vista de la sección | Enviar `precision_section_viewed` con la variante. | 1 | Luis Alonso Huaco Oliva | To-do |
-| TB-LP-US-03 | Responder la encuesta de confianza en las mediciones | TB-T29 | Construir la encuesta de confianza | Presentar la encuesta a los 30 segundos o al 50% del recorrido, una sola vez por visitante. | 4 | Anderson Ricardo Ventosilla Trujillo | To-do |
-| TB-LP-US-03 | Responder la encuesta de confianza en las mediciones | TB-T30 | Registrar los eventos de la encuesta | Enviar `trust_survey_shown` y `trust_survey_answered` con el puntaje. | 2 | Anderson Ricardo Ventosilla Trujillo | To-do |
+| TB-LP-US-02 | Consultar la evidencia de precisión del sensor | TB-T27 | Construir la sección de precisión | Publicar la ficha técnica, el método de calibración y la comparación en la variante `B` de EXP-05. | 5 | Luis Alonso Huaco Oliva | Doing |
+| TB-LP-US-02 | Consultar la evidencia de precisión del sensor | TB-T28 | Registrar la vista de la sección | Enviar `precision_section_viewed` con la variante. | 1 | Luis Alonso Huaco Oliva | Done |
+| TB-LP-US-03 | Responder la encuesta de confianza en las mediciones | TB-T29 | Construir la encuesta de confianza | Presentar la encuesta a los 30 segundos o al 50% del recorrido, una sola vez por visitante. | 4 | Anderson Ricardo Ventosilla Trujillo | Done |
+| TB-LP-US-03 | Responder la encuesta de confianza en las mediciones | TB-T30 | Registrar los eventos de la encuesta | Enviar `trust_survey_shown` y `trust_survey_answered` con el puntaje. | 2 | Anderson Ricardo Ventosilla Trujillo | Done |
 | TB-SP-02 | Definir la herramienta de la prueba de 5 segundos | TB-T31 | Elegir la herramienta de la prueba de 5 segundos | Comparar Maze, Lyssna y un formulario con imágenes, y ejecutar un piloto con tres personas del equipo. | 4 | Anderson Ricardo Ventosilla Trujillo | To-do |
-| TB-WA-US-02 | Ver el estado del aire con color, ícono y etiqueta en la aplicación web | TB-T32 | Construir el indicador de estado web | Mostrar color, ícono, etiqueta y leyenda accesible según la severidad de la evaluación más reciente. | 6 | Dante Mateo Aleman Romano | To-do |
+| TB-WA-US-02 | Ver el estado del aire con color, ícono y etiqueta en la aplicación web | TB-T32 | Construir el indicador de estado web | Mostrar color, ícono, etiqueta y leyenda accesible según la severidad de la evaluación más reciente. | 6 | Dante Mateo Aleman Romano | Done |
 | TB-MA-US-03 | Ver el estado del aire con color, ícono y etiqueta en la aplicación móvil | TB-T33 | Construir el indicador de estado móvil | Aplicar los mismos niveles en el dashboard y preparar las capturas de ambas versiones para EXP-03. | 6 | Iker Barturen | To-do |
 | TB-WS-TS-05 | Consultar las plantillas de reglas de alerta | TB-T34 | Exponer las plantillas de reglas | Implementar GET `/api/v1/rule-templates` y aceptar `template_id` al crear un umbral. | 6 | Victor Nicolas Ortiz Alarcon | To-do |
 | TB-MA-US-04 | Crear una regla de alerta a partir de una plantilla | TB-T35 | Construir el flujo con plantillas | Ofrecer las plantillas en la variante `B` de EXP-04 leída desde Firebase Remote Config. | 8 | Victor Nicolas Ortiz Alarcon | To-do |
@@ -1685,138 +1685,215 @@ Ambos Sprints usan el pipeline del Capítulo VII: GitHub Actions verifica cada P
 
 #### 8.3.3.2. Implemented To-Be Landing Page Evidence
 
-La landing page To-Be incorporará el precio total desde la primera vista, una explicación verificable de la precisión del sensor y los eventos necesarios para EXP-02 y EXP-05. Estos cambios todavía no están implementados en producción; la versión As-Is permanece disponible en https://site-beige-mu.vercel.app/ y no debe presentarse como evidencia de las variantes experimentales.
+La landing page de Clair es un sitio estático (HTML, CSS y JavaScript) publicado en **Vercel** desde el repositorio `bananawire/site`. Sobre la versión de `main` (PR #17 `feat: retell the landing around El Niño` y PR #18 con el dominio `clair-ui.giks.net`), el Sprint To-Be 2 implementó los dos experimentos que comparten su tráfico, EXP-02 y EXP-05, con el **diseño factorial 2×2** de la sección 8.2.4.
 
-La evidencia se completará con capturas de ambas condiciones, la versión publicada y la comprobación de eventos después del Sprint correspondiente.
+**Repositorio:** https://github.com/bananawire/site · **Rama:** `feature/exp-02-05-factorial-landing` (commits `cb3bfec` y `5178afd`, 29/11/2026) · **URL de producción:** https://site-beige-mu.vercel.app/
+
+La rama se creó desde `hotfix/remove-malicious-scripts` y se integra en `main` mediante pull request; Vercel publica la landing al fusionarla. Hasta ese merge, la URL de producción muestra la versión de control, por lo que las capturas de esta sección se tomaron con la rama servida localmente (Chromium, 1440×900).
+
+**Asignación factorial.** El archivo `experiments.js` resuelve la asignación en el cliente (Technical Story TB-LP-TS-01):
+
+| Celda | EXP-02 (precio en el hero) | EXP-05 (sección de precisión) | Qué ve el visitante |
+|---|---|---|---|
+| C1 | A | A | Hero original, sin precio ni sección de precisión |
+| C2 | B | A | Hero con el bloque "Cuánto cuesta" |
+| C3 | A | B | Hero original y sección "¿Qué tan preciso es Clair?" |
+| C4 | B | B | Ambos tratamientos |
+
+- **Consentimiento (Ley N.° 29733).** Hasta que el visitante acepta el aviso, no se crea ninguna cookie ni se envía ningún evento, y se muestra la celda C1. Si rechaza, la landing se mantiene en C1.
+- **Identidad y hashes.** Con consentimiento se crea la cookie `clair_anonymous_id` (180 días). Cada experimento usa un hash FNV-1a salado con su identificador, de modo que la variante de EXP-02 no condiciona la de EXP-05.
+- **Exposición única.** `experiment_exposure` (EV-01) se envía una sola vez por experimento y visitante.
+- **Modo QA.** `?exp02=A|B` y `?exp05=A|B` fuerzan una celda para pruebas y capturas; esos eventos llevan `forced: true` para excluirlos del análisis.
+
+**Variante B de EXP-02 (TB-LP-US-01).** Muestra en la primera vista el precio total, tal como describe la Experiment Card: estación desde S/ 259.90 (pago único), plan Premium S/ 29.90 al mes y la mención del plan Free (S/ 0) incluido con la primera estación, con el enlace "Ver todos los precios".
+
+<img src="../assets/to-be-evidence/exp-02-hero-A-exp05-A.png" alt="Landing en la celda C1: hero original sin bloque de precio">
+
+<img src="../assets/to-be-evidence/exp-02-hero-B-exp05-A.png" alt="Landing en la celda C2: hero con el bloque Cuánto cuesta, estación desde S/ 259.90 y plan Premium S/ 29.90 al mes">
+
+**Variante B de EXP-05 (TB-LP-US-02).** La sección "¿Qué tan preciso es Clair?" presenta la ficha técnica según las hojas de datos de los fabricantes (SHT40 ±0,2 °C y ±1,8 % HR; SCD41 ±(40 ppm + 5 %); SPS30 ±10 µg/m³ hasta 100 µg/m³), explica cómo una lectura se convierte en alerta y aclara qué no hace el producto. La comparación de 48 horas con un equipo de referencia que pide la Experiment Card depende de la Spike Story TB-SP-01, que sigue pendiente, por lo que la sección la anuncia sin publicar cifras.
+
+<img src="../assets/to-be-evidence/exp-05-precision-B.png" alt="Sección ¿Qué tan preciso es Clair? con la ficha técnica de los sensores y la encuesta de confianza">
+
+**Encuesta de confianza (TB-LP-US-03).** Se muestra a ambas variantes de EXP-05 a los 30 segundos o al 50 % del recorrido, una sola vez por visitante, y registra el puntaje de 1 a 5 de la medida M-06.
+
+<img src="../assets/to-be-evidence/landing-consent.png" alt="Aviso de consentimiento de la landing con los botones Rechazar y Aceptar">
+
+**Eventos implementados.** Los nombres y propiedades siguen el Tracking Plan de la sección 8.2.8. Se envían a `window.dataLayer` y, cuando se configura `window.CLAIR_GA4_ID`, también a Google Analytics 4:
+
+| Evento | Cuándo se envía | Propiedades principales |
+|---|---|---|
+| EV-01 `experiment_exposure` | Primera vista de cada experimento | `experiment_id`, `variant` |
+| EV-02 `pricing_section_viewed` | El bloque de precio queda visible 1 segundo (solo variante B) | `variant`, `location` |
+| EV-03 `pricing_cta_clicked` | Clic en un enlace a precios | `location` (`hero` o `pricing_page`) |
+| EV-04 `precision_section_viewed` | La sección de precisión queda visible 1 segundo (solo variante B) | `variant` |
+| EV-05 `trust_survey_shown` | Se muestra la encuesta | `variant`, `trigger` |
+| EV-06 `trust_survey_answered` | El visitante responde | `score` (1 a 5) |
+| EV-07 `signup_cta_clicked` | Clic hacia la aplicación web | `cta_location` |
+
+**Verificación automática.** `e2e/landing-experiments.spec.ts` (Playwright, Chromium) pasa sus 9 pruebas: las cuatro celdas con sus eventos, el evento de registro, la encuesta, la ausencia de cookies y eventos sin consentimiento o tras rechazarlo, y la estabilidad de la variante entre visitas.
+
+| Evidencia | Archivo o URL | Verificación |
+|---|---|---|
+| Implementación | Rama `feature/exp-02-05-factorial-landing` (`cb3bfec`, `5178afd`) | Pendiente de merge en `main` |
+| Celdas C1 a C4 | `assets/to-be-evidence/exp-02-hero-*-exp05-*.png` | Capturas 1440×900 con la rama servida localmente |
+| Sección de precisión y encuesta | `assets/to-be-evidence/exp-05-precision-B.png`, `exp-05-trust-survey.png` | Variante B de EXP-05 |
+| Consentimiento | `assets/to-be-evidence/landing-consent.png` | Primera visita |
+| Pruebas | `e2e/landing-experiments.spec.ts` | 9 de 9 pruebas aprobadas |
+| Pendiente | Medición en GA4 | Configurar `CLAIR_GA4_ID` antes de abrir la ventana |
 
 #### 8.3.3.3. Implemented To-Be Frontend-Web Application Evidence
 
-La aplicación web To-Be mostrará etiquetas textuales accesibles para el estado del aire, recomendaciones accionables en las alertas y valores de referencia al configurar umbrales. La versión actual de https://clair-ui.vercel.app/ sigue siendo la experiencia As-Is y las variantes de EXP-01 y EXP-03 aún no están implementadas en producción.
+La aplicación web es una SPA en **Angular** con Material Design que consume la API de `clair-core`. El Sprint To-Be implementó la parte web de EXP-01 y el indicador de estado de EXP-03.
 
-La evidencia futura incluirá la pantalla de la variante, su asignación mediante feature flag y la verificación del evento correspondiente.
+**Repositorio:** https://github.com/bananawire/clair-ui · **Rama:** `feature/exp-01-alert-recommendation` (commit `1d0699a`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop` · **URL de producción:** https://clair-ui.giks.net/
+
+Las capturas se tomaron con la rama ejecutándose contra el backend de la sección 8.3.3.5 levantado localmente (PostgreSQL 15 y telemetría sintética de LocalEdge), con dos cuentas de prueba: una en la variante A de EXP-01 y otra en la variante B.
+
+**EXP-01: alertas con recomendación accionable (TB-WA-US-01).** La web no decide la variante: muestra el campo `recommendation` solo cuando el backend lo envía, lo que ocurre para la variante B (TB-WS-TS-03). Así, web y móvil muestran la misma recomendación sin duplicar reglas.
+
+| Elemento | Variante A (control) | Variante B (tratamiento) |
+|---|---|---|
+| Fila de la alerta | Dispositivo, severidad, espacio, variable, hora y estado | Igual |
+| Recomendación | No se muestra | "Qué hacer ahora" con el texto según métrica y severidad |
+| Acción | No se muestra | Botón **"Ya lo hice"**, que llama a POST `/api/v1/alerts/{alertId}/actions` |
+| Tras la acción | — | "Acción registrada a las hh:mm" y la alerta pasa a **Atendida** |
+
+<img src="../assets/to-be-evidence/exp-01-alert-A.png" alt="Lista de alertas de una cuenta en la variante A de EXP-01: sin recomendación">
+
+<img src="../assets/to-be-evidence/exp-01-alert-B-action-recorded.png" alt="Lista de alertas de una cuenta en la variante B: recomendación, acción registrada y botón Ya lo hice">
+
+Mientras la petición está en curso el botón queda desactivado; si el backend responde 409 (acción registrada desde otro dispositivo), la lista se recarga para mostrar la hora guardada.
+
+**EXP-03: semáforo con etiqueta (TB-WA-US-02).** La tarjeta del índice de calidad del aire reemplaza la insignia que dependía del color por un indicador con color, ícono, etiqueta de texto, `aria-label` y leyenda. Los niveles coinciden con las severidades de alerta:
+
+| Nivel | Ícono | Etiqueta | Rango |
+|---|---|---|---|
+| Bueno | check_circle (verde) | "Bueno" | ICA 0–50 |
+| Moderado | error (ámbar) | "Moderado" | ICA 51–100 |
+| Malo | warning (rojo) | "Malo" | ICA > 100 |
+| Sin datos | schedule (gris) | "Sin datos" | Sin lecturas |
+
+EXP-03 se ejecuta como prueba de 5 segundos fuera de producción, por lo que el panel muestra siempre la versión con etiqueta y el parámetro `?exp03=A` genera la versión de control, solo con color, para preparar el estímulo. Ambas capturas usan el mismo dispositivo:
+
+<img src="../assets/to-be-evidence/exp-03-badge-A.png" alt="Tarjeta del índice de calidad del aire solo con el punto de color: estímulo de control de EXP-03">
+
+<img src="../assets/to-be-evidence/exp-03-badge-B.png" alt="Tarjeta del índice con punto, ícono, etiqueta Moderado y leyenda de niveles: tratamiento de EXP-03">
+
+**Verificación.** La suite de la aplicación pasa 725 pruebas, entre ellas las nuevas de `alert-table.component.spec.ts` (recomendación, botón, estado registrado y botón desactivado) y `air-status-indicator.component.spec.ts` (niveles, etiqueta, `aria-label` y leyenda). La compilación de producción termina sin errores.
+
+| Evidencia | Archivo o URL | Verificación |
+|---|---|---|
+| Implementación | Rama `feature/exp-01-alert-recommendation` (`1d0699a`) | Pendiente de merge en `develop` |
+| EXP-01 variante A y B | `assets/to-be-evidence/exp-01-alert-A.png`, `exp-01-alert-B.png`, `exp-01-alert-B-action-recorded.png` | Cuentas de prueba en cada variante |
+| EXP-03 control y tratamiento | `assets/to-be-evidence/exp-03-badge-A.png`, `exp-03-badge-B.png` | Mismo dispositivo, solo difiere el indicador |
+| Pruebas | `ng test` y `ng build` | 725 pruebas aprobadas; build de producción correcto |
+| Pendiente | TB-T05, TB-T06 y TB-T13 | Integración de GA4 y eventos `recommendation_viewed` y `alert_action_done` desde la web |
 
 #### 8.3.3.4. Implemented To-Be Native-Mobile Application Evidence
 
-La aplicación móvil de Clair está desarrollada en **Flutter** (Dart SDK ^3.11.4) con `flutter_bloc` para el estado, `dio` para el consumo de la API REST, `go_router` para la navegación, `get_it` para la inyección de dependencias y `onesignal_flutter` para las notificaciones push. El código se organiza por bounded context (`alerts`, `analytics`, `devices`, `evaluation`, `iam`, `notifications`), con las capas `domain`, `application`, `infrastructure` e `interfaces` que replican la arquitectura del backend descrita en el Capítulo IV. Las compilaciones se distribuyen a los testers mediante **Firebase App Distribution**, por lo que no existe una URL pública de la aplicación.
+La aplicación móvil de Clair está desarrollada en **Flutter** con `flutter_bloc`, `dio`, `go_router`, `get_it` y `onesignal_flutter`, organizada por bounded context (`alerts`, `analytics`, `devices`, `evaluation`, `iam`, `notifications`). Las compilaciones se distribuyen a los testers mediante **Firebase App Distribution**, por lo que no existe una URL pública.
 
-**Repositorio de la aplicación móvil:** https://github.com/bananawire/mobile
+**Repositorio:** https://github.com/bananawire/mobile · **Rama:** `feature/exp-01-mobile-recommendation` (commits `fdd015f` y `7e6de04`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop`
 
-**Flujo de ramas.** El repositorio sigue GitFlow: las funcionalidades se desarrollan en ramas `feature/*` que se integran en `develop` mediante pull requests, las versiones se estabilizan en ramas `release/*` y las correcciones urgentes se publican desde ramas `hotfix/*` hacia `main`. La Tabla 8.3.3.4-1 resume los pull requests que conforman la versión de la aplicación vigente al cierre de esta entrega:
+**Versión base.** La Tabla 8.3.3.4-1 resume los pull requests de la versión vigente:
 
 | Pull Request | Rama | Fecha de merge | Qué aporta |
 |---|---|---|---|
 | #14 | `feature/add-alerts-ui-updated` | 02/06/2026 | Modelo de alertas, inyección del cubit y estructura de comandos |
 | #15 | `feature/add-notification-push` | 02/06/2026 | Integración de OneSignal para notificaciones push |
-| #16 | `feature/add-notification-header` | 03/06/2026 | Bandeja de notificaciones en el encabezado de la app |
+| #16 | `feature/add-notification-header` | 03/06/2026 | Bandeja de notificaciones en el encabezado |
 | #18 | `feature/add-firebase-distribution` | 04/06/2026 | Configuración de Firebase App Distribution |
 | #23 | `release/1.0.0` | 10/06/2026 | Primera versión estable publicada en `main` |
-| #24 y #25 | `feature/add-i18n` y `feature/fix-command` | 29/06/2026 | Internacionalización de alertas y métricas de dispositivos |
+| #24 y #25 | `feature/add-i18n` y `feature/fix-command` | 29/06/2026 | Internacionalización de alertas y métricas |
 | #26 | `hotfix/1.0.1` | 02/10/2026 | Corrección 1.0.1 integrada en `develop` |
-| #27 | `feature/add-setup-patrol-testing` | 05/10/2026 | Pruebas E2E con Patrol (alertas, organizaciones, espacios, dispositivos y umbrales) y widget tests |
+| #27 | `feature/add-setup-patrol-testing` | 05/10/2026 | Pruebas E2E con Patrol y widget tests |
 
-**Estado de las historias To-Be móviles.** En la revisión del repositorio realizada el 29/11/2026, `main` permanece en la versión 1.0.0 (PR #23) y el último commit de `develop` es el merge del PR #27 (05/10/2026); no existe ningún commit posterior a la semana 12 que implemente las historias móviles del Sprint To-Be 1 ni del Sprint To-Be 2. La Tabla 8.3.3.4-2 contrasta cada work item de la sección 8.3.3.1 con lo que la aplicación ofrece hoy:
+**Implementado en el Sprint To-Be (TB-T14, TB-MA-US-01).** La rama agrega a la app la misma lógica de EXP-01 que la web: el modelo `Alert` recibe `recommendation` y `actionRecordedAt`, el nuevo `AlertActionsCommandService` llama a POST `/api/v1/alerts/{alertId}/actions`, y el widget `AlertRecommendation` muestra "Qué hacer ahora" con el botón "Ya lo hice" debajo de cada alerta de la variante B. Una respuesta 409 recarga la lista.
 
-| Work item | User Story | Qué exige el To-Be | Estado en `bananawire/mobile` |
+**Limitación de la evidencia.** El cambio **no se compiló ni se ejecutó** porque Flutter no está instalado en el equipo donde se escribió. Antes de fusionarlo se debe ejecutar `flutter analyze`, las pruebas de Patrol y una prueba en dispositivo, y capturar la pantalla. Los textos nuevos están solo en español, fuera de las localizaciones generadas.
+
+| Work item | User Story | Qué exige el To-Be | Estado |
 |---|---|---|---|
-| TB-T07, TB-T08 | TB-MA-TS-01 | Firebase Analytics con propiedades comunes y `experiment_exposure` | To-do: el proyecto no incluye `firebase_analytics` ni `firebase_core` en `pubspec.yaml` |
-| TB-T14, TB-T15 | TB-MA-US-01 | Recomendación y registro de la acción en el detalle de alerta | To-do: la vista de alertas muestra métrica, valor y severidad, sin recomendación |
-| TB-T16, TB-T17 | TB-MA-US-02 | Recomendación dentro de la notificación push y evento `push_opened` | To-do: OneSignal entrega la notificación As-Is sin recomendación |
-| TB-T33 | TB-MA-US-03 | Indicador de estado con color, ícono y etiqueta | To-do |
-| TB-T35, TB-T36 | TB-MA-US-04 | Plantillas de reglas con Firebase Remote Config (EXP-04) | To-do: los umbrales se crean manualmente |
-| TB-T38, TB-T39 | TB-MA-US-05 | Permiso de notificaciones al primer uso según la variante (EXP-06) | To-do |
+| TB-T07, TB-T08 | TB-MA-TS-01 | Firebase Analytics con propiedades comunes y `experiment_exposure` | To-do: el proyecto no incluye `firebase_analytics` |
+| TB-T14 | TB-MA-US-01 | Recomendación y registro de la acción en la alerta | In review: implementado en la rama, sin compilar |
+| TB-T15 | TB-MA-US-01 | Eventos `alert_action_done` y `alert_acknowledged` | To-do: depende de TB-T07 |
+| TB-T16, TB-T17 | TB-MA-US-02 | Recomendación dentro de la notificación push y `push_opened` | To-do |
+| TB-T33 | TB-MA-US-03 | Indicador de estado con color, ícono y etiqueta | To-do: el estímulo de EXP-03 se toma de la web |
+| TB-T35, TB-T36 | TB-MA-US-04 | Plantillas de reglas con Firebase Remote Config (EXP-04) | To-do |
+| TB-T38, TB-T39 | TB-MA-US-05 | Permiso de notificaciones al primer uso (EXP-06) | To-do |
 
-**Consecuencia para los experimentos.** Como ninguna de estas historias está distribuida, no se afirma que EXP-01 (en su parte móvil), EXP-04 o EXP-06 estén en ejecución, y las capturas del estímulo de EXP-03 se toman de la aplicación web (sección 8.3.3.3). Además, la aplicación móvil todavía no consume las capacidades que el backend ya expone desde la versión 1.0.6 (alerta de El Niño y asistente conversacional, sección 8.3.3.5), por lo que existe una brecha de paridad entre web y móvil que el siguiente Sprint debe cerrar antes de abrir las ventanas de los experimentos móviles.
-
-| Evidencia | Archivo o URL | Verificación |
-|---|---|---|
-| Repositorio y ramas GitFlow | https://github.com/bananawire/mobile | Ramas `main` y `develop`; PRs #14 a #27 mergeados |
-| Versión en `main` | PR #23 (`release/1.0.0`) | Merge en `main` el 10/06/2026; `develop` añade el hotfix 1.0.1 (PR #26) y Patrol (PR #27) |
-| Pruebas E2E | PR #27 (`feature/add-setup-patrol-testing`) | Flujos de alertas, organizaciones y dispositivos con Patrol |
-| Distribución | Firebase App Distribution (PR #18) | Compilación distribuida a testers, sin URL pública |
-| Historias To-Be móviles | Tabla 8.3.3.4-2 | Ningún commit posterior al 05/10/2026 |
+**Consecuencia para los experimentos.** EXP-04 y EXP-06 no pueden abrir su ventana hasta integrar Firebase Analytics (TB-T07), y la parte móvil de EXP-01 queda pendiente de la verificación en dispositivo.
 
 #### 8.3.3.5. Implemented To-Be RESTful API and/or Serverless Backend Evidence
 
-El backend de Clair (`clair-core`) es una API REST en **Java 25 con Spring Boot**, organizada por bounded context (`iam`, `device`, `evaluation`, `alerting`, `analytics`, `notifications`, `billing`, `assistant` y `nino`). La comunicación entre contextos solo se permite a través de `interfaces.acl` o `interfaces.events`, regla que verifica automáticamente `ArchitectureTest`. El pipeline de GitHub Actions (`.github/workflows/ci.yml`) ejecuta `mvn -B clean verify` sobre OpenJDK 25 en cada push y, si la compilación y las suites de prueba pasan, dispara el webhook de despliegue de Dokploy descrito en el Capítulo VII.
+El backend (`clair-core`) es una API REST en **Java 25 con Spring Boot**, organizada por bounded context. La comunicación entre contextos solo se permite mediante `interfaces.acl` o `interfaces.events`, regla que verifica `ArchitectureTest`. GitHub Actions ejecuta `mvn -B clean verify` en cada push y dispara el despliegue en Dokploy (Capítulo VII).
 
-**URL de la API en producción:** https://clair-api.giks.net/
+**Repositorio:** https://github.com/bananawire/clair-core · **Rama To-Be:** `feature/exp-01-alert-recommendation` (commits `ce9a981` y `d46a70a`, 29/11/2026), creada desde `fix/remove-malicious-scripts-develop` · **API en producción:** https://clair-api.giks.net/ · **OpenAPI:** https://clair-api.giks.net/swagger-ui.html
 
-**Documentación OpenAPI:** https://clair-api.giks.net/swagger-ui.html (especificación en https://clair-api.giks.net/v3/api-docs)
+**Base desplegada: versión 1.0.6.** La versión en `main` (PR #87, 06/11/2026) integró el asistente conversacional (PR #82), las variables de DeepSeek (PR #83), la hidrología y el estado de energía en la telemetría (PR #84), el chat de emergencia con registro local (PR #85) y la alerta de El Niño `POST /api/v1/alerta-nino` (PR #86). La especificación OpenAPI de producción, consultada el 29/11/2026, confirma esos endpoints.
 
-**Repositorio del backend:** https://github.com/bananawire/clair-core
+**Implementado en el Sprint To-Be.** La rama agrega el bounded context **Experimentation** y extiende **Alerting**:
 
-**Incremento desplegado: versión 1.0.6.** La última versión publicada en `main` es la 1.0.6 (PR #87, `release/1.0.6`, 06/11/2026), que integró desde `develop` cinco pull requests y modificó 182 archivos. Este incremento se cerró antes del inicio del Sprint To-Be 1 (12/11/2026) y constituye la base técnica sobre la que se implementarán las historias To-Be. La Tabla 8.3.3.5-1 resume su contenido:
-
-| Pull Request | Rama | Fecha de merge | Qué aporta |
-|---|---|---|---|
-| #82 | `feature/ai-assistant` | 04/11/2026 | Bounded context Assistant: modelo de dominio, persistencia y migración, cliente de DeepSeek, servicios de comandos y consultas, endpoints REST, límite diario de mensajes por plan y pruebas unitarias, de integración y BDD |
-| #83 | `feature/add-env-template` | 06/11/2026 | Variables de DeepSeek y zona horaria del asistente en la plantilla `.env` |
-| #84 | `refactor/new-data` | 06/11/2026 | Evaluación de telemetría con hidrología (lluvia y nivel de agua) y estado de energía (batería y carga solar), y nuevas métricas de alerta |
-| #85 | `feat/Chat-de-emergencia` | 06/11/2026 | Chat de emergencia basado en guías oficiales y registro local de usuarios con `RegistrationPolicy` |
-| #86 | `feature/nino-alert-endpoint` | 06/11/2026 | Bounded context Niño: alerta de El Niño redactada por el modelo de lenguaje a partir de las lecturas del hogar, con respaldo predefinido |
-| #87 | `release/1.0.6` | 06/11/2026 | Publicación de la versión 1.0.6 en `main` y despliegue en Dokploy |
-
-**Endpoints nuevos verificados en producción.** El 29/11/2026 se consultó la especificación OpenAPI publicada en `https://clair-api.giks.net/v3/api-docs` y se confirmó que los siguientes endpoints de la versión 1.0.6 están desplegados:
-
-| Método | Endpoint | Bounded context | Descripción |
-|---|---|---|---|
-| POST | `/api/v1/alerta-nino` | Niño | Convierte las lecturas del hogar (temperatura, humedad, CO₂, PM2.5 y, si existen, `rainfallMm` y `waterLevelCm`) en una alerta de dos oraciones con una acción concreta. Si el modelo falla o tarda más de 8 s, devuelve una alerta predefinida marcada como respaldo |
-| POST | `/api/v1/assistant/messages` | Assistant | Envía una pregunta al asistente y devuelve su respuesta en el idioma de la pregunta |
-| GET | `/api/v1/assistant/conversations` | Assistant | Lista paginada de las conversaciones del usuario |
-| GET | `/api/v1/assistant/conversations/{conversationId}/messages` | Assistant | Mensajes de una conversación ordenados por posición |
-| GET | `/api/v1/assistant/usage` | Assistant | Mensajes usados frente al límite diario del plan |
-| PUT | `/api/v1/assistant/messages/{messageId}/feedback` | Assistant | Valoración de una respuesta del asistente |
-| POST | `/api/v1/evaluations/telemetry` | Evaluation | Evaluación de telemetría, ahora con hidrología y estado de energía |
-
-**Pruebas que respaldan el incremento.** Cada pull request incorporó sus pruebas junto con el código: `NinoAlertServiceTest` cubre la alerta de El Niño con y sin lecturas hidrológicas y el comportamiento de respaldo; `RegistrationPolicyTest`, `UserCommandServiceImplTest` y `LocalRegistrationIntegrationTest` cubren el registro local; y el PR #82 añadió pruebas del modelo de dominio, la persistencia, los servicios, el cliente de DeepSeek, los endpoints REST y escenarios BDD del asistente. El refactor `refactor(nino): reach the language model through the assistant's published ACL` hizo que el contexto Niño consuma el modelo de lenguaje mediante `AssistantContextFacade`, de modo que `ArchitectureTest` siga pasando en el pipeline.
-
-**Estado de las historias To-Be del backend.** La misma consulta a la especificación OpenAPI confirma que ninguno de los endpoints To-Be de la sección 8.3.3.1 está desplegado, y el repositorio no registra commits posteriores al 06/11/2026. La Tabla 8.3.3.5-2 lo detalla:
-
-| Work item | User Story | Endpoint o cambio To-Be | Estado |
-|---|---|---|---|
-| TB-T01, TB-T02 | TB-WS-TS-01 | Entidad de experimento y GET `/api/v1/experiments/{experimentId}/assignment` | To-do: no figura en OpenAPI |
-| TB-T03, TB-T04 | TB-WS-TS-02 | Eventos `alert_emitted`, `alert_status_changed`, `push_sent`, `push_delivered` y `first_reading_received` | To-do |
-| TB-T09, TB-T10 | TB-WS-TS-03 | Objeto `recommendation` en GET `/api/v1/alerts` para la variante `B` | To-do |
-| TB-T11 | TB-WS-TS-04 | POST `/api/v1/alerts/{alertId}/actions` | To-do: no figura en OpenAPI |
-| TB-T18 | TB-WS-TS-07 | GET `/api/v1/experiments/{experimentId}/results` | To-do: no figura en OpenAPI |
-| TB-T34 | TB-WS-TS-05 | GET `/api/v1/rule-templates` y `template_id` al crear un umbral | To-do: no figura en OpenAPI |
-| TB-T37 | TB-WS-TS-06 | Asignación de EXP-06 al confirmar el registro | To-do |
-
-**Relación con los experimentos.** La alerta de El Niño ya entrega un texto con una acción concreta, que es el mismo estímulo que EXP-01 propone para las alertas de umbral. Sin embargo, el endpoint responde igual a todas las cuentas: no hay asignación de variantes ni registro de la acción del usuario, por lo que todavía no permite medir M-01 ni comparar control y tratamiento. Por eso TB-T02, TB-T10 y TB-T11 encabezan el trabajo pendiente del backend, y la conciliación de eventos exigida por V-02 no puede ejecutarse hasta que TB-T03 y TB-T04 estén desplegados.
-
-| Evidencia | Archivo o URL | Verificación |
+| Work item | Cambio | Detalle |
 |---|---|---|
-| API en producción | https://clair-api.giks.net/ | Swagger UI disponible en `/swagger-ui/index.html` |
-| Especificación OpenAPI | https://clair-api.giks.net/v3/api-docs | Incluye los endpoints de la Tabla de endpoints nuevos (consulta del 29/11/2026) |
-| Versión desplegada | PR #87 (`release/1.0.6`) | Merge en `main` el 06/11/2026 |
-| Pipeline | `.github/workflows/ci.yml` | `mvn clean verify` en OpenJDK 25 y webhook de Dokploy |
-| Pruebas del incremento | `NinoAlertServiceTest`, `RegistrationPolicyTest`, `LocalRegistrationIntegrationTest`, suites del asistente | Ejecutadas en el pipeline de cada PR |
-| Historias To-Be del backend | Tabla 8.3.3.5-2 | Ningún endpoint To-Be en OpenAPI |
+| TB-T01 | Entidad del experimento y asignación por cuenta | Migración `V13__experimentation.sql`: tabla `experiments` con EXP-01 a EXP-06 (solo EXP-01 activo, porque EXP-02 y EXP-05 se asignan en la landing y EXP-03 se prueba fuera de producción) y tabla `experiment_assignments`, única por cuenta y experimento |
+| TB-T02 | GET `/api/v1/experiments/{experimentId}/assignment` | Hash SHA-256 salado con el experimento, estable para la cuenta e independiente entre experimentos; las cuentas del equipo (`clair.experiments.excluded-user-ids`) quedan en control y marcadas como excluidas |
+| TB-T09 | Catálogo de recomendaciones | `AlertRecommendationCatalog`: una acción distinta por cada métrica (PM2.5, CO₂, temperatura, humedad, lluvia, nivel de agua) y severidad, más una recomendación general |
+| TB-T10 | `recommendation` en GET `/api/v1/alerts` | Solo para cuentas en la variante B de EXP-01, consultada mediante `ExperimentationContextFacade`; la respuesta de la variante A no cambia |
+| TB-T11 | POST `/api/v1/alerts/{alertId}/actions` | 201 con los segundos transcurridos desde la alerta, 404 para una alerta inexistente o de otra cuenta, 409 para una segunda acción. Una alerta activa pasa a reconocida. Migración `V14__alert_actions.sql` |
+
+**Verificación.**
+
+- **Pruebas automáticas.** `mvn clean verify` pasa 833 pruebas sin fallos (805 antes del cambio). Las nuevas cubren la asignación (estabilidad, reparto cercano a 50/50 en 10 000 cuentas, independencia entre experimentos), el servicio de asignación, el catálogo, el servicio de acciones (201, 404, 409 y reconocimiento), los controladores, la persistencia y `ArchitectureTest`.
+- **Migraciones en PostgreSQL.** En CI las pruebas usan H2 sin Flyway, por lo que las migraciones se validaron aparte: la API se levantó contra PostgreSQL 15, Flyway aplicó V1 a V14 y Hibernate validó el esquema (`ddl-auto: validate`) sin errores.
+- **Prueba de punta a punta.** Contra esa instancia local, con dos cuentas nuevas y alertas generadas por la telemetría sintética, se obtuvo:
+
+| Comprobación | Resultado |
+|---|---|
+| GET `/alerts` de la cuenta en variante A | Sin campo `recommendation` |
+| GET `/alerts` de la cuenta en variante B | "CO₂ muy alto: abre puertas y ventanas ahora y sal del ambiente si sientes dolor de cabeza o somnolencia." |
+| Primera acción sobre la alerta (cuenta B) | 201 |
+| Segunda acción sobre la misma alerta | 409 |
+| Acción sobre esa alerta desde la cuenta A | 404 |
+| Estado de la alerta tras la acción | `ACKNOWLEDGED`, con `actionRecordedAt` en la respuesta |
+
+| Work item | Estado |
+|---|---|
+| TB-T01, TB-T02, TB-T09, TB-T10, TB-T11 | Done en la rama, pendiente de merge y despliegue |
+| TB-T03, TB-T04 | To-do: eventos de servidor `alert_emitted`, `alert_status_changed`, `push_sent`, `push_delivered` y `first_reading_received` |
+| TB-T18 | To-do: GET `/api/v1/experiments/{experimentId}/results` |
+| TB-T34 | To-do: GET `/api/v1/rule-templates` |
+| TB-T37 | To-do: asignación de EXP-06 al registrarse |
+
+**Relación con los experimentos.** Con la rama desplegada, EXP-01 ya tiene asignación estable, tratamiento diferenciado y registro de la acción, que es el numerador de M-01 y la fuente de M-11. La conciliación de eventos de V-02 sigue pendiente de TB-T03 y TB-T04.
 
 #### 8.3.3.6. Team Collaboration Insights
 
-Entre el 12/11/2026 y el 29/11/2026, el equipo Bananawire trabajó el Capítulo VIII en el repositorio del informe (`bananawire/deis-report`) con GitFlow: cada sección se desarrolló en una rama `feature/*` o `fix/*` creada desde `develop`, se integró mediante un pull request y se registró en `versions.md`. En ese periodo se mergearon 12 pull requests en `develop`:
+Entre el 12/11/2026 y el 29/11/2026, el equipo trabajó el Capítulo VIII en `bananawire/deis-report` con GitFlow: cada sección se desarrolló en una rama `feature/*` o `fix/*` desde `develop` y se integró mediante pull request. En ese periodo se fusionaron 12 pull requests en `develop`:
 
 | Pull Requests | Fecha | Integrante | Secciones trabajadas |
 |---|---|---|---|
-| #47 y #48 | 12/11/2026 | Dante Mateo Aleman Romano | Limpieza de placeholders del Avance 2 y eliminación de notas de evidencia pendiente |
-| #51 a #56 | 26/11/2026 | Iker Barturen | 8.3.1 To-Be User Stories, 8.3.2 To-Be Product Backlog, 8.3.3.1 To-Be Sprint Backlogs, reasignación de responsables, 8.4.2 y capturas de Vikunja |
-| #57 | 28/11/2026 | Dante Mateo Aleman Romano | 8.5 Continuous Learning, 8.5.1 y 8.6.2 |
-| #58, #60 y #61 | 28/11/2026 | Anderson Ricardo Ventosilla Trujillo | 8.3.4 To-Be Validation Interviews y 8.4.1 Analysis and Interpretation of Results |
+| #47 y #48 | 12/11/2026 | Dante Mateo Aleman Romano | Limpieza de placeholders del Avance 2 |
+| #51 a #56 | 26/11/2026 | Iker Barturen | 8.3.1, 8.3.2, 8.3.3.1, 8.4.2 y capturas de Vikunja |
+| #57 | 28/11/2026 | Dante Mateo Aleman Romano | 8.5, 8.5.1 y 8.6.2 |
+| #58, #60 y #61 | 28/11/2026 | Anderson Ricardo Ventosilla Trujillo | 8.3.4 y 8.4.1 |
 
-A estos se suman dos ramas abiertas al cierre de la revisión: `feature/implemented-and-about-the-product`, de Luis Alonso Huaco Oliva, con las secciones 8.3.3.2, 8.3.3.3 y 8.6.1, y `feature/mobile-backend-collaboration-8-3-3`, de Victor Nicolas Ortiz Alarcon, con las secciones 8.3.3.4 a 8.3.3.6. Ambas se integran en `develop` mediante pull request antes de crear la rama `release` de la entrega final.
+El 29/11/2026 se abrieron en los repositorios del producto las ramas del Sprint To-Be, cada una desde una rama base sin cambios ajenos y pendiente de revisión por pull request:
 
-En los repositorios del producto, la contribución se concentró en el incremento 1.0.6 del backend y 3.2.2 de la aplicación web, cerrado el 06/11/2026:
+| Repositorio | Rama | Work items |
+|---|---|---|
+| `clair-core` | `feature/exp-01-alert-recommendation` | TB-T01, TB-T02, TB-T09, TB-T10, TB-T11 |
+| `clair-ui` | `feature/exp-01-alert-recommendation` | TB-T12, TB-T32 |
+| `site` | `feature/exp-02-05-factorial-landing` | TB-T21 a TB-T24, TB-T27 a TB-T30 |
+| `mobile` | `feature/exp-01-mobile-recommendation` | TB-T14 |
+| `deis-report` | `feature/mobile-backend-collaboration-8-3-3` | Secciones 8.3.3.2 a 8.3.3.6 |
 
-| Repositorio | Commits desde el 07/10/2026 (sin merges) | Distribución |
-|---|---:|---|
-| `clair-core` | 22 | Iker Barturen 16 (asistente), Victor Nicolas Ortiz Alarcon 3 (alerta de El Niño), Dante Mateo Aleman Romano 2 (telemetría e hidrología), otro colaborador 1 (chat de emergencia) |
-| `clair-ui` | 18 | Iker Barturen 10 (asistente), Dante Mateo Aleman Romano 3 (pair-claim), Victor Nicolas Ortiz Alarcon 2 (tema y búsqueda), otros colaboradores 3 (alerta de El Niño y chat de emergencia) |
-| `mobile` | 0 | Último merge el 05/10/2026 (PR #27) |
+Antes de esas ramas, el último commit en los repositorios del producto era del 06/11/2026 (`clair-core` 1.0.6 y `clair-ui` 3.2.2) y del 05/10/2026 en `mobile`.
 
-**Lectura de los datos.** El flujo GitFlow funcionó en el informe: los pull requests son pequeños y cada uno corresponde a una sección, lo que hace trazable cada aporte en `versions.md`. En cambio, el trabajo se concentró en pocas fechas (26/11 y 28/11 reúnen 10 de los 12 merges), lo que redujo el tiempo de revisión cruzada entre secciones dependientes, como 8.3.3.1 y 8.3.3.4 a 8.3.3.5. En el producto, los Sprints To-Be no tienen todavía commits: el equipo priorizó documentar el diseño experimental y las entrevistas, mientras que el código quedó en el incremento del 06/11. La aplicación móvil es el repositorio con menor actividad, lo que explica la brecha de paridad descrita en la sección 8.3.3.4. Para la entrega final, se propone repartir los merges a lo largo del Sprint, revisar cada pull request por al menos un integrante distinto del autor y abrir las ramas `feature/exp-*` del producto en el orden del To-Be Product Backlog.
+**Lectura de los datos.** El flujo GitFlow hizo trazable cada aporte: los pull requests son pequeños y corresponden a una sección o a un grupo de work items. Sin embargo, el trabajo se concentró en pocas fechas (26/11 y 28/11 reúnen 10 de los 12 merges del informe, y la implementación To-Be se abrió el 29/11), lo que dejó poco tiempo para la revisión cruzada y para abrir las ventanas de medición. Para el siguiente ciclo se propone repartir los merges a lo largo del Sprint, exigir la revisión de cada pull request por un integrante distinto del autor y desplegar cada experimento en cuanto su rama sea aprobada.
 
-Las gráficas de contribución pueden consultarse en [GitHub Insights del informe](https://github.com/bananawire/deis-report/graphs/contributors), [de `clair-core`](https://github.com/bananawire/clair-core/graphs/contributors) y [de `mobile`](https://github.com/bananawire/mobile/graphs/contributors).
+Las gráficas de contribución están en [GitHub Insights del informe](https://github.com/bananawire/deis-report/graphs/contributors), [de `clair-core`](https://github.com/bananawire/clair-core/graphs/contributors), [de `clair-ui`](https://github.com/bananawire/clair-ui/graphs/contributors), [de `site`](https://github.com/bananawire/site/graphs/contributors) y [de `mobile`](https://github.com/bananawire/mobile/graphs/contributors).
 
 ### 8.3.4. To-Be Validation Interviews
 
