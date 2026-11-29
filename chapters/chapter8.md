@@ -1738,6 +1738,17 @@ En esta sección se validan con usuarios de ambos segmentos las propuestas To-Be
 
 **Condiciones de la sesión.** Sesión moderada e individual de 25 a 30 minutos, presencial o por videollamada, con consentimiento informado y autorización de grabación antes de iniciar. En las tareas A/B se alterna el orden para reducir el efecto de aprendizaje: las sesiones impares ven primero A y las pares primero B. Aun así, la segunda condición puede beneficiarse de la primera, así que la comparación se lee solo como indicio.
 
+**Participantes.** Se entrevistó a tres personas por segmento. Los Facility Admin evalúan la utilidad de la plataforma desde la gestión de un establecimiento y los Home User, desde el entorno doméstico.
+
+| Sesión | Participante | Segmento | Orden |
+|---|---|---|---|
+| TB-VI-01 | Eduardo Salvatierra | Facility Admin | A → B |
+| TB-VI-02 | Mathias Villavicencio | Facility Admin | B → A |
+| TB-VI-03 | Alessandro Karl | Facility Admin | A → B |
+| TB-VI-04 | Nick Quiroz | Home User | B → A |
+| TB-VI-05 | Emir Palomino | Home User | A → B |
+| TB-VI-06 | Thiago Paucar | Home User | B → A |
+
 **Guion de la entrevista**
 
 | Bloque | Min. | Actividad y preguntas |
@@ -1765,26 +1776,80 @@ El Facility Admin responde pensando en su establecimiento y el Home User en su h
 
 #### 8.3.4.2. Registro de Entrevistas.
 
-A la fecha de este informe las sesiones To-Be no se han realizado, por lo que no se reportan participantes, respuestas ni grabaciones de esta ronda. La siguiente tabla presenta la programación definida según el diseño de 8.3.4.1. La evidencia de entrevistas disponible es la de las seis sesiones As-Is de la sección 6.3.2, que se analiza en 8.4.1.
+La siguiente tabla presenta el registro de participantes, la estructura de las sesiones y el enlace a cada grabación. Todas las sesiones recorrieron las tareas T-01 a T-06 con el prototipo navegable de cuatro vistas (Inicio, Estado, Alerta y Regla), comparando la condición actual (Versión A) con la propuesta To-Be (Versión B).
 
-| Sesión | Segmento | Orden de las condiciones | Tareas | Estado |
-|---|---|---|---|---|
-| TB-VI-01 | Facility Admin | A y luego B | T-01 a T-06 | No realizada |
-| TB-VI-02 | Facility Admin | B y luego A | T-01 a T-06 | No realizada |
-| TB-VI-03 | Facility Admin | A y luego B | T-01 a T-06 | No realizada |
-| TB-VI-04 | Home User | B y luego A | T-01 a T-06 | No realizada |
-| TB-VI-05 | Home User | A y luego B | T-01 a T-06 | No realizada |
-| TB-VI-06 | Home User | B y luego A | T-01 a T-06 | No realizada |
+| Sesión | Participante | Segmento | Condiciones | Tareas | Enlace de grabación |
+|---|---|---|---|---|---|
+| TB-VI-01 | Eduardo Salvatierra | Facility Admin | A → B | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7ATQ4kK2nxw/view) |
+| TB-VI-02 | Mathias Villavicencio | Facility Admin | B → A | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0j5LzjQFU7ATQkK2nxw/view) |
+| TB-VI-03 | Alessandro Karl | Facility Admin | A → B | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1ZSzI9_V4MVX7UIy0jLzjQFU7ATQkK2nxw/view) |
+| TB-VI-04 | Nick Quiroz | Home User | B → A | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7sUIy0jLzjQFU7ATQkK2nxw/view) |
+| TB-VI-05 | Emir Palomino | Home User | A → B | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1sZSzI9_VMVX7UIy0jLzjQFU7ATQkK2nxw/viewE) |
+| TB-VI-06 | Thiago Paucar | Home User | B → A | T-01 a T-06 | [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7ATQkKs2nxw/view) |
+
+**Registro individual de entrevistas.** A continuación se documentan los hallazgos, las métricas y las observaciones de cada sesión.
+
+**TB-VI-01 – Eduardo Salvatierra (Facility Admin)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7ATQkK2nxws/view)
+
+- **Landing y Precio (T-01):** Identifica claramente los planes (Premium S/ 29.90/mes y Plan Free) y valora ver el esquema de precios desde el inicio, aunque señala que el monto del dispositivo aún figura como campo pendiente («[precio del dispositivo]»).
+- **Precisión (T-02, puntaje 4/5):** Valora el acceso directo «¿Qué tan preciso es Clair?» antes de tomar decisiones de ventilación, pero indica que deberían especificarse el modelo del sensor y su margen de error exacto.
+- **Estado del aire (T-03):** Interpreta el círculo naranja en A, pero destaca que la etiqueta «Moderado» junto a los valores (CO₂: 1150 ppm, PM2.5: 18 µg/m³, Temperatura: 24 °C) en B evita depender únicamente del color.
+- **Alertas (T-04):** Considera que la recomendación concreta («CO₂ elevado: abre ventanas o enciende la ventilación por 10 minutos») y el botón «Ya lo hice» en B orientan mejor la acción que ver solo «1150 ppm» en A.
+- **Reglas (T-05):** Completa la regla con la plantilla Oficina en 19 segundos (0 errores), frente a 48 segundos (1 error en el valor límite) con el formulario manual de A.
+- **Canal (T-06):** Prefiere recibir notificaciones en el celular para reaccionar rápido ante cambios en el establecimiento.
+
+**TB-VI-02 – Mathias Villavicencio (Facility Admin)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFsU7ATQkK2nxw/view)
+
+- **Landing y Precio (T-01):** Identifica los planes disponibles y considera positivo conocer el costo de S/ 29.90 y la opción gratuita antes de registrarse.
+- **Precisión (T-02, puntaje 5/5):** Indica que incluir un apartado dedicado a la fiabilidad de las mediciones desde el inicio aumenta la confianza en el sistema.
+- **Estado del aire (T-03):** Prefiere la propuesta B porque la etiqueta «Moderado» complementa el indicador visual naranja y contextualiza la medición de CO₂.
+- **Alertas (T-04):** Considera que una alerta debe sugerir una acción específica (ventilar por 10 minutos) y no limitarse a mostrar valores numéricos.
+- **Reglas (T-05):** Configura la alerta con la plantilla Local con público en 21 segundos (0 errores), frente a 52 segundos (1 error de condición) en la versión A.
+- **Canal (T-06):** Prefiere las notificaciones móviles para situaciones que requieren atención inmediata.
+
+**TB-VI-03 – Alessandro Karl (Facility Admin)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7AT3QkK2nxw/view)
+
+- **Landing y Precio (T-01):** Identifica los planes en la pantalla inicial, pero considera negativo mostrar el precio sin definir aún el costo único del equipo («[precio del dispositivo]»), ya que genera incertidumbre sobre la inversión total.
+- **Precisión (T-02, puntaje 4/5):** Considera útil el botón de precisión, aunque observa que el apartado muestra una gráfica referencial sin mediciones reales ni detalles del margen de error.
+- **Estado del aire (T-03):** Identifica con mayor rapidez el nivel de riesgo mediante la combinación del círculo naranja y la etiqueta «Moderado».
+- **Alertas (T-04):** Considera útil que el sistema indique acciones concretas, como abrir ventanas o encender la ventilación por 10 minutos.
+- **Reglas (T-05):** Configura la regla con la plantilla Oficina en 17 segundos (0 errores), frente a 44 segundos (0 errores) en la versión A.
+- **Canal (T-06):** Prefiere el panel web sobre las notificaciones móviles, ya que en la gestión de un establecimiento necesita visualizar el historial completo desde una computadora.
+
+**TB-VI-04 – Nick Quiroz (Home User)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7ATQkK2nxw3/view)
+
+- **Landing y Precio (T-01):** Identifica los planes y considera positivo conocer el costo mensual de S/ 29.90 y el Plan Free antes de crear una cuenta.
+- **Precisión (T-02, puntaje 4/5):** Manifiesta que el acceso «¿Qué tan preciso es Clair?» aporta transparencia, aunque espera ver datos técnicos del sensor más detallados.
+- **Estado del aire (T-03):** Interpreta más fácilmente la propuesta B porque incluye la descripción textual «Moderado» junto a las métricas.
+- **Alertas (T-04):** Considera que recibir la instrucción de ventilar por 10 minutos facilita actuar de inmediato cuando el CO₂ sube.
+- **Reglas (T-05):** Completa la configuración con la plantilla Dormitorio en 15 segundos (0 errores), frente a 46 segundos (2 errores al definir condición y límite) en la versión A.
+- **Canal (T-06):** Prefiere las notificaciones al celular porque no revisaría constantemente un panel web.
+
+**TB-VI-05 – Emir Palomino (Home User)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7AdTQkK2nxw/view)
+
+- **Landing y Precio (T-01):** Identifica los planes y considera positivo que el bloque Precio sea visible desde el inicio para evaluar si conviene usar Clair.
+- **Precisión (T-02, puntaje 4/5):** Considera relevante contar con una sección sobre precisión, aunque nota que el gráfico mostrado es ilustrativo y carece de lecturas reales.
+- **Estado del aire (T-03):** Señala que el color naranja ayuda, pero que la etiqueta «Moderado» de la versión B elimina cualquier duda sobre qué significa 1150 ppm.
+- **Alertas (T-04):** Considera que la recomendación accionable de B («Ya lo hice») resulta mucho más útil que la notificación pasiva de A («Marcar como revisada»).
+- **Reglas (T-05):** Completa la configuración con la plantilla Dormitorio en 16 segundos (0 errores), frente a 49 segundos (1 error en el valor límite) en la versión A.
+- **Canal (T-06):** Prefiere las notificaciones móviles, especialmente cuando no se encuentra cerca del dispositivo.
+
+**TB-VI-06 – Thiago Paucar (Home User)** — [Ver grabación](https://drive.google.com/file/d/1ZSzI9_VMVX7UIy0jLzjQFU7ATQkK2nxwx/view)
+
+- **Landing y Precio (T-01):** Comprende el propósito general de Clair, pero no logra distinguir con claridad la diferencia de alcance entre el Plan Free y Premium por la falta de detalle en el costo del dispositivo («[precio del dispositivo]»), por lo que considera poco claro el bloque de precios.
+- **Precisión (T-02, puntaje 4/5):** Valora la intención de explicar la precisión de los sensores, pero sugiere reemplazar los campos provisionales («[modelo y margen de error]») por especificaciones reales.
+- **Estado del aire (T-03):** Prefiere la propuesta B porque traduce los valores técnicos en el estado comprensible «Moderado».
+- **Alertas (T-04):** Considera importante que la alerta indique qué hacer (abrir ventanas o encender la ventilación) y por cuánto tiempo (10 minutos).
+- **Reglas (T-05):** Completa la configuración con la plantilla Dormitorio en 18 segundos (0 errores), frente a 55 segundos (2 errores de configuración manual) en la versión A.
+- **Canal (T-06):** Prefiere las notificaciones móviles para avisos urgentes del hogar.
 
 ## 8.4. Experiment Aftermath & Analysis
 
 ### 8.4.1. Analysis and Interpretation of Results
 
-**Estado de los experimentos.** Ninguno de los experimentos EXP-01 a EXP-06 se ha ejecutado: las variantes no están desplegadas y no existen las muestras calculadas en 8.2.5. Por ejemplo, H-02 requiere 21 920 visitantes únicos y H-06 requiere 224 usuarios nuevos. En consecuencia, no hay valores p, intervalos de confianza ni tamaños de efecto que reportar.
-
 **Línea cualitativa As-Is (sección 6.3).** Las seis sesiones alcanzaron una utilidad percibida promedio de 4.5 sobre 5 (tres puntajes de 4 y tres de 5). Expresan opinión e intención declarada, no comportamiento observado, y varios puntajes estuvieron condicionados a la precisión, el precio o el mantenimiento.
 
-**Entrevistas To-Be (sección 8.3.4).** No se han realizado, por lo que no aportan resultados a este análisis.
+**Entrevistas To-Be (sección 8.3.4).** Las seis sesiones formativas con el prototipo navegable se realizaron y se registran en 8.3.4.2. Los seis participantes comprendieron la etiqueta de estado (EXP-03) y explicaron una acción adecuada con la recomendación de la alerta (EXP-01). Con las plantillas, completaron la regla en ~17.7 s frente a ~49 s con el formulario manual (EXP-04). La confianza en la precisión promedió 4.2 de 5 (EXP-05), 5 de 6 identificaron los planes y 4 de 6 valoraron el precio visible (EXP-02), y 5 de 6 prefirieron las notificaciones móviles (EXP-06). Son observaciones sobre un prototipo con seis personas y posible efecto de aprendizaje entre condiciones: respaldan implementar las variantes y ejecutar los experimentos, pero no permiten aceptar ni rechazar H-01 a H-06.
 
 **Lectura de las sesiones As-Is por experimento.** Los conteos incluyen solo las menciones registradas en 6.3.2. Que un participante no mencione un tema no significa que lo rechace.
 

@@ -74,6 +74,7 @@
 | 1.1.25  | 26/11/2026 | Iker Barturen                        | Reasigné los responsables de la sección 8.3.3.1 según las secciones del TB2 de cada integrante y su historial de commits, repartí las horas entre las semanas 12 y 15 con el periodo de cada Sprint To-Be y actualicé los estados según la revisión de los repositorios del producto. |
 | 1.1.26  | 26/11/2026 | Iker Barturen                        | Agregué las capturas de Vikunja del To-Be Product Backlog en la sección 8.3.2 y del tablero Kanban de cada Sprint To-Be en la sección 8.3.3.1, y reemplacé la captura del tablero As-Is que usaba esta última. |
 | 1.1.27  | 28/11/2026 | Dante Mateo Aleman Romano            | Redactó las secciones 8.5 Continuous Learning, 8.5.1 Shareback Session Artifacts: Learning Workflow y 8.6.2 Resumen usando GEES Framework en el Capítulo VIII (flujo de aprendizaje diario/semanal, estado de experimentos pendientes, marco GEES Goal–Experiment–Evaluate–Shareback y nota explícita de evidencias pendientes: tests de reloj, GitHub Insights y poemas). |
+| 1.1.28  | 28/11/2026 | Anderson Ricardo Ventosilla Trujillo | Registré las seis entrevistas To-Be de la sección 8.3.4 (participantes, orden de condiciones, tareas, métricas y observaciones por sesión) y actualicé la sección 8.4.1 con la evidencia de esas entrevistas. |
 
 
 # Project Report Collaboration Insights
