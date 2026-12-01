@@ -66,7 +66,7 @@
 | 1.1.17  | 11/11/2026 | Victor Nicolas Ortiz Alarcon         | Redacté las secciones 8.4.1 Analysis and Interpretation of Results y 8.4.2 Re-scored and Re-prioritized Question Backlog, diferenciando la evidencia cualitativa disponible de los resultados experimentales todavía no obtenidos. |
 | 1.1.18  | 11/11/2026 | Anderson Ricardo Ventosilla Trujillo | Documenté la sección 8.5.1 Shareback Session Artifacts: Learning Workflow con el flujo de revisión de salud, KPIs, lectura final y actualización del aprendizaje. |
 | 1.1.19  | 11/11/2026 | Iker Barturen                        | Documenté el diseño y el estado pendiente de las entrevistas To-Be de la sección 8.3.4, el estado del video introductorio en 8.6.1 y el resumen Goal-Question-Metric de 8.6.2. |
-| 1.1.20  | 11/11/2026 | Luis Alonso Huaco Oliva              | Actualicé el Student Outcome para A2, las conclusiones y recomendaciones del Avance 2, y el bloque A2 de Project Report Collaboration Insights. |
+| 1.1.20  | 11/11/2026 | Luis Alonso Huaco Oliva              | Actualicé el Student Outcome para AV2, las conclusiones y recomendaciones del Avance 2, y el bloque AV2 de Project Report Collaboration Insights. |
 | 1.1.21  | 26/11/2026 | Iker Barturen                        | Reescribí la sección 8.3.1 To-Be User Stories a partir de las Experiment Cards EXP-01 a EXP-06: ocho épicas y 24 historias (User, Technical y Spike Stories) con criterios Gherkin, variantes de control y tratamiento, y eventos alineados con el Tracking Plan de la sección 8.2.8. |
 | 1.1.22  | 26/11/2026 | Iker Barturen                        | Reordené la sección 8.3.2 To-Be Product Backlog con las 24 historias de la sección 8.3.1: primero la instrumentación y después cada experimento según la prioridad del Question Backlog, con EXP-02 y EXP-05 como un solo bloque factorial; 80 story points y resumen por épica. |
 | 1.1.23  | 26/11/2026 | Iker Barturen                        | Rehíce la sección 8.3.3.1 To-Be Sprint Backlogs con la estructura del enunciado: dos Sprints To-Be con objetivo, 42 work items con identificador, descripción, estimación en horas, responsable y estado, y la carga por integrante, alineados con el To-Be Product Backlog de la sección 8.3.2. |
@@ -94,8 +94,14 @@ Para esta segunda entrega, el equipo Bananawire consolidó la documentación té
 
 <img src="https://imgur.com/UYscoVF.png" alt="insights-c2" style="margin-bottom: 30px;"/>
 
-- A2
+- AV2
 
 Para esta tercera entrega, el equipo Bananawire consolidó la verificación estática, el monitoreo continuo y el diseño experimental del proyecto Clair mediante un flujo distribuido registrado en el repositorio de control de versiones durante la semana del 9 al 11 de noviembre de 2026; en concreto, los 5 integrantes fusionaron los Pull Requests #38 al #43 en la rama develop, con una participación que se corresponde con la asignación diferenciada de responsabilidades descrita en el registro de versiones del informe: Dante Mateo Aleman Romano redactó la sección 6.2 Static testing & Verification, la sección 7.4 Continuous Monitoring con la evidencia de Dokploy y la sección 8.3.3 del ciclo To-Be; Victor Nicolas Ortiz Alarcon redactó la sección 8.1 Experiment Planning, las secciones 8.2.1 Hypotheses y 8.2.2 Domain Business Metrics, y las secciones 8.4.1 y 8.4.2 de análisis y re-priorización del Question Backlog; Anderson Ricardo Ventosilla Trujillo redactó las secciones 8.2.3 a 8.2.8 —Measures, Conditions, Scale Calculations, Methods Selection, Data Analytics y Web and Mobile Tracking Plan— y la sección 8.5.1 del flujo de aprendizaje; Iker Barturen documentó la sección 6.4.2 Auditoría recibida, las secciones 8.3.1 y 8.3.2 de To-Be User Stories y Product Backlog, el diseño de las entrevistas To-Be de la sección 8.3.4 y las secciones 8.6.1 y 8.6.2; mientras que Luis Alonso Huaco Oliva redactó la sección 6.3 Validation Interviews y actualizó el Student Outcome, las conclusiones y las recomendaciones del Avance 2. En consecuencia, el flujo de integración se materializó en 6 pull requests, todos mergeados con éxito, y la gráfica de principales contribuidores del repositorio de producto evidencia que los cinco integrantes sostuvieron la implementación; este resultado mantiene la revisión transversal y la baja fricción en la integración continua del trabajo colaborativo.
 
-<img src="https://i.imgur.com/Pla10tw.png" alt="insights-a2" style="margin-bottom: 30px;"/>
+<img src="https://i.imgur.com/Pla10tw.png" alt="insights-av2" style="margin-bottom: 30px;"/>
+
+- TB2
+
+**Colaboración TB2 (26/11/2026–29/11/2026).** Las contribuciones que siguen se resumen del registro de versiones y de las evidencias de implementación y colaboración de la sección 8.3.3.6. Las fechas corresponden a las entradas 1.1.21–1.1.31; no se infieren métricas de commits, revisiones ni contenidos de capturas.
+
+<img src="https://i.imgur.com/uUHToeg.png" alt="Colaboración TB2" style="margin-bottom: 30px;"/>
