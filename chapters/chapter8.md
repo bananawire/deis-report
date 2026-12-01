@@ -2145,7 +2145,7 @@ Q-11 es la única pregunta nueva. Surge de preguntar "dónde" (Where) sobre Q-03
 
 ## 8.5. Continuous Learning
 
-El ciclo A2 cierra con la fase de **Continuous Learning** del equipo Bananawire, alineada al Student Outcome 7 del curso (capacidad de adquirir y aplicar nuevos conocimientos mediante estrategias de aprendizaje apropiadas). El flujo se ejecuta mediante el marco GEES (Goal–Experiment–Evaluate–Shareback) aplicado a los seis experimentos planificados (EXP-01 a EXP-06) y al Question Backlog re-priorizado en 8.4.2.
+El ciclo AV2 cierra con la fase de **Continuous Learning** del equipo Bananawire, alineada al Student Outcome 7 del curso (capacidad de adquirir y aplicar nuevos conocimientos mediante estrategias de aprendizaje apropiadas). El flujo se ejecuta mediante el marco GEES (Goal–Experiment–Evaluate–Shareback) aplicado a los seis experimentos planificados (EXP-01 a EXP-06) y al Question Backlog re-priorizado en 8.4.2.
 
 ### 8.5.1. Shareback Session Artifacts: Learning Workflow
 
